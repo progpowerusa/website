@@ -1,0 +1,22 @@
+[
+  {
+    "label": "Home",
+    "url": "/"
+  },
+  {
+    "label": "Lineup",
+    "url": "/bands/"
+  },
+  {
+    "label": "Festival",
+    "url": "/festival/"
+  },
+  {
+    "label": "News",
+    "url": "/news/"
+  },
+  {
+    "label": "About",
+    "url": "/about/"
+  }
+]

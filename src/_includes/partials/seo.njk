@@ -1,0 +1,20 @@
+<title>{{ seo.title }}</title>
+<meta name="description" content="{{ seo.description }}">
+<link rel="canonical" href="{{ seo.canonical }}">
+<meta name="robots" content="{% if seo.noindex %}noindex, follow{% else %}index, follow, max-image-preview:large{% endif %}">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:locale" content="{{ site.locale }}">
+<meta property="og:type" content="{{ seo.ogType }}">
+<meta property="og:title" content="{{ seo.title }}">
+<meta property="og:description" content="{{ seo.description }}">
+<meta property="og:url" content="{{ seo.canonical }}">
+{% if seo.image %}
+<meta property="og:image" content="{{ seo.image }}">
+{% if seo.imageAlt %}<meta property="og:image:alt" content="{{ seo.imageAlt }}">{% endif %}
+{% endif %}
+<meta name="twitter:card" content="{% if seo.image %}summary_large_image{% else %}summary{% endif %}">
+<meta name="twitter:title" content="{{ seo.title }}">
+<meta name="twitter:description" content="{{ seo.description }}">
+{% if seo.image %}<meta name="twitter:image" content="{{ seo.image }}">{% if seo.imageAlt %}<meta name="twitter:image:alt" content="{{ seo.imageAlt }}">{% endif %}{% endif %}
+{% if ogType == "article" and publishedAt %}<meta property="article:published_time" content="{{ publishedAt }}">{% endif %}
+{% if ogType == "article" and lastModified %}<meta property="article:modified_time" content="{{ lastModified }}">{% endif %}

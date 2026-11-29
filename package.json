@@ -1,0 +1,21 @@
+{
+  "name": "progpower-usa-starter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "clean": "node scripts/clean.js",
+    "predev": "npm run clean",
+    "dev": "eleventy --serve",
+    "prebuild": "npm run clean",
+    "build": "eleventy && npm run validate",
+    "validate": "node scripts/validate-build.js",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8"
+  }
+}

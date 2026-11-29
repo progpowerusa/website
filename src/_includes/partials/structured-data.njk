@@ -1,0 +1,3 @@
+{% if not noindex and not draft and not starterSample %}
+<script type="application/ld+json">{{ site | structuredData(seo, schema, breadcrumbs or []) | safeJson | safe }}</script>
+{% endif %}

@@ -1,0 +1,7 @@
+---
+permalink: /robots.txt
+eleventyExcludeFromCollections: true
+---
+User-agent: *
+Allow: /
+{% if site.indexable %}Sitemap: {{ '/sitemap.xml' | absoluteUrl(site.url) }}{% endif %}

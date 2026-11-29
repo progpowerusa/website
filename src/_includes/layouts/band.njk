@@ -1,0 +1,10 @@
+---
+layout: layouts/base.njk
+---
+<article class="band">
+  <h1>{{ title }}</h1>
+  {% if country %}<p class="band__country">{{ country }}</p>{% endif %}
+  {% if genre %}<p class="band__genre">{{ genre }}</p>{% endif %}
+  {% if image and image.id %}{% cloudinaryImage image.id, image.alt, { width: image.width, height: image.height, sizes: "(min-width: 900px) 800px, 100vw", eager: true } %}{% endif %}
+  <div class="band__description">{{ content | safe }}</div>
+</article>

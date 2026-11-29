@@ -1,0 +1,10 @@
+---
+layout: layouts/page.njk
+title: News
+description: Read announcements and news from ProgPower USA.
+breadcrumbs:
+  - { label: Home, url: / }
+  - { label: News, url: /news/ }
+---
+<ul>{% for item in collections.newsVisible %}<li><a href="{{ item.url }}">{{ item.data.title }}</a></li>{% else %}<li>No announcements have been added.</li>{% endfor %}</ul>
+{% if not site.indexable %}<p><a href="/news/example-announcement/">View example news template</a></p>{% endif %}

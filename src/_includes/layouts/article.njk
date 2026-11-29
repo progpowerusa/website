@@ -1,0 +1,9 @@
+---
+layout: layouts/base.njk
+ogType: article
+---
+<article class="news-article">
+  <h1>{{ title }}</h1>
+  {% if publishedAt %}<p><time datetime="{{ publishedAt }}">{{ publishedAt | isoDate }}</time></p>{% endif %}
+  {{ content | safe }}
+</article>
