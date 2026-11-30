@@ -1,3 +1,4 @@
-{% if not noindex and not draft and not starterSample %}
+{% if not seo.noindex %}
+{% if not schema and edition and page.url == ('/' | editionUrl(edition.year)) %}{% set schema = festivalContent.byYear[edition.year].eventSchema %}{% endif %}
 <script type="application/ld+json">{{ site | structuredData(seo, schema, breadcrumbs or []) | safeJson | safe }}</script>
 {% endif %}

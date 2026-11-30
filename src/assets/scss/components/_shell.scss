@@ -1,0 +1,10 @@
+.site-header, .site-main, .site-footer { max-width: var(--content-width); margin-inline: auto; padding: var(--gutter); }
+.site-header__inner, .site-nav__list { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.site-header__inner { justify-content: space-between; }
+.site-header {
+  &__brand { font-weight: 700; }
+}
+.site-nav__list, .breadcrumb__list { list-style: none; padding: 0; margin: 0; }
+.site-nav__link[aria-current="page"] { font-weight: 700; }
+.breadcrumb__list { display: flex; flex-wrap: wrap; gap: .5rem; }
+.breadcrumb__item + .breadcrumb__item::before { content: "/"; margin-inline-end: .5rem; }

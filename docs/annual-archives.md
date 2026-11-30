@@ -1,0 +1,10 @@
+# Annual editions and archival
+
+1. Permanent URLs start at `/<year>/` now. Keep year-specific images in immutable Cloudinary paths such as `2027/bands/slug/promo`. Never overwrite historical images. Keep originals backed up.
+2. To add a real edition, create `src/editions/<year>/edition.json` and matching `<year>.11tydata.js` (use 2027 as model), create `content/editions/<year>.json` from the empty template and add the year to `editionYears`, and set `currentEdition` when ready. Every registered directory must exist. Fictional 2028 fixture is deliberately excluded unless local/test; replace it with real data and remove `fixture: true` when approved, and update fixture-based tests at that time. Do not switch active year to fixture in normal build.
+3. `npm run test:integration` generates 2027 and simulated 2028 builds in `.test-output/`, verifies alias targets, old canonical URLs and archive listing. It does not edit project settings or deploy anything.
+4. Global pages and aliases reflect the current edition. Navigation within an edition retains its year; About and Archives are intentionally global. `/archive/` lists registered years earlier than active year.
+5. Historical source currently rebuilds with shared CSS and layouts. **Original design preservation is not yet implemented**. Before the first annual rollover, implement snapshot export with immutable local assets, historical canonical URLs, indexability policy, archive sitemap inclusion, collision detection and link checks. Reserve `snapshots/` for this work. Archive a Git tag, source, lockfile and original assets separately. Do not freeze the preview build as the live archive.
+
+## v1.3 content preservation
+Keep the stable artist ID and slug in `content/artists.json`. For a return appearance, create a new annual profile in the new edition file and new performance entries. Do not modify a prior edition merely to update current biography, logos, photos, tickets or news. The static snapshot export is still deferred; historic annual data currently renders with shared templates.

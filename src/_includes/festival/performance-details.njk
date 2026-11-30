@@ -1,0 +1,4 @@
+{% if performance.day %}{{ performance.day.label }} — <time datetime="{{ performance.day.date }}">{{ performance.day.date }}</time>{% else %}Date to be announced{% endif %}
+{% if performance.start %} · <time datetime="{{ performance.start }}">{{ performance.startLabel }}</time>–<time datetime="{{ performance.end }}">{{ performance.endLabel }}</time>{% else %} · Time to be announced{% endif %}
+{% if performance.stage %} · {{ performance.stage.name }}{% endif %}
+{% if performance.note %}<p>{{ performance.note }}</p>{% endif %}

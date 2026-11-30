@@ -1,0 +1,7 @@
+---
+layout: layouts/page.njk
+title: Festival archives
+description: Browse past festival editions.
+---
+<ul>{% for e in settings.editions %}{% if e.year < settings.currentEdition %}<li><a href="{{ '/' | editionUrl(e.year) }}">{{ e.year }}</a></li>{% endif %}{% endfor %}</ul>
+<p>Past editions will appear here as the festival rolls over.</p>

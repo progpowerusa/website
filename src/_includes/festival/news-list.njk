@@ -1,0 +1,6 @@
+{% set festival = festivalContent.byYear[edition.year] %}
+{% if festival.news.length %}<ul class="news-list">{% for item in festival.news %}<li><a href="{{ item.url }}">{{ item.title }}</a> · <time datetime="{{ item.publishedAt }}">{{ item.publishedAt }}</time>{% if item.fixture %} <small>(local fixture)</small>{% endif %}</li>{% endfor %}</ul>{% endif %}
+{% set legacyNews = collections.newsAll | forEdition(edition.year) %}
+{% if legacyNews.length %}<ul>{% for item in legacyNews %}<li><a href="{{ item.url }}">{{ item.data.title }}</a></li>{% endfor %}</ul>{% endif %}
+{% if not festival.news.length and not legacyNews.length %}<p>No announcements have been added.</p>{% endif %}
+{% if settings.labEnabled and (edition.year == 2027 or edition.year == 2028) %}<p><a href="{{ '/news/example-announcement/' | editionUrl(edition.year) }}">Legacy local sample announcement</a></p>{% endif %}

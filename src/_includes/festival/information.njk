@@ -1,0 +1,9 @@
+{% set festival = festivalContent.byYear[edition.year] %}
+{% if not festival.venues.length and not festival.faq.length and not festival.sponsors.length %}<p>Confirmed venue and festival information to be added.</p>{% endif %}
+{% if festival.venues.length %}<section class="festival-info__venues"><h2>Venues</h2>
+{% for venue in festival.venues %}<article class="venue"><h3>{{ venue.name }}</h3>{% if venue.description %}<p>{{ venue.description }}</p>{% endif %}{% if venue.address %}<p>{{ venue.address.street }}, {{ venue.address.city }}, {{ venue.address.region }} {{ venue.address.postalCode }}, {{ venue.address.country }}</p>{% endif %}{% if venue.website %}<p><a href="{{ venue.website }}">Venue website</a></p>{% endif %}</article>{% endfor %}
+</section>{% endif %}
+{% if festival.faq.length %}<section class="festival-info__faq"><h2>Frequently asked questions</h2>
+{% for group in festival.faqGroups %}<h3>{{ group.category }}</h3>{% for question in group.questions %}<details class="faq"><summary>{{ question.question }}</summary>{% for paragraph in question.answer %}<p>{{ paragraph }}</p>{% endfor %}</details>{% endfor %}{% endfor %}
+</section>{% endif %}
+{% if festival.sponsors.length %}<section class="festival-info__sponsors"><h2>Sponsors</h2><ul>{% for sponsor in festival.sponsors %}<li>{% if sponsor.logo %}<img src="{{ sponsor.logo.path | assetUrl }}" width="{{ sponsor.logo.width }}" height="{{ sponsor.logo.height }}" alt="">{% endif %}{% if sponsor.url %}<a href="{{ sponsor.url }}">{{ sponsor.name }}</a>{% else %}{{ sponsor.name }}{% endif %} — {{ sponsor.tier }}</li>{% endfor %}</ul></section>{% endif %}

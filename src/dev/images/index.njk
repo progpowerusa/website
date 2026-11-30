@@ -1,0 +1,13 @@
+---
+layout: layouts/page.njk
+title: Image delivery
+description: Local framework test fixture.
+---
+<p>Local image variants are synthetic. Cloudinary is optional.</p>
+<div style="width:min(100%,640px)"><img id="responsive-fixture" src="/dev/fixtures/640.png" srcset="/dev/fixtures/320.png 320w, /dev/fixtures/640.png 640w, /dev/fixtures/1280.png 1280w" sizes="(max-width: 600px) 80vw, 640px" width="640" height="320" style="width: min(80vw,640px);height:auto" alt="Responsive test pattern" loading="eager" fetchpriority="high"></div>
+<div style="height:4000px" aria-hidden="true"></div>
+<img id="lazy-fixture" src="/dev/fixtures/lazy.png" width="640" height="320" alt="Deferred test pattern" loading="lazy">
+{% if settings.features.cloudinary and cloudinary.cloudName and cloudinary.testPublicId %}<h2>Live Cloudinary test</h2>{% cloudinaryImage cloudinary.testPublicId, "Cloudinary test photo", { width: 1280, height: 640, sizes: "(max-width: 600px) 80vw, 640px", eager: true, className: "cloudinary-fixture", widths: [320,640,1280] } %}{% else %}<p>To enable a live test, configure a cloud name and test public ID.</p>{% endif %}
+<h2>Missing image recovery</h2>
+<img id="fallback-fixture" src="/dev/fixtures/intentionally-missing.png" width="800" height="450" alt="Example of image fallback" class="media-image" data-image-fallback="{{ 'svg/image-fallback.svg' | assetUrl }}">
+<p><a href="/dev/">Test lab</a></p>

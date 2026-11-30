@@ -1,4 +1,5 @@
-{% set seo = site | pageSeo({ url: page.url, title: title, seoTitle: seoTitle, description: description, canonicalUrl: canonicalUrl, noindex: noindex, draft: draft, starterSample: starterSample, socialImage: socialImage, socialImageAlt: socialImageAlt, ogType: ogType }) %}
+{% if not breadcrumbs and edition %}{% set breadcrumbs = page.url | editionBreadcrumbs(edition.year, title) %}{% endif %}
+{% set seo = site | pageSeo({ url: page.url, editionYear: edition.year, devOnly: devOnly, fixture: fixture, title: title, seoTitle: seoTitle, description: description, canonicalUrl: canonicalUrl, noindex: noindex, draft: draft, starterSample: starterSample, socialImage: socialImage, socialImageAlt: socialImageAlt, ogType: ogType }) %}
 <!doctype html>
 <html lang="{{ site.language }}">
 <head>

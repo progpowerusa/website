@@ -1,0 +1,8 @@
+---
+permalink: /_redirects
+eleventyExcludeFromCollections: true
+---
+# Temporary aliases follow the current festival; permanent edition URLs never move.
+{% for pair in settings.currentEdition | redirectsFor %}{{ pair[0] }} {{ pair[1] }} 302
+{% endfor %}
+# Add individually verified legacy WordPress redirects below. If a legacy URL conflicts with a convenience route, resolve that conflict explicitly.

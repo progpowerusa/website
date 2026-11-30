@@ -5,3 +5,7 @@ public/
 .env.*
 !.env.example
 .DS_Store
+.test-output/
+playwright-report/
+test-results/
+reports/

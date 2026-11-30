@@ -1,0 +1,11 @@
+// Neutral defaults only; replace with design tokens when Figma is ready.
+$default-content-width: 75rem !default;
+:root {
+  --color-bg: #facade;
+  --color-text: #171717;
+  --color-link: #174f9e;
+  --color-focus: #a02070;
+  --content-width: #{$default-content-width};
+  --gutter: clamp(1rem, 3vw, 2rem);
+  color-scheme: light;
+}

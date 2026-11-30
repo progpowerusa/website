@@ -1,21 +1,30 @@
-import collections from "./config/collections.js";
-import filters from "./config/filters.js";
-import shortcodes from "./config/shortcodes.js";
-import drafts from "./config/drafts.js";
-
-export default function (eleventyConfig) {
-  collections(eleventyConfig);
-  filters(eleventyConfig);
-  shortcodes(eleventyConfig);
-  drafts(eleventyConfig);
-  eleventyConfig.setNunjucksEnvironmentOptions({ autoescape: true });
-  eleventyConfig.addPassthroughCopy("src/assets");
-  eleventyConfig.addPassthroughCopy("src/_redirects");
-  eleventyConfig.addWatchTarget("./src/assets/");
-  return {
-    dir: { input: "src", output: "public", includes: "_includes", data: "_data" },
-    templateFormats: ["md", "njk", "html"],
-    markdownTemplateEngine: "njk",
-    htmlTemplateEngine: "njk"
-  };
+import registerAssets from './config/core/assets.js';
+import collections from './config/festival/collections.js';
+import filters from './config/core/filters.js';
+import shortcodes from './config/core/shortcodes.js';
+import publishing from './config/core/publishing.js';
+import { navigationFor, redirectsFor, editionBreadcrumbs } from './config/festival/navigation.js';
+import { labEnabled } from './config/core/environment.js';
+import settings from './src/_data/settings.js';
+export default function (config) {
+  const registered = settings(); // fail early on invalid configuration
+  const assetUrl = registerAssets(config, registered.labEnabled);
+  collections(config); filters(config); shortcodes(config, assetUrl);
+  publishing(config, data => {
+    if (data.edition && !registered.editions.some(e => e.year === data.edition.year)) throw new Error(`Unregistered edition: ${data.edition.year}`);
+  });
+  if (!registered.labEnabled) {
+    config.ignores.add('src/dev/**');
+    for (const year of registered.editionYears) if (!registered.editions.some(e=>e.year===year)) config.ignores.add(`src/editions/${year}/**`);
+  }
+  config.addFilter('navigationFor', navigationFor);
+  config.addFilter('redirectsFor', redirectsFor);
+  config.addFilter('editionBreadcrumbs', editionBreadcrumbs);
+  config.addWatchTarget('./content/');
+  if (registered.labEnabled) config.addWatchTarget('./test/fixtures/festival/');
+  config.setNunjucksEnvironmentOptions({ autoescape:true });
+  // SCSS, JS source and fingerprinted SVGs are compiled, not copied wholesale.
+  config.addPassthroughCopy({'src/assets/static':'assets/static','src/assets/fonts':'assets/fonts'});
+  if (labEnabled()) config.addPassthroughCopy({'test/fixtures/images':'dev/fixtures'});
+  return { dir:{input:'src',output:'public',includes:'_includes',data:'_data'},templateFormats:['md','njk','html'],markdownTemplateEngine:'njk',htmlTemplateEngine:'njk' };
 }

@@ -1,21 +1,12 @@
 ---
 layout: layouts/base.njk
 title: Home
-description: Explore the ProgPower USA festival lineup, festival information and news.
+description: Explore the current ProgPower USA festival edition.
 ---
-<section class="home-intro">
-  <h1>ProgPower USA</h1>
-  <p>Progressive and power metal in Atlanta, Georgia.</p>
-  {% if not site.indexable %}<p>This is a development starter. Festival details and visual design will be added later.</p>{% endif %}
-  <p><a href="/bands/">Explore the lineup</a> · <a href="/festival/">Festival information</a></p>
-</section>
-<section class="home-lineup" aria-labelledby="lineup-heading">
-  <h2 id="lineup-heading">Lineup</h2>
-  <ul>
-  {% for band in collections.bandsVisible %}<li><a href="{{ band.url }}">{{ band.data.title }}</a></li>{% else %}<li>Lineup content has not been added.</li>{% endfor %}
-  </ul>
-</section>
-<section class="home-news" aria-labelledby="news-heading">
-  <h2 id="news-heading">News</h2>
-  <ul>{% for item in collections.newsVisible %}<li><a href="{{ item.url }}">{{ item.data.title }}</a></li>{% else %}<li>No announcements have been added.</li>{% endfor %}</ul>
-</section>
+<h1>{{ site.name }}</h1>
+<p>Current edition: {{ settings.currentEdition }}</p>
+<p><a href="{{ '/' | editionUrl(settings.currentEdition) }}">Explore the current festival</a></p>
+{% set festival = festivalContent.byYear[settings.currentEdition] %}
+{% if festival.event %}<p>Festival dates: {{ festival.event.startDay }} – {{ festival.event.endDay }}{% if festival.event.status == 'fixture' %} (local fixture only){% endif %}</p>{% endif %}
+{% if festival.news.length %}<section class="home__news"><h2>Latest announcements</h2><ul>{% for item in festival.news %}{% if loop.index <= 3 %}<li><a href="{{ item.url }}">{{ item.title }}</a></li>{% endif %}{% endfor %}</ul><p><a href="{{ '/news/' | editionUrl(settings.currentEdition) }}">All news</a></p></section>{% endif %}
+{% if settings.labEnabled %}<p><a href="/dev/">Framework test lab</a></p>{% endif %}

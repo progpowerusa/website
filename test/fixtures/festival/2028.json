@@ -1,0 +1,119 @@
+{
+  "year": 2028,
+  "event": {
+    "status": "fixture",
+    "name": "Fictional 2028 festival fixture",
+    "venueId": "demo-venue",
+    "startDate": "2028-09-10T17:00:00-04:00",
+    "endDate": "2028-09-11T23:00:00-04:00"
+  },
+  "artists": [
+    {
+      "artistId": "demo-aurora",
+      "status": "fixture",
+      "name": "Demo Aurora",
+      "country": "Fictional example",
+      "genres": [
+        "Progressive metal",
+        "Power metal"
+      ],
+      "description": "Local-only artist fixture for 2028.",
+      "biography": [
+        "A different fictional biography for the 2028 return appearance."
+      ],
+      "billingOrder": 1,
+      "links": []
+    }
+  ],
+  "days": [
+    {
+      "id": "day-one",
+      "status": "fixture",
+      "label": "Day 1",
+      "date": "2028-09-10",
+      "order": 1
+    },
+    {
+      "id": "day-two",
+      "status": "fixture",
+      "label": "Day 2",
+      "date": "2028-09-11",
+      "order": 2
+    }
+  ],
+  "venues": [
+    {
+      "id": "demo-venue",
+      "status": "fixture",
+      "name": "Example venue — fictional",
+      "description": "Local-only venue data."
+    }
+  ],
+  "stages": [
+    {
+      "id": "demo-stage",
+      "status": "fixture",
+      "name": "Example stage",
+      "venueId": "demo-venue"
+    }
+  ],
+  "performances": [
+    {
+      "id": "aurora-set",
+      "status": "fixture",
+      "artistId": "demo-aurora",
+      "dayId": "day-one",
+      "stageId": "demo-stage",
+      "start": "2028-09-10T20:00:00-04:00",
+      "end": "2028-09-10T21:00:00-04:00",
+      "order": 1
+    }
+  ],
+  "tickets": [
+    {
+      "id": "demo-pass",
+      "status": "fixture",
+      "name": "Example pass",
+      "description": "Fictional ticket. No purchase link.",
+      "price": {
+        "minorUnits": 12345,
+        "currency": "USD"
+      },
+      "availability": "not-yet-on-sale",
+      "order": 1
+    }
+  ],
+  "sponsors": [
+    {
+      "id": "demo-sponsor",
+      "status": "fixture",
+      "name": "Example sponsor — fictional",
+      "tier": "Example tier",
+      "order": 1
+    }
+  ],
+  "faq": [
+    {
+      "id": "demo-faq",
+      "status": "fixture",
+      "category": "Example category",
+      "question": "Is this real festival information?",
+      "answer": [
+        "No. This content is a local-only fixture."
+      ],
+      "order": 1
+    }
+  ],
+  "news": [
+    {
+      "id": "demo-announcement",
+      "status": "fixture",
+      "title": "Fictional announcement 2028",
+      "description": "Local-only news fixture.",
+      "publishedAt": "2028-01-15",
+      "body": [
+        "This is a demonstration of the news content model."
+      ]
+    }
+  ]
+}

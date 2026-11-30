@@ -8,3 +8,7 @@ eleventyExcludeFromCollections: true
   X-Frame-Options: SAMEORIGIN
 {% if not site.indexable %}  X-Robots-Tag: noindex, follow
 {% endif %}
+
+# Only content-addressed assets receive immutable caching.
+/assets/build/*
+  Cache-Control: public, max-age=31536000, immutable

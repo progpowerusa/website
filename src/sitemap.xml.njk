@@ -4,7 +4,10 @@ eleventyExcludeFromCollections: true
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{% for item in collections.sitemap %}
+{% if site.indexable %}{% for item in collections.sitemap %}
   <url><loc>{{ item.url | absoluteUrl(site.url) }}</loc>{% if item.data.lastModified %}<lastmod>{{ item.data.lastModified | isoDate }}</lastmod>{% endif %}</url>
 {% endfor %}
+{% for item in festivalContent.sitemap %}
+  <url><loc>{{ item.url | absoluteUrl(site.url) }}</loc>{% if item.lastModified %}<lastmod>{{ item.lastModified | isoDate }}</lastmod>{% endif %}</url>
+{% endfor %}{% endif %}
 </urlset>

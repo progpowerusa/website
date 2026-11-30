@@ -1,4 +1,4 @@
-import { launchAllowed } from "../../config/seo.js";
+import { launchAllowed } from "../../config/core/seo.js";
 const settings = {
   name: "ProgPower USA",
   title: "ProgPower USA | Progressive and Power Metal Festival",

@@ -1,0 +1,10 @@
+{% set festival = festivalContent.byYear[edition.year] %}
+{% for ticket in festival.tickets %}
+<section class="ticket" data-ticket-id="{{ ticket.id }}">
+  <h2>{{ ticket.name }}</h2><p>{{ ticket.description }}</p>
+  {% if ticket.price %}<p>{{ ticket.price.formatted }} {{ ticket.price.currency }}</p>{% endif %}
+  <p>Status: {{ ticket.availability | replace('-', ' ') }}</p>
+  {% if ticket.url and ticket.availability == 'on-sale' %}<p><a href="{{ ticket.url }}">Purchase {{ ticket.name }}</a></p>{% endif %}
+  {% if ticket.status == 'fixture' %}<small>Local fixture only</small>{% endif %}
+</section>
+{% else %}<p>Confirmed ticket information to be added.</p>{% endfor %}

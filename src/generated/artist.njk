@@ -1,0 +1,20 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: festivalContent.profiles
+  size: 1
+  alias: entry
+permalink: "{{ entry.url }}"
+eleventyExcludeFromCollections: true
+---
+<article class="band">
+  <h1>{{ entry.name }}</h1>
+  {% include "festival/record-status.njk" %}
+  {% if entry.logo %}<img class="band__logo" src="{{ entry.logo.path | assetUrl }}" width="{{ entry.logo.width }}" height="{{ entry.logo.height }}" alt="{{ entry.name }} logo">{% endif %}
+  <p class="band__country">{{ entry.country }}</p>
+  {% if entry.genres.length %}<p class="band__genre">{{ entry.genres | join(', ') }}</p>{% endif %}
+  {% if settings.features.cloudinary and cloudinary.cloudName and entry.image %}{% cloudinaryImage entry.image.id, entry.image.alt, { preset: 'artist', width: entry.image.width, height: entry.image.height, fit: entry.image.fit, version: entry.image.version } %}{% endif %}
+  <div class="band__description">{% for paragraph in entry.biography %}<p>{{ paragraph }}</p>{% endfor %}</div>
+  {% if entry.performances.length %}<section class="band__performances"><h2>Festival appearances</h2><ul>{% for performance in entry.performances %}<li>{% include "festival/performance-details.njk" %}</li>{% endfor %}</ul><a href="{{ '/schedule/' | editionUrl(entry.edition.year) }}">Full festival schedule</a></section>{% endif %}
+  {% if entry.links.length %}<section class="band__links"><h2>Artist links</h2><ul>{% for link in entry.links %}<li><a href="{{ link.url }}">{{ link.label }}</a></li>{% endfor %}</ul></section>{% endif %}
+</article>

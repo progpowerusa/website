@@ -1,3 +1,0 @@
-# Add verified legacy WordPress redirects here, one per line.
-# /old-path/ /new-path/ 301
-# Do not add a catch-all redirect: preserve genuine 404 responses.

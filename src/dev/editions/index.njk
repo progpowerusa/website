@@ -1,0 +1,7 @@
+---
+layout: layouts/page.njk
+title: Edition routing
+description: Local framework test fixture.
+---
+<ul>{% for e in settings.editions %}<li><a href="{{ "/" | editionUrl(e.year) }}">{{ e.year }}</a> — <a href="{{ "/bands/example-band/" | editionUrl(e.year) }}">Sample profile</a></li>{% endfor %}</ul>
+<p><a href="/dev/">Test lab</a></p>

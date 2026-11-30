@@ -1,0 +1,19 @@
+---
+layout: layouts/page.njk
+title: Festival content test lab
+description: Local-only festival content diagnostics.
+---
+<p>All demo records are fictional. The production data files in <code>content/</code> start empty.</p>
+{% for e in settings.editions %}
+{% set festival = festivalContent.byYear[e.year] %}
+<section class="content-lab__edition">
+  <h2>{{ e.year }}</h2>
+  <p>{{ festival.listedArtists.length }} listed artists · {{ festival.days.length }} schedule days · {{ festival.news.length }} listed news items</p>
+  <ul>
+    {% for item in [{ label: 'Edition home', path: '/' }, { label: 'Lineup', path: '/lineup/' }, { label: 'Schedule', path: '/schedule/' }, { label: 'Tickets', path: '/tickets/' }, { label: 'Venue, FAQ and sponsors', path: '/information/' }, { label: 'News', path: '/news/' }] %}<li><a href="{{ item.path | editionUrl(e.year) }}">{{ item.label }} {{ e.year }}</a></li>{% endfor %}
+  </ul>
+</section>
+{% endfor %}
+<h2>Publication tests</h2>
+<ul>{% for entry in festivalContent.profiles %}{% if entry.draft or entry.unlisted %}<li><a href="{{ entry.url }}">{{ entry.name }} ({{ entry.status }})</a></li>{% endif %}{% endfor %}{% for entry in festivalContent.articles %}{% if entry.draft or entry.unlisted %}<li><a href="{{ entry.url }}">{{ entry.title }} ({{ entry.status }})</a></li>{% endif %}{% endfor %}</ul>
+<p><a href="/dev/">Test lab</a></p>

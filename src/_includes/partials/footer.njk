@@ -1,1 +1,32 @@
-<footer class="site-footer"><p>{{ site.name }}</p></footer>
+<footer class="site-footer">
+    <p>{{ site.name }}</p>
+
+    {% if buildInfo.showFooter %}
+    <div class="site-footer__build-info">
+        <small>
+            <strong>Framework v{{ buildInfo.framework }}</strong>
+            | Eleventy {{ buildInfo.eleventy }}
+            | Node.js {{ buildInfo.node }}
+            | Dart Sass {{ buildInfo.sass }}
+            | esbuild {{ buildInfo.esbuild }}
+            | SVGO {{ buildInfo.svgo }}
+            | Playwright {{ buildInfo.playwright }}
+        </small>
+        <br>
+        <small>
+            {{ buildInfo.environment }} / {{ buildInfo.context }}
+            {% if buildInfo.branch %}| Branch: {{ buildInfo.branch }}{% endif %}
+            {% if buildInfo.commit %}| Commit: {{ buildInfo.commit }}{% endif %}
+            | Generated: <time datetime="{{ buildInfo.generatedAt }}">{{ buildInfo.generatedAt }}</time>
+        </small>
+        <br>
+        <small>
+            Active edition: {{ settings.currentEdition }}
+            {% if edition %}| Page edition: {{ edition.year }}{% endif %}
+            | Indexing: {% if not seo.noindex %}enabled{% else %}disabled{% endif %}
+            | View Transitions: {% if settings.features.viewTransitions %}on{% else %}off{% endif %}
+            | Cloudinary feature: {% if settings.features.cloudinary %}on{% else %}off{% endif %}
+        </small>
+    </div>
+    {% endif %}
+</footer>

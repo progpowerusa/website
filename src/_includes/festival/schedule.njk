@@ -1,0 +1,11 @@
+{% set festival = festivalContent.byYear[edition.year] %}
+{% if festival.days.length or festival.unscheduled.length %}
+<p>Times are shown in the local event time as entered (24-hour format).</p>
+{% for day in festival.days %}
+<section class="schedule__day" id="{{ day.id }}">
+  <h2>{{ day.label }} — <time datetime="{{ day.date }}">{{ day.date }}</time></h2>
+  <ul>{% for performance in day.performances %}<li class="schedule__performance"><a href="{{ performance.artist.url }}">{{ performance.artist.name }}</a> · {% include "festival/performance-details.njk" %}</li>{% else %}<li>Running order to be announced.</li>{% endfor %}</ul>
+</section>
+{% endfor %}
+{% if festival.unscheduled.length %}<section class="schedule__unscheduled"><h2>Schedule to be announced</h2><ul>{% for performance in festival.unscheduled %}<li><a href="{{ performance.artist.url }}">{{ performance.artist.name }}</a> · {% include "festival/performance-details.njk" %}</li>{% endfor %}</ul></section>{% endif %}
+{% else %}<p>Confirmed schedule to be added.</p>{% endif %}

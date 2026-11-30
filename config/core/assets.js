@@ -1,0 +1,64 @@
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { join, dirname, resolve, relative, sep } from 'node:path';
+import * as sass from 'sass';
+import { build } from 'esbuild';
+import { optimize } from 'svgo';
+import { assetKey, hashedAsset, resolveAsset } from './asset-utils.js';
+
+async function files(dir) {
+  const results=[];
+  let entries; try { entries=await readdir(dir,{withFileTypes:true}); } catch(e) { if(e.code==='ENOENT') return results; throw e; }
+  for(const entry of entries.sort((a,b)=>a.name.localeCompare(b.name))) {
+    if(entry.name.startsWith('.')) continue;
+    const path=join(dir,entry.name);
+    if(entry.isDirectory()) results.push(...await files(path));
+    else if(entry.isFile()) results.push(path);
+  }
+  return results;
+}
+// Opt-in only: do not use SVGO's default preset on interactive posters.
+// Preserve IDs, groups, classes, descriptions, viewBox, filters and animation markup.
+export function optimizeStandaloneSvg(source) {
+  return optimize(source,{multipass:false,plugins:['cleanupAttrs','sortAttrs']}).data;
+}
+export async function buildAssets({output,development=false,lab=false,root=process.cwd()}) {
+  const manifest=new Map(); const source=join(root,'src','assets');
+  async function emit(key,data) {
+    key=assetKey(key);
+    if(manifest.has(key)) throw new Error(`Duplicate asset ${key}`);
+    const url=hashedAsset(key,data); const path=join(output,url.slice(1));
+    await mkdir(dirname(path),{recursive:true}); await writeFile(path,data);
+    manifest.set(key,url); return url;
+  }
+  // All SVGs and fonts can be fingerprinted; only svg/optimized opts in to SVGO.
+  for(const folder of ['svg','fonts','editions']) for(const path of await files(join(source,folder))) {
+    const key=relative(source,path).split(sep).join('/');
+    let data=await readFile(path);
+    if(key.startsWith('svg/optimized/') && /\.svg$/i.test(key)) data=optimizeStandaloneSvg(data.toString('utf8'));
+    await emit(key,data);
+  }
+  if(lab) await emit('svg/lab/optimized-mark.svg',optimizeStandaloneSvg(await readFile(join(root,'test/fixtures/images/optimized-mark.svg'),'utf8')));
+  // Dart Sass handles nesting, modules, variables, mixins and production compression.
+  // asset-url("fonts/example.woff2") emits a hashed URL for use in CSS declarations.
+  for(const name of ['main','transitions']) {
+    const result=sass.compile(join(source,'scss',`${name}.scss`),{
+      style:development?'expanded':'compressed',loadPaths:[join(source,'scss')],
+      functions:{'asset-url($path)':args=>new sass.SassString(`url("${resolveAsset(manifest,args[0].assertString('path').text)}")`,{quotes:false})}
+    });
+    await emit(`css/${name}.css`,result.css);
+  }
+  const js=await build({absWorkingDir:root,entryPoints:[join(source,'js','site.js')],bundle:true,write:false,platform:'browser',format:'esm',target:'es2020',minify:!development,legalComments:'inline',outfile:join(output,'site.js')});
+  if(js.outputFiles.length!==1) throw new Error('Expected one JS bundle; import CSS via Sass and reference external files explicitly.');
+  await emit('js/site.js',js.outputFiles[0].contents);
+  return manifest;
+}
+export default function registerAssets(config,lab) {
+  let manifest=new Map();
+  config.addFilter('assetUrl',key=>resolveAsset(manifest,key));
+  config.on('eleventy.before',async ({directories,dir,runMode,outputMode})=>{
+    if(outputMode && outputMode!=='fs') throw new Error('Asset builds require filesystem output');
+    manifest=await buildAssets({output:resolve((directories||dir).output),development:runMode==='serve'||runMode==='watch',lab});
+  });
+  config.addWatchTarget('./src/assets/');
+  return key=>resolveAsset(manifest,key);
+}

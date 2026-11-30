@@ -7,4 +7,9 @@
   command = "npm run dev"
   targetPort = 8080
   port = 8888
-# Set SITE_INDEXABLE=true in Netlify production environment only when ready.
+[context.branch-deploy.environment]
+  SITE_INDEXABLE = "false"
+[context.deploy-preview.environment]
+  SITE_INDEXABLE = "false"
+# Production defaults to noindex unless launchReady AND production-scoped SITE_INDEXABLE=true.
+# Enable branch deploys for develop in Netlify UI.

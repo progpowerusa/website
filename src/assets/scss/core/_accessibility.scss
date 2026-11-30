@@ -1,0 +1,4 @@
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
+.skip-link { position: absolute; top: .5rem; left: .5rem; padding: .75rem; background: var(--color-bg); transform: translateY(-200%); z-index: 10; }
+.skip-link:focus { transform: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
