@@ -1,0 +1,6 @@
+{# Import the helpers with {% from "components/svg.njk" import svg, artistLogo, svgAsset, svgInline, svgImage %}. #}
+{% macro svg(name, options={}) %}{{ name | svgMarkup(options) | safe }}{% endmacro %}
+{% macro artistLogo(artist, options={}) %}{{ artist | artistLogoMarkup(options) | safe }}{% endmacro %}
+{% macro svgAsset(path, options={}) %}{{ path | svgAssetMarkup(options) | safe }}{% endmacro %}
+{% macro svgImage(path, options={}) %}{{ path | svgAssetMarkup(options | mergeSvgImageOptions) | safe }}{% endmacro %}
+{% macro svgInline(path, options={}) %}{{ path | svgInlineMarkup(options) | safe }}{% endmacro %}

@@ -22,7 +22,7 @@ function dependencies(name,seen=new Set()) {
   seen.add(name); const text=sources.get(name)||'';
   let refs=[];
   if(name.endsWith('.html')) {
-    for(const tag of text.matchAll(/<(?:link|script|img|source|video|audio)\b[^>]*>/gi)) {
+    for(const tag of text.matchAll(/<(?:link|script|img|source|video|audio|use)\b[^>]*>/gi)) {
       if(/^<link/i.test(tag[0])&&!/\brel\s*=\s*["'](?:stylesheet|preload|icon)["']/i.test(tag[0])) continue;
       // src fallback is counted; srcset alternatives and lazy scheduling need real browser measurements.
       for(const attr of tag[0].matchAll(/\b(?:href|src|poster)\s*=\s*["']([^"']*)["']/gi)) refs.push(attr[1]);
@@ -38,7 +38,7 @@ const pages=[...records.keys()].filter(n=>n.endsWith('.html')).map(name=>{
 const files=[...records.values()].sort((a,b)=>b.brotli-a.brotli);
 const totals=Object.fromEntries(['raw','gzip','brotli'].map(key=>[key,files.reduce((s,f)=>s+f[key],0)]));
 const warnings=[...files.filter(f=>f.overBudget).map(f=>`${f.name}: ${(f.brotli/1000).toFixed(1)} KB exceeds ${f.budgetKB} KB`),...pages.filter(p=>p.overBudget).map(p=>`${p.name}: local referenced assets exceed ${budgets.localPage} KB` )];
-const report={generatedAt:new Date().toISOString(),budgets,totals,files,pages,warnings,notes:['Estimated Brotli and gzip sizes of local files, with raw sizes for binary assets.','Page totals deduplicate local referenced assets within a page, count src fallback rather than srcset choices, and are not measured initial network transfers.','Cloudinary, external scripts, caching across pages, request latency, actual device resolution and Core Web Vitals are excluded.']};
+const report={generatedAt:new Date().toISOString(),budgets,totals,files,pages,warnings,notes:['Estimated Brotli and gzip sizes of local files, with raw sizes for binary assets.','Page totals deduplicate local referenced assets (including SVG sprite references) within a page, count src fallback rather than srcset choices, and are not measured initial network transfers.','Cloudinary, external scripts, caching across pages, request latency, actual device resolution and Core Web Vitals are excluded.']};
 await mkdir(destination,{recursive:true}); await writeFile(join(destination,'performance.json'),JSON.stringify(report,null,2)+'\n');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const kb=n=>(n/1000).toFixed(2);

@@ -1,7 +1,564 @@
 {
   "year": 2027,
   "event": null,
-  "artists": [],
+  "artists": [
+    {
+      "artistId": "eluveitie",
+      "status": "published",
+      "name": "Eluveitie",
+      "country": "Switzerland",
+      "genres": [
+        "Folk Metal",
+        "Melodic Death Metal"
+      ],
+      "description": "Swiss folk metal combining Celtic instrumentation and melodic death metal.",
+      "biography": [
+        "ELUVEITIE, formed in 2002 by Chrigel Glanzmann, has consistently merged modern metal with Celtic musical traditions. Originating from the Swiss Alps and deeply rooted in Celtic history, mythology, and spirituality, the band has become a cornerstone of the modern metal scene. Their debut, Vên (2004), set the stage for a unique blend of melodic death metal and traditional folk. Subsequent albums like Slania, Everything Remains (As It Never Was), Helvetios, and Origins solidified their reputation. The acoustic albums Evocation I – The Arcane Dominion and Evocation II – Pantheon showcased their versatility.",
+        "In 2022, ELUVEITIE released the singles 'Aidus' and 'Exile of the Gods,' marking a new chapter in their musical journey and thematical cycle pursuing the lyrical concept opened by their last studio album Ategnatos. These tracks were followed by the announcement of their upcoming album, ÀNV, set for release in April 2025. The first single sfrom this album, 'Premonition', and 'The Prodigal Ones' has just been unveiled, offering a glimpse into the band's evolving sound.",
+        "Over the years, ELUVEITIE has undergone lineup changes, including their latest addition with Lea-Sophie Fischer on violin in May 2024. Despite these changes, the band's essence and soul remains untouched. With nine studio albums, numerous tours all around the globe, and headline shows worldwide, ELUVEITIE continues to be a dynamic force in the metal genre.",
+        "As they approach the release of ÀNV, ELUVEITIE remains committed to their roots while exploring new musical horizons. Coming as one of their most profound and earnest albums, ÀNV presents a result of more than 20 years of intense involvement with Celtic mythology and spirituality, translating deeply pagan knowledge for a modern generation. ELUVEITIE's journey reflects a dedication to authenticity and innovation, ensuring their place as a defining presence in modern metal.",
+        "ELUVEITIE are:",
+        "Chrigel Glanzmann - vocals, whistles, mandola, bagpipes, bodhran\nFabienne Erni - vocals, celtic harp, mandola\nAlain Ackermann - drums\nRafael Salzmann - guitars\nJonas Wolf - guitars\nKay Brem - bass\nMatteo Sisti - whistles, bagpipes, mandola\nLea-Sophie Fischer - fiddle"
+      ],
+      "billingOrder": 1,
+      "logo": {
+        "path": "editions/2027/logos/eluveitie.svg",
+        "width": 2172,
+        "height": 724
+      },
+      "image": null,
+      "links": [
+        {
+          "label": "Official Website",
+          "url": "https://www.eluveitie.ch/"
+        },
+        {
+          "label": "Official Links",
+          "url": "https://linktr.ee/eluveitie"
+        }
+      ],
+      "unlisted": false,
+      "noindex": false
+    },
+    {
+      "artistId": "wind-rose",
+      "status": "published",
+      "name": "Wind Rose",
+      "country": "Italy",
+      "genres": [
+        "Power Metal",
+        "Folk Metal"
+      ],
+      "description": "Italian fantasy-inspired power metal with folk melodies and dwarven themes.",
+      "biography": [
+        "Italian dwarven power metal army WIND ROSE returns to the forge with their new\nalbum, Trollslayer, out October 4, 2024 via Napalm Records! Exploding onto the scene\nwith viral appearances on TikTok and amassing almost half a million followers on the\nplatform, as well as almost a million monthly listeners, WIND ROSE have solidified their\nreputation as a powerhouse in the modern power metal scene.\nEveryone remembers WIND ROSE’s breakout hit, “Diggy Diggy Hole“ from Wintersaga,\nwhich amassed over 50 million streams and views across platforms. Their subsequent\nalbum, Warfront, further cemented their popularity, debuting Top 10 on the US Current\nHard Music Albums chart. Trollslayer arrives right before their biggest and most\nimmense European tour ever alongside Powerwolf and Hammerfall, and promises the\nperfect blend of signature party anthems alongside select deeper, more serious tracks.\nTrollslayer starts-off with the epic instrumental “Of Ice and Blood“, setting the stage for\nthe fiery energy to come. Next up is the electrifying “Dance of the Axes“, a potent mix of\ncatchy refrains and guttural growls. It is directly followed by two party anthems, “The\nGreat Feast Underground“ – which overtakes the listener with crazy dwarven drinking\nrhythms – as well as throwing the gauntlet with the anthem “Rock and Stone“, a party\ntrack inspired by space dwarf first-person shooter video game Deep Rock Galactic. The\nalbum continues with three deep and catchy anthems – the fast “Home of the Twilight“,\nthe upbeat “To Be a Dwarf“, and the Warhammer-inspired title track “Trollslayer“. The\nalbum concludes with the gripping “No More Sorrow“, showcasing WIND ROSE's ability\nto weave moments of emotional depth into their music. This track proves that even the\nmightiest dwarven warriors carry the weight of loss and hardship!\nTrollslayer brings the listener into an unforgettable journey through the caves of metal,\ncapturing the epic, medieval spirit of the dwarves!"
+      ],
+      "billingOrder": 2,
+      "logo": {
+        "path": "editions/2027/logos/wind-rose.svg",
+        "width": 2135,
+        "height": 736
+      },
+      "image": null,
+      "links": [
+        {
+          "label": "Official Website",
+          "url": "https://www.windroseofficial.com/"
+        },
+        {
+          "label": "Bandcamp",
+          "url": "https://wind-rose.bandcamp.com/"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@WindRoseOfficial"
+        }
+      ],
+      "unlisted": false,
+      "noindex": false
+    },
+    {
+      "artistId": "nevermore",
+      "status": "published",
+      "name": "Nevermore",
+      "country": "USA",
+      "genres": [
+        "Progressive Metal",
+        "Thrash Metal"
+      ],
+      "description": "Seattle progressive metal returns with Jeff Loomis, Van Williams and a new lineup.",
+      "biography": [
+        "NEVERMORE enters 2026 with purpose, fire, and a clear sense of who they are. Forged in the aftermath of Sanctuary, the band carved out a sound defined by precision musicianship, fearless songwriting, and emotional intensity. From their self-titled debut in 1995 through landmark releases such as Dead Heart in a Dead World and This Godless Endeavor, NEVERMORE built a global following and a reputation as one of modern metal’s most distinctive voices.",
+        "Now that legacy moves forward under the leadership of guitarist Jeff Loomis and drummer Van Williams, joined by guitarist Jack Cattoi, bassist Semir Özerkan, and vocalist Berzan Önen. After years apart, the spark that first ignited the band has returned with renewed focus. For Van, the timing feels natural. “It’s been brewing for quite a while and has just started to manifest itself into the now. So what better time is there to kick things off than now?”",
+        "The first week of rehearsals confirmed that instinct. “For me personally it’s very different on a lot of levels,” Van says. “We’ve always had an amazing time playing in the past, and now after spending an amazing week of our first ever rehearsals I left relieved, stoked, and motivated more than ever for our first shows.” The atmosphere was immediate and unforced. “Everyone was pretty comfortable right out the gate. We laughed probably more than we actually played. But we played a lot and actually added a few more songs so it was very productive.” That energy translated into a setlist already 25 songs deep, enough material to power multiple headline performances.",
+        "Chemistry drove every decision. “Chemistry is everything and it was crucial in these decisions,” Van explains. “Getting together for the first rehearsals just solidified our choices.” The renewed bond carries the same work ethic that defined the band’s rise. “One thing about NEVERMORE, we never really missed any days unless we really had to. The band always gave 110 percent and I can see with this group I’m playing with we will do just that.” He reflects on the creative paths left behind by Warrel Dane. “Warrel left us a lot of different roads to explore within his lyrical content, so whatever the future holds will likely honor and echo some of these paths he’s made us aware of.”",
+        "New music is already taking shape. Van smiles at the early results. “If the new music had to be described by one word, that would have to be delicious. Because it’s so good it’s gonna leave you hungry for more.” The writing process is unfolding alongside preparations for the stage, with the band focused equally on honoring the catalog and building what comes next.",
+        "The addition of Berzan signaled a powerful evolution. Jeff remembers the first time he saw Berzan’s audition video. “He really stood out strong in so many ways upon a first listen. I could really feel the emotion and passion when I heard him sing for the first time. He wasn’t just going through the motions.” The connection was immediate. “I could tell right away that he was a fan of Warrel’s singing just by the way he delivered and said certain words. I was really blown away at first watch.”",
+        "For Jeff, what makes Berzan right for the band lies in both reverence and range. “Each singer has such a distinct tone and style. We really appreciate that Berzan can nail Warrel’s style, but he also has the ability to sing in other styles as well that will push the band in different musical directions.” He sees possibility in that flexibility. “It’s kind of like having different sports cars in a garage. You don’t want to drive just one, you want to take all of them out for a spin.” The core sound remains unmistakable, now expanded with new textures and ideas.",
+        "There are unexpected dimensions as well. “He can do some very cool Tibetan monophonic chanting stuff that’s mind blowing,” Jeff says with a laugh. Beyond technique, it is Berzan’s mindset that resonates most. “He’s his own person who doesn’t need to prove anything. He’s really honored to be able to deliver these songs for people and to honor Warrel’s legacy, but also to start a new beginning for NEVERMORE.”",
+        "Rehearsals have balanced deep catalog exploration with fresh writing. “We’ve rehearsed 25 songs so far for the upcoming live shows,” Jeff notes. “Between playing and just getting back out in the public eye, we are focused on songwriting as well. These next months will really bring most of the songwriting together to finally complete all the songs.”",
+        "The history of NEVERMORE includes an extraordinary lineage of musicians who shaped its evolution. Guitarists Pat O’Brien, Tim Calvert, Steve Smyth, and Chris Broderick each left a distinct imprint on the band’s catalog and live presence. Bassist Jim Sheppard played a central role in shaping the band’s identity during its defining years.",
+        "Following the band’s disbandment, Jeff Loomis released the acclaimed solo albums Zero Order Phase and Plains of Oblivion, co founded Conquering Dystopia, and spent nearly a decade as a member of Arch Enemy, contributing to releases including Will to Power and Deceivers. Van Williams remained active through projects such as Ashes of Ares and Ghost Ship Octavius. Warrel Dane continued creating until his passing in 2017, leaving behind a body of work that continues to inspire musicians and fans worldwide.",
+        "As NEVERMORE steps into 2026, the mission is grounded in honesty and intensity. Jeff captures the heart of it. “Van and I are super passionate about the band. What we deliver and bring back to the audience is us wanting to hear those old tracks again just as much as the fans. We obviously want our old fans there every step of the way, but also look forward to meeting a new generation of fans as well.”",
+        "Older. Wiser. Still loud."
+      ],
+      "billingOrder": 3,
+      "logo": {
+        "path": "editions/2027/logos/nevermore.svg",
+        "width": 2172,
+        "height": 724
+      },
+      "image": null,
+      "links": [
+        {
+          "label": "Official Website",
+          "url": "https://nevermoreofficial.com/"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@NEVERMOREband"
+        }
+      ],
+      "unlisted": false,
+      "noindex": false
+    },
+    {
+      "artistId": "heat",
+      "status": "published",
+      "name": "H.E.A.T",
+      "country": "Sweden",
+      "genres": [
+        "Melodic Hard Rock",
+        "Arena Rock"
+      ],
+      "description": "Swedish melodic hard rock built around powerful vocals, guitar hooks and arena-sized choruses.",
+      "biography": [
+        "a"
+      ],
+      "billingOrder": 4,
+      "logo": {
+        "path": "editions/2027/logos/heat.svg",
+        "width": 2172,
+        "height": 724
+      },
+      "image": null,
+      "links": [
+        {
+          "label": "Official Website",
+          "url": "https://www.heatsweden.com/"
+        },
+        {
+          "label": "Official Links",
+          "url": "https://linktr.ee/heatsweden"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@heatswedenofficial"
+        }
+      ],
+      "unlisted": false,
+      "noindex": false
+    },
+    {
+      "artistId": "unleash-the-archers",
+      "status": "published",
+      "name": "Unleash the Archers",
+      "country": "Canada",
+      "genres": [
+        "Power Metal",
+        "Melodic Death Metal"
+      ],
+      "description": "Canadian power metal uniting soaring vocals, speed and concept-driven songwriting.",
+      "biography": [
+        "a"
+      ],
+      "billingOrder": 5,
+      "logo": {
+        "path": "editions/2027/logos/unleash-the-archers.svg",
+        "width": 2508,
+        "height": 627
+      },
+      "image": null,
+      "links": [
+        {
+          "label": "Official Website",
+          "url": "https://www.unleashthearchers.com/"
+        },
+        {
+          "label": "Bandcamp",
+          "url": "https://unleashthearchers.bandcamp.com/"
+        }
+      ],
+      "unlisted": false,
+      "noindex": false
+    },
+    {
+      "artistId": "lynch-mob",
+      "status": "published",
+      "name": "Lynch Mob",
+      "country": "USA",
+      "genres": [
+        "Hard Rock",
+        "Heavy Metal"
+      ],
+      "description": "George Lynch’s hard rock band, celebrating the 40th anniversary of Dokken’s Back for the Attack at ProgPower USA.",
+      "biography": [
+        "a"
+      ],
+      "billingOrder": 6,
+      "logo": {
+        "path": "editions/2027/logos/lynch-mob.svg",
+        "width": 2172,
+        "height": 724
+      },
+      "image": null,
+      "links": [
+        {
+          "label": "George Lynch Official Website",
+          "url": "https://georgelynch.com/"
+        },
+        {
+          "label": "Record Label",
+          "url": "https://ftp.frontiers.it/album/6118"
+        }
+      ],
+      "unlisted": false,
+      "noindex": false
+    },
+    {
+      "artistId": "masterplan",
+      "status": "published",
+      "name": "Masterplan",
+      "country": "International",
+      "genres": [
+        "Power Metal",
+        "Melodic Metal"
+      ],
+      "description": "German-founded international power metal led by former Helloween guitarist Roland Grapow.",
+      "biography": [
+        "a"
+      ],
+      "billingOrder": 7,
+      "logo": {
+        "path": "editions/2027/logos/masterplan.svg",
+        "width": 2172,
+        "height": 724
+      },
+      "image": null,
+      "links": [
+        {
+          "label": "Official Website",
+          "url": "https://www.master-plan.net/"
+        },
+        {
+          "label": "Official Links",
+          "url": "https://bio.site/masterplan.official"
+        }
+      ],
+      "unlisted": false,
+      "noindex": false
+    },
+    {
+      "artistId": "metal-church",
+      "status": "published",
+      "name": "Metal Church",
+      "country": "USA",
+      "genres": [
+        "Heavy Metal",
+        "Thrash Metal",
+        "US Power Metal"
+      ],
+      "description": "American heavy metal veterans combining traditional metal and thrash with a renewed lineup.",
+      "biography": [
+        "a"
+      ],
+      "billingOrder": 8,
+      "logo": {
+        "path": "editions/2027/logos/metal-church.svg",
+        "width": 1254,
+        "height": 1254
+      },
+      "image": null,
+      "links": [
+        {
+          "label": "Official Website",
+          "url": "https://www.metalchurchofficial.com/home"
+        }
+      ],
+      "unlisted": false,
+      "noindex": false
+    },
+    {
+      "artistId": "vision-divine",
+      "status": "published",
+      "name": "Vision Divine",
+      "country": "Italy",
+      "genres": [
+        "Power Metal",
+        "Progressive Metal"
+      ],
+      "description": "Italian progressive power metal with melodic vocals, intricate arrangements and keyboards.",
+      "biography": [
+        "a"
+      ],
+      "billingOrder": 10,
+      "logo": {
+        "path": "editions/2027/logos/vision-divine.svg",
+        "width": 2170,
+        "height": 725
+      },
+      "image": null,
+      "links": [
+        {
+          "label": "Official Facebook",
+          "url": "https://www.facebook.com/visiondivineofficial"
+        },
+        {
+          "label": "Record Label",
+          "url": "https://scarletrecords.com/artists/vision-divine-2/"
+        }
+      ],
+      "unlisted": false,
+      "noindex": false
+    },
+    {
+      "artistId": "triosphere",
+      "status": "published",
+      "name": "Triosphere",
+      "country": "Norway",
+      "genres": [
+        "Progressive Metal",
+        "Power Metal",
+        "Heavy Metal"
+      ],
+      "description": "Norwegian heavy metal with progressive songwriting, strong melodies and Ida Haukland’s vocals.",
+      "biography": [
+        "a"
+      ],
+      "billingOrder": 11,
+      "logo": {
+        "path": "editions/2027/logos/triosphere.svg",
+        "width": 2584,
+        "height": 868
+      },
+      "image": null,
+      "links": [
+        {
+          "label": "Official Website",
+          "url": "https://thetriosphere.com/"
+        },
+        {
+          "label": "Booking Agency",
+          "url": "https://dragon-productions.eu/artist/triosphere/"
+        }
+      ],
+      "unlisted": false,
+      "noindex": false
+    },
+    {
+      "artistId": "einar-solberg",
+      "status": "published",
+      "name": "Einar Solberg",
+      "country": "Norway",
+      "genres": [
+        "Progressive Rock",
+        "Art Rock",
+        "Progressive Metal"
+      ],
+      "description": "Leprous vocalist and composer exploring a broader musical palette through his solo work.",
+      "biography": [
+        "a"
+      ],
+      "billingOrder": 12,
+      "logo": {
+        "path": "editions/2027/logos/einar-solberg.svg",
+        "width": 2172,
+        "height": 724
+      },
+      "image": null,
+      "links": [
+        {
+          "label": "Official Website",
+          "url": "https://einarsolberg.com/"
+        }
+      ],
+      "unlisted": false,
+      "noindex": false
+    },
+    {
+      "artistId": "silent-skies",
+      "status": "published",
+      "name": "Silent Skies",
+      "country": "International",
+      "genres": [
+        "Atmospheric Rock",
+        "Ambient",
+        "Cinematic Music"
+      ],
+      "description": "Tom S. Englund and Vikram Shankar’s atmospheric project centered on voice, piano and orchestral textures.",
+      "biography": [
+        "a"
+      ],
+      "billingOrder": 13,
+      "logo": {
+        "path": "editions/2027/logos/silent-skies.svg",
+        "width": 2508,
+        "height": 627
+      },
+      "image": null,
+      "links": [
+        {
+          "label": "Bandcamp",
+          "url": "https://silentskiessweden.bandcamp.com/"
+        },
+        {
+          "label": "Record Label",
+          "url": "https://napalmrecords.com/english/silent-skies"
+        }
+      ],
+      "unlisted": false,
+      "noindex": false
+    },
+    {
+      "artistId": "ihlo",
+      "status": "published",
+      "name": "Ihlo",
+      "country": "United Kingdom",
+      "genres": [
+        "Progressive Metal",
+        "Electronic Rock"
+      ],
+      "description": "British progressive metal combining heavy rhythmic guitars, electronic textures and melodic vocals.",
+      "biography": [
+        "a"
+      ],
+      "billingOrder": 14,
+      "logo": {
+        "path": "editions/2027/logos/ihlo.svg",
+        "width": 2172,
+        "height": 724
+      },
+      "image": null,
+      "links": [
+        {
+          "label": "Official Website",
+          "url": "https://ihlo.co.uk/"
+        },
+        {
+          "label": "Official Links",
+          "url": "https://linktr.ee/ihlo"
+        },
+        {
+          "label": "Record Label",
+          "url": "https://kscopemusic.com/artists/ihlo/"
+        }
+      ],
+      "unlisted": false,
+      "noindex": false
+    },
+    {
+      "artistId": "royal-sorrow",
+      "status": "published",
+      "name": "Royal Sorrow",
+      "country": "Finland",
+      "genres": [
+        "Progressive Metal",
+        "Alternative Metal"
+      ],
+      "description": "Finnish progressive metal mixing modern heavy riffs, electronic production and alternative melodies.",
+      "biography": [
+        "a"
+      ],
+      "billingOrder": 15,
+      "logo": {
+        "path": "editions/2027/logos/royal-sorrow.svg",
+        "width": 1672,
+        "height": 941
+      },
+      "image": null,
+      "links": [
+        {
+          "label": "Official Website",
+          "url": "https://royalsorrow.com/"
+        },
+        {
+          "label": "Record Label",
+          "url": "https://www.insideoutmusic.com/new/royal-sorrow-3"
+        }
+      ],
+      "unlisted": false,
+      "noindex": false
+    },
+    {
+      "artistId": "power-paladin",
+      "status": "published",
+      "name": "Power Paladin",
+      "country": "Iceland",
+      "genres": [
+        "Power Metal"
+      ],
+      "description": "Icelandic melodic power metal with fantasy storytelling, bright keyboard melodies and fast guitars.",
+      "biography": [
+        "a"
+      ],
+      "billingOrder": 16,
+      "logo": {
+        "path": "editions/2027/logos/power-paladin.svg",
+        "width": 1448,
+        "height": 1086
+      },
+      "image": null,
+      "links": [
+        {
+          "label": "Official Website",
+          "url": "https://www.powerpaladin.is/"
+        },
+        {
+          "label": "Record Label",
+          "url": "https://opus.reigningphoenixmusic.com/rpm-roar-artists?catid=48&id=716%3Apower-paladin&view=article"
+        }
+      ],
+      "unlisted": false,
+      "noindex": false
+    },
+    {
+      "artistId": "advent-horizon",
+      "status": "published",
+      "name": "Advent Horizon",
+      "country": "USA",
+      "genres": [
+        "Progressive Rock",
+        "Progressive Metal"
+      ],
+      "description": "Utah progressive rock combining intricate musicianship and emotionally focused songwriting.",
+      "biography": [
+        "a"
+      ],
+      "billingOrder": 17,
+      "logo": {
+        "path": "editions/2027/logos/advent-horizon.svg",
+        "width": 2009,
+        "height": 783
+      },
+      "image": null,
+      "links": [
+        {
+          "label": "Official Website",
+          "url": "https://www.adventhorizonmusic.com/"
+        },
+        {
+          "label": "Bandcamp",
+          "url": "https://adventhorizon.bandcamp.com/"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/channel/UCm6hTZahrL4S32zHdFKzZvQ"
+        }
+      ],
+      "unlisted": false,
+      "noindex": false
+    }
+  ],
   "days": [],
   "venues": [],
   "stages": [],

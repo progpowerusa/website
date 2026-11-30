@@ -9,7 +9,7 @@ import settings from '../../src/_data/settings.js';
 import cloudinary from '../../src/_data/cloudinary.js';
 
 const MAX_BODY=1024*1024;
-const staticFiles={'/':['index.html','text/html; charset=utf-8'],'/editor.css':['editor.css','text/css; charset=utf-8'],'/editor.js':['editor.js','text/javascript; charset=utf-8'],'/news/':['news.html','text/html; charset=utf-8'],'/news.js':['news.js','text/javascript; charset=utf-8']};
+const staticFiles={'/':['index.html','text/html; charset=utf-8'],'/editor.css':['editor.css','text/css; charset=utf-8'],'/editor.js':['editor.js','text/javascript; charset=utf-8'],'/logo-dimensions.js':['logo-dimensions.js','text/javascript; charset=utf-8'],'/news/':['news.html','text/html; charset=utf-8'],'/news.js':['news.js','text/javascript; charset=utf-8']};
 export function createEditorServer(store) {
   const token=randomBytes(32).toString('hex');
   const server=createServer(async(req,res)=>{

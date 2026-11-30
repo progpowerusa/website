@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.2 — shared SVG library
+
+- Automatic fingerprinted general and annual artist sprites; source SVGs remain available independently.
+- Reusable SVG macros, viewBox detection, internal reference namespacing, static-art validation and standalone fallback.
+- Explicit trusted inline mode for complex single-instance artwork; no new runtime JavaScript or dependencies.
+- Local SVG catalogue, performance dependency accounting and symbol-target validation.
+- Preserves artist logo auto-assignment and dimension detection; existing public templates intentionally untouched.
+
 ## 1.5.1 — local news editor
 
 - News editor on the same local server: create/edit/delete, immutable slugs, annual selection, search/filter, pin, draft/unlisted/noindex and featured image references.

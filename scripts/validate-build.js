@@ -95,17 +95,26 @@ for (const line of redirects.split(/\r?\n/)) {
   if (!from.includes('*') && !from.includes(':')) aliases.add(from);
   if (to?.startsWith('/') && !/[:*]/.test(to) && !await targetExists(to)) errors.push(`Redirect target missing: ${from} -> ${to}`);
 }
+const spriteIds=new Map();
 async function checkRef(ref, from, label) {
   ref=decode(ref);
   if (!ref || ref.startsWith('#') || ref.startsWith('//') || /^[a-z][a-z0-9+.-]*:/i.test(ref)) return;
   try {
     const url=new URL(ref,`https://local.invalid/${from}`);
     if (!aliases.has(url.pathname) && !await targetExists(url.pathname)) errors.push(`${label}: missing local target ${ref}`);
+    else if(url.hash && /\/sprites\/[^/]+\.svg$/.test(url.pathname)) {
+      if(!spriteIds.has(url.pathname)) {
+        const xml=await readFile(join(base,decodeURIComponent(url.pathname).replace(/^\/+/,'')),'utf8');
+        spriteIds.set(url.pathname,new Set([...xml.matchAll(/<symbol\b[^>]*\bid=["']([^"']+)["']/g)].map(m=>m[1])));
+      }
+      const id=decodeURIComponent(url.hash.slice(1));
+      if(!spriteIds.get(url.pathname).has(id))errors.push(`${label}: missing SVG symbol ${ref}`);
+    }
   } catch { errors.push(`${label}: malformed local target ${ref}`); }
 }
 for (const file of files) {
   const label=file.slice(base.length).replaceAll('\\','/'); const html=await readFile(file,'utf8');
-  for (const tag of html.matchAll(/<(?:a|link|script|img|source|video|audio)\b[^>]*>/gi)) {
+  for (const tag of html.matchAll(/<(?:a|link|script|img|source|video|audio|use)\b[^>]*>/gi)) {
     // Canonicals and absolute social/remote URLs are handled separately.
     for (const attr of tag[0].matchAll(/\b(?:href|src|poster|data-image-fallback)\s*=\s*["']([^"']*)["']/gi)) await checkRef(attr[1],label,label);
     const srcset=tag[0].match(/\bsrcset\s*=\s*["']([^"']*)["']/i)?.[1];

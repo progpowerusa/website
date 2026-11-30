@@ -1,0 +1,33 @@
+---
+layout: layouts/page.njk
+title: SVG library reference
+description: Local inventory of reusable SVG symbols, source artwork and rendering modes.
+---
+{% from "components/svg.njk" import svgAsset, svgInline, svgImage %}
+<p>General symbols: <code>src/assets/svg/sprite/</code>. Artist symbols: <code>src/assets/editions/YEAR/logos/</code>. Artwork shown at its original aspect ratio; dark and light panels help reveal fixed colours.</p>
+<p><a href="/dev/svg/">SVG tests</a> · <a href="/dev/">Test lab</a></p>
+{% set records = '' | svgCatalog %}
+{% for record in records %}
+<section style="border:1px solid currentColor;padding:1rem;margin-block:1rem;overflow-wrap:anywhere" data-svg-key="{{ record.key }}">
+  <h2>{{ record.group }} / {{ record.name }}</h2>
+  {% if record.width and record.height %}
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem">
+    {% for theme in ['dark','light'] %}
+    <div style="padding:1rem;display:grid;place-items:center;min-height:5rem;{% if theme == 'dark' %}background:#171717;color:white{% else %}background:#fafafa;color:#151515{% endif %}">
+      {{ svgAsset(record.key,{ className:'svg-library__preview',label:record.name,width:160 }) }}
+    </div>
+    {% endfor %}
+  </div>
+  <p>ViewBox: <code>{{ record.viewBox }}</code> · Dimensions: {{ record.width }} × {{ record.height }} · Source: {{ record.bytes }} bytes</p>
+  {% else %}<p>Source lacks usable dimensions.</p>{% endif %}
+  {% if record.url %}<p>Sprite: <a href="{{ record.url }}">{{ record.url }}</a> · Symbol: <code>{{ record.id }}</code></p>{% else %}<p>Standalone fallback: {{ record.error }}</p>{% endif %}
+  <p>Source: <a href="{{ record.imageUrl }}">{{ record.key }}</a></p>
+  {% if record.group == 'general' %}<p><code>{% raw %}{{ svg("{% endraw %}{{ record.name }}{% raw %}") }}{% endraw %}</code></p>{% else %}<p><code>{% raw %}{{ svgAsset("{% endraw %}{{ record.key }}{% raw %}") }}{% endraw %}</code></p>{% endif %}
+</section>
+{% endfor %}
+{% if not records.length %}<p>No SVGs registered yet.</p>{% endif %}
+<style>.svg-library__preview{display:block;max-width:100%;height:auto}</style>
+<h2>Rendering modes (local fixture)</h2>
+<div id="sprite-mode">{{ svgAsset('svg/lab/sprite-fixture.svg',{label:'Sprite fixture',width:100}) }}</div>
+<div id="inline-mode">{{ svgInline('svg/lab/sprite-fixture.svg',{label:'Inline fixture',className:'svg-library__preview'}) }}</div>
+<div id="image-mode">{{ svgImage('svg/lab/sprite-fixture.svg',{label:'Image fixture',width:100}) }}</div>

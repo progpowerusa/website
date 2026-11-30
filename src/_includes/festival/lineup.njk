@@ -1,9 +1,14 @@
+{% from "components/svg.njk" import artistLogo %}
 {% set festival = festivalContent.byYear[edition.year] %}
 {% if festival.listedArtists.length %}
 <ul class="lineup__artists">
   {% for artist in festival.listedArtists %}
   <li class="lineup__artist" data-artist-id="{{ artist.id }}">
-    <a href="{{ artist.url }}">{% if artist.logo %}<img src="{{ artist.logo.path | assetUrl }}" width="{{ artist.logo.width }}" height="{{ artist.logo.height }}" alt="">{% endif %}{{ artist.name }}</a>
+    <a href="{{ artist.url }}">{% if artist.logo %}
+        {{ artistLogo(artist, {
+            className: "lineup__logo"
+        }) }}
+    {% endif %}{{ artist.name }}</a>
     {% if artist.fixture %}<small> (local fixture)</small>{% endif %}
     <p>{{ artist.country }}{% if artist.genres.length %} · {{ artist.genres | join(', ') }}{% endif %}</p>
   </li>
