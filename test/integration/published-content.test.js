@@ -18,6 +18,7 @@ test('published data renders indexable canonical pages and sitemap in a disposab
     const record=rename(JSON.parse(readFileSync('test/fixtures/festival/2027.json','utf8')));
     for(const items of Object.values(record).filter(Array.isArray)) for(const row of items) if(row.status==='fixture') row.status='published';
     record.event.status='published'; record.venues[0].address={street:'Test street',city:'Test city',region:'GA',postalCode:'00000',country:'US'};
+    record.news[0].markdown='# Announcement heading\n\n**Important** [official link](https://example.com/).'; record.news[0].pinned=true; delete record.news[0].body;
     write('content/artists.json',registry);write('content/editions/2027.json',record);
     const settings=read('src/_data/site.js');assert.match(settings,/launchReady:\s*false/);write('src/_data/site.js',settings.replace(/launchReady:\s*false/,'launchReady: true'));
     const env={...process.env,CONTEXT:'production',SITE_INDEXABLE:'true'};
@@ -33,7 +34,10 @@ test('published data renders indexable canonical pages and sitemap in a disposab
     assert.match(profile,/canonical" href="https:\/\/progpowerusa\.com\/2027\/bands\/smoke-aurora\/"/);
     assert.ok(schema(profile).some(x=>x['@type']==='MusicGroup'));
     assert.ok(schema(read(base+'2027/index.html')).some(x=>x['@type']==='MusicEvent'));
-    assert.ok(schema(read(base+'2027/news/smoke-announcement/index.html')).some(x=>x['@type']==='NewsArticle'));
+    const article=read(base+'2027/news/smoke-announcement/index.html');
+    assert.ok(schema(article).some(x=>x['@type']==='NewsArticle'));
+    assert.match(article,/<h2>Announcement heading<\/h2>/);assert.match(article,/<strong>Important<\/strong>/);
+    assert.match(read(base+'2027/news/index.html'),/Pinned/);
     assert.match(sitemap,/<loc>https:\/\/progpowerusa\.com\/2027\/bands\/smoke-aurora\/<\/loc>/);
     assert.match(sitemap,/<loc>https:\/\/progpowerusa\.com\/2027\/news\/smoke-announcement\/<\/loc>/);
     assert.doesNotMatch(sitemap,/smoke-hidden|smoke-draft/);

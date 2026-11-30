@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.5.1 — local news editor
+
+- News editor on the same local server: create/edit/delete, immutable slugs, annual selection, search/filter, pin, draft/unlisted/noindex and featured image references.
+- Markdown body preview and static rendering using pinned markdown-it; raw HTML and inline images disabled. Legacy paragraph arrays remain supported.
+- Shared navigation, sticky save actions, structured artist link rows and automatic platform label suggestions.
+- Seven dependency-free news tests, two renderer tests and an additional Playwright scenario per browser. No new public runtime JavaScript.
+- Local-only news JSON storage; no scheduled publishing, database or uploads.
+
+## 1.5.0 — local artist editor (front-end v1.4 deferred)
+
+- Local-only Node content editor for creating and editing annual artist profiles; search, billing order, publishing controls, media references and previews.
+- Stable identities and slugs, historical read-only views, performance-reference deletion safeguards, revision conflicts and pre-save backups.
+- Reuses v1.3 content validation; no new dependencies or public runtime assets.
+- Seven new Node tests and one additional browser scenario per browser. Full local browser/Eleventy verification pending.
+- News and media-page editors intentionally deferred.
+
 ## 1.3.0 — festival content architecture
 
 - Stable artist identities with year-scoped public profiles and independent performance records; recurring artists preserve their previous annual biography and media.

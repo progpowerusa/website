@@ -1,0 +1,53 @@
+import { test, expect } from '@playwright/test';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createStore } from '../../tools/editor/store.js';
+import { createEditorServer } from '../../tools/editor/server.js';
+import { emptyEditionContent } from '../../config/festival/content.js';
+
+test('local artist editor creates, edits, filters and deletes a draft in disposable files',async({page})=>{
+  const root=mkdtempSync(join(tmpdir(),'pp-editor-browser-'));
+  const annual=join(root,'content/editions/2027.json');
+  mkdirSync(join(root,'content/editions'),{recursive:true});
+  writeFileSync(join(root,'content/artists.json'),'[]');
+  writeFileSync(annual,JSON.stringify(emptyEditionContent(2027)));
+  const store=createStore({root,settings:{currentEdition:2027,editions:[{year:2027}],features:{cloudinary:true}}});
+  const server=createEditorServer(store);
+  await new Promise(r=>server.listen(0,'127.0.0.1',r));
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  try {
+    await page.goto(`http://127.0.0.1:${server.address().port}/`);
+    await expect(page.locator('#count')).toHaveText('(0)');
+    await page.locator('#new').click();
+    await page.locator('#name').fill('Editor Test Artist');
+    await expect(page.locator('#slug')).toHaveValue('editor-test-artist');
+    await page.locator('#country').fill('Finland');
+    await page.locator('#genres').fill('Progressive metal, Power metal');
+    await page.locator('#description').fill('Test-only SEO description.');
+    await page.locator('#biography').fill('First paragraph.\n\nSecond paragraph.');
+    await page.locator('#addLink').click();
+    await page.getByRole('textbox',{name:'Link URL'}).fill('https://open.spotify.com/artist/example');
+    await expect(page.getByRole('textbox',{name:'Link label'})).toHaveValue('Spotify');
+    await page.locator('#billingOrder').fill('10');
+    await page.locator('#save').click();
+    await expect(page.locator('#message')).toContainText('Saved to local JSON');
+    await expect(page.locator('#count')).toHaveText('(1)');
+    await expect(page.locator('#artistId')).toHaveAttribute('readonly','');
+    expect(JSON.parse(readFileSync(annual,'utf8')).artists[0].name).toBe('Editor Test Artist');
+    await page.locator('#name').fill('Updated Test Artist');
+    await expect(page.locator('#dirty')).toHaveText('Unsaved changes');
+    await page.keyboard.press('Control+s');
+    await expect(page.locator('#heading')).toHaveText('Updated Test Artist');
+    await expect(page.locator('#slug')).toHaveValue('editor-test-artist');
+    await page.locator('#search').fill('does not match');
+    await expect(page.locator('#empty-list')).toHaveText('No matching artists.');
+    await page.locator('#search').fill('');
+    page.once('dialog',d=>d.accept());
+    await page.locator('#delete').click();
+    await expect(page.locator('#message')).toContainText('Annual profile deleted');
+    await expect(page.locator('#count')).toHaveText('(0)');
+    expect(store.state().registry.length).toBe(1);
+    expect(errors).toEqual([]);
+  } finally { await page.goto('about:blank'); await new Promise(r=>server.close(r));rmSync(root,{recursive:true,force:true}); }
+});

@@ -13,5 +13,5 @@ ogType: article
   {% include "festival/record-status.njk" %}
   <p><time datetime="{{ entry.publishedAt }}">{{ entry.publishedAt }}</time></p>
   {% if settings.features.cloudinary and cloudinary.cloudName and entry.image %}{% cloudinaryImage entry.image.id, entry.image.alt, { preset: 'news', width: entry.image.width, height: entry.image.height, fit: entry.image.fit, version: entry.image.version } %}{% endif %}
-  {% for paragraph in entry.body %}<p>{{ paragraph }}</p>{% endfor %}
+  {% if entry.markdown %}{{ entry.markdown | renderNewsMarkdown | safe }}{% else %}{% for paragraph in entry.body %}<p>{{ paragraph }}</p>{% endfor %}{% endif %}
 </article>

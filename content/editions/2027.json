@@ -9,5 +9,19 @@
   "tickets": [],
   "sponsors": [],
   "faq": [],
-  "news": []
+  "news": [
+    {
+      "id": "test-article",
+      "title": "Test Article",
+      "description": "Here's the SEO Description/Summary of the article",
+      "publishedAt": "2026-11-30",
+      "markdown": "## Festival update\n\nThis is a **test announcement** for ProgPower USA.\n\n- First item\n- Second item\n- Third item\n\n[Official website](https://progpowerusa.com/)",
+      "image": null,
+      "status": "published",
+      "pinned": true,
+      "unlisted": false,
+      "noindex": false,
+      "lastModified": "2026-11-30"
+    }
+  ]
 }

@@ -116,11 +116,14 @@ export function createFestivalContent({editions, registry, records, lab=false, c
       const title=text(a.title,w), description=text(a.description,w), publishedAt=date(a.publishedAt,w);
       const lastModified=a.lastModified?date(a.lastModified,w):null;
       if(lastModified&&lastModified<publishedAt) fail(w,'lastModified precedes publication');
-      const body=paragraphs(a.body,w);
+      const markdown=a.markdown==null?null:text(a.markdown,`${w}.markdown`);
+      if(markdown!==null && markdown.length>100000) fail(w,'Markdown exceeds 100,000 characters');
+      const body=markdown===null?paragraphs(a.body,w):[];
+      const pinned=bool(a.pinned,`${w}.pinned`);
       const image=photo(a.image,y,`${w}.image`);
       if(image&&cloudinaryEnabled&&a.status==='published'&&!edition.fixture&&!cloudName) fail(w,'configure CLOUDINARY_CLOUD_NAME before publishing a photo');
       const socialImage=image&&cloudName&&cloudinaryEnabled?cloudinaryUrl(cloudName,image.id,1200,630,{social:true,version:image.version}):'';
-      return {title,description,publishedAt,lastModified,body,image,socialImage,socialImageAlt:image?.alt??'',url:editionUrl(`/news/${a.id}/`,y),schema:{'@type':'NewsArticle',headline:title,description,datePublished:publishedAt,...(lastModified?{dateModified:lastModified}:{}),...(socialImage?{image:socialImage}:{})}};
+      return {title,description,publishedAt,lastModified,body,markdown,pinned,image,socialImage,socialImageAlt:image?.alt??'',url:editionUrl(`/news/${a.id}/`,y),schema:{'@type':'NewsArticle',headline:title,description,datePublished:publishedAt,...(lastModified?{dateModified:lastModified}:{}),...(socialImage?{image:socialImage}:{})}};
     }).map(a=>metadata(a,edition));
     let event=null;
     if(input.event!=null) {
@@ -136,7 +139,7 @@ export function createFestivalContent({editions, registry, records, lab=false, c
     const sortOrder=(a,b)=>a.order-b.order||a.id.localeCompare(b.id);
     const visiblePerformances=performances.filter(p=>listed(p,lab)&&listed(p.artist,lab)&&(!p.day||listed(p.day,lab))&&(!p.stage||(listed(p.stage,lab)&&listed(venueMap.get(p.stage.venueId),lab)))).sort((a,b)=>(a.start?Date.parse(a.start):Infinity)-(b.start?Date.parse(b.start):Infinity)||sortOrder(a,b));
     const enriched=publicArtists.map(a=>({...a,performances:visiblePerformances.filter(p=>p.artistId===a.id).map(({id,day,stage,start,end,startLabel,endLabel,note})=>({id,day,stage,start,end,startLabel,endLabel,note}))}));
-    const visibleNews=news.filter(a=>listed(a,lab)).sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt)||a.id.localeCompare(b.id));
+    const visibleNews=news.filter(a=>listed(a,lab)).sort((a,b)=>Number(b.pinned)-Number(a.pinned)||b.publishedAt.localeCompare(a.publishedAt)||a.id.localeCompare(b.id));
     const view={edition,event:event&&listed(event,lab)?event:null,listedArtists,days:days.filter(a=>listed(a,lab)).sort(sortOrder).map(day=>({...day,performances:visiblePerformances.filter(p=>p.day?.id===day.id)})),unscheduled:visiblePerformances.filter(p=>!p.day),venues:venues.filter(a=>listed(a,lab)),tickets:tickets.filter(a=>listed(a,lab)).sort(sortOrder),sponsors:sponsors.filter(a=>listed(a,lab)).sort(sortOrder),faq:faq.filter(a=>listed(a,lab)).sort(sortOrder),news:visibleNews};
     view.faqGroups=[...new Set(view.faq.map(x=>x.category))].map(category=>({category,questions:view.faq.filter(x=>x.category===category)}));
     view.eventSchema=eventSchema(view);

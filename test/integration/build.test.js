@@ -10,7 +10,7 @@ test('clean production and local rollover builds',()=>{
   const prod='.test-output/production';
   run('scripts/validate-build.js',prod);
   for(const path of ['2027/index.html','2027/lineup/index.html','archive/index.html']) assert.ok(existsSync(`${prod}/${path}`),path);
-  for(const path of ['dev','2028','assets/scss','assets/build/svg/lab','2027/bands/example-band','2027/news/example-draft','2027/news/example-announcement','2027/bands/demo-aurora','2027/news/demo-announcement','content','generated']) assert.ok(!existsSync(`${prod}/${path}`),path);
+  for(const path of ['tools','editor','.editor-backups','dev','2028','assets/scss','assets/build/svg/lab','2027/bands/example-band','2027/news/example-draft','2027/news/example-announcement','2027/bands/demo-aurora','2027/news/demo-announcement','content','generated']) assert.ok(!existsSync(`${prod}/${path}`),path);
   assert.match(read(prod,'_redirects'),/\/lineup\/ \/2027\/lineup\/ 302/);
   assert.match(read(prod,'2027/lineup/index.html'),/canonical" href="https:\/\/progpowerusa\.com\/2027\/lineup\/"/);
   assert.match(read(prod,'_headers'),/X-Robots-Tag: noindex/);
