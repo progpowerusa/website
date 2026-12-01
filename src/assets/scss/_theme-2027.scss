@@ -1,0 +1,181 @@
+/* ProgPower USA — 2027 preview skin
+ * Source: supplied artwork, sampled from raster pixels.
+ * Supporting shades are proposed UI colors, not original artwork values.
+ * Dark theme; color tokens only. No framework dependency.
+ */
+:root {
+  color-scheme: dark;
+
+  /* Brand primitives — sampled */
+  --ppu-navy-950: #0C1E2C;
+  --ppu-navy-900: #10202D;
+  --ppu-teal-800: #0E3D50;
+  --ppu-violet-900: #271E60;
+  --ppu-cyan-400: #04DCF0;
+  --ppu-magenta-400: #E650FD;
+  --ppu-blue-600: #3B7D9E;
+  --ppu-blue-500: #418CB4;
+  --ppu-white: #FFFFFF;
+
+  /* Supporting primitives — proposed */
+  --ppu-navy-800: #183447;
+  --ppu-navy-700: #38576A;
+  --ppu-steel-400: #7092A8;
+  --ppu-steel-300: #A6BDCF;
+  --ppu-steel-100: #D5E4EF;
+  --ppu-cyan-200: #82F3FC;
+  --ppu-magenta-200: #F78AFF;
+  --ppu-blue-300: #70A8FF;
+  --ppu-green-300: #5DE3A0;
+  --ppu-amber-300: #FFD166;
+  --ppu-red-300: #FF758F;
+  --ppu-cyan-500: #00B8CA;
+
+  /* Semantic aliases — use these in components */
+  --color-bg: var(--ppu-navy-950);
+  --color-surface: var(--ppu-navy-900);
+  --color-surface-raised: var(--ppu-navy-800);
+  --color-surface-teal: var(--ppu-teal-800);
+  --color-surface-violet: var(--ppu-violet-900);
+  --color-text: var(--ppu-white);
+  --color-text-secondary: var(--ppu-steel-100);
+  --color-text-muted: var(--ppu-steel-300);
+  --color-text-on-accent: var(--ppu-navy-950);
+  --color-border-subtle: var(--ppu-navy-700);
+  --color-border-control: var(--ppu-steel-400);
+  --color-action: var(--ppu-cyan-400);
+  --color-action-hover: var(--ppu-cyan-200);
+  --color-action-active: var(--ppu-cyan-500);
+  --color-accent: var(--ppu-magenta-400);
+  --color-accent-text: var(--ppu-magenta-200);
+  --color-link: var(--ppu-cyan-400);
+  --color-link-hover: var(--ppu-magenta-200);
+  --color-focus: var(--ppu-cyan-200);
+  --color-info: var(--ppu-blue-300);
+  --color-success: var(--ppu-green-300);
+  --color-warning: var(--ppu-amber-300);
+  --color-error: var(--ppu-red-300);
+
+  --color-brand-gradient: linear-gradient(135deg, var(--ppu-magenta-400), var(--ppu-cyan-400));
+  --color-focus-gap: var(--color-bg);
+}
+
+/* Temporary preview skin — keep after the existing base/component styles.
+ * Only colors are changed. No layout, sizing, fonts, animation or JS.
+ * The class selectors are compatibility fallbacks, not verified repo classes.
+ */
+html,
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* Page chrome */
+body > header,
+body > footer,
+.site-header,
+.site-footer {
+  background-color: var(--color-surface);
+  color: var(--color-text-secondary);
+  border-color: var(--color-border-subtle);
+}
+
+/* Navigation, headings and ordinary content */
+h1, h2, h3, h4, h5, h6 { color: var(--color-text); }
+a { color: var(--color-link); }
+a:hover { color: var(--color-link-hover); }
+:where(nav, .site-header, .site-footer) a { color: var(--color-text-secondary); }
+:where(nav, .site-header, .site-footer) a:hover,
+:where(nav, .site-header, .site-footer) a[aria-current="page"] {
+  color: var(--color-action);
+}
+:where(small, figcaption, time, .muted, .meta, .metadata,
+  .artist-card__metadata, .lineup__metadata) { color: var(--color-text-muted); }
+hr { border-color: var(--color-border-subtle); }
+
+/* Optional compatibility hooks for existing content panels */
+.card, .artist-card, .news-card, .ticket-card, .schedule-card,
+.lineup__artist, .lineup__item, .panel {
+  background-color: var(--color-surface);
+  border-color: var(--color-border-subtle);
+  color: var(--color-text);
+}
+.hero, .page-hero, .section--featured, .surface--violet {
+  background-color: var(--color-surface-violet);
+  color: var(--color-text);
+}
+.section--alternate, .section--teal, .surface--teal {
+  background-color: var(--color-surface-teal);
+  color: var(--color-text);
+}
+
+/* Links styled as buttons and native buttons */
+button, .button, .btn, input[type="submit"], input[type="button"] {
+  background-color: var(--color-surface-raised);
+  color: var(--color-action);
+  border-color: var(--color-border-control);
+}
+.button--primary, .btn--primary, input[type="submit"] {
+  background-color: var(--color-action);
+  color: var(--color-text-on-accent);
+  border-color: var(--color-action);
+}
+button:hover, .button:hover, .btn:hover,
+input[type="submit"]:hover, input[type="button"]:hover {
+  background-color: var(--color-action-hover);
+  color: var(--color-text-on-accent);
+  border-color: var(--color-action-hover);
+}
+button:active, .button:active, .btn:active {
+  background-color: var(--color-action-active);
+  color: var(--color-text-on-accent);
+}
+.button--secondary, .btn--secondary, .button--outline, .btn--outline {
+  background-color: transparent;
+  color: var(--color-action);
+  border-color: var(--color-border-control);
+}
+.button--secondary:hover, .btn--secondary:hover,
+.button--outline:hover, .btn--outline:hover {
+  background-color: var(--color-surface-teal);
+  color: var(--color-action-hover);
+  border-color: var(--color-action);
+}
+button:disabled, input:disabled, .button[aria-disabled="true"],
+.btn[aria-disabled="true"] {
+  background-color: var(--color-surface-raised);
+  color: var(--color-text-muted);
+  border-color: var(--color-border-subtle);
+}
+
+/* Form controls — leave checkbox/radio geometry and native behavior alone */
+input:not([type]), input:is([type="text"], [type="search"], [type="email"],
+  [type="password"], [type="url"], [type="tel"], [type="number"], [type="date"]),
+textarea, select {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-border-control);
+}
+input::placeholder, textarea::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+input[type="checkbox"], input[type="radio"], input[type="range"] {
+  accent-color: var(--color-action);
+}
+:focus-visible {
+  outline-color: var(--color-focus);
+  outline-style: solid;
+  outline-width: 2px;
+  outline-offset: 3px;
+}
+
+/* Schedule tables and incidental UI */
+table { background-color: var(--color-surface); color: var(--color-text); }
+th { background-color: var(--color-surface-teal); color: var(--color-text); }
+th, td { border-color: var(--color-border-subtle); }
+pre, :not(pre) > code {
+  background-color: var(--color-surface-raised);
+  color: var(--color-text-secondary);
+}
+::selection { background-color: var(--color-action); color: var(--color-text-on-accent); }

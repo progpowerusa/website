@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Festival content editor · Navigation</title><link rel="stylesheet" href="/editor.css"><link rel="stylesheet" href="/navigation.css"><script type="module" src="/navigation.js"></script></head>
+<body>
+<header class="top"><div><p class="eyebrow">LOCAL CONTENT MANAGER · SITE SETTINGS</p><h1>Navigation</h1><p class="muted">Control which major links appear in shared website menus.</p></div><div class="top__actions"><nav class="editor-nav" aria-label="Content editors"><a href="/">Artists</a><a href="/news/">News</a><a href="/navigation/" aria-current="page">Navigation</a></nav><button id="reload" type="button" disabled>Reload files</button></div></header>
+<main class="navigation-workspace">
+<section class="panel" aria-labelledby="heading"><div class="panel__heading"><div><h2 id="heading">Major navigation links</h2><p class="muted">Site-wide settings · All live festival editions</p></div><a href="http://localhost:8080/" target="_blank" rel="noopener">Preview website ↗</a></div>
+<p class="note">Turning off a link removes it from menus that use the shared navigation filter. Pages, direct links, search indexing and breadcrumbs are unchanged. The site brand still links home.</p>
+<form id="form" hidden><fieldset id="fields"><legend class="sr-only">Navigation visibility</legend><div id="switches" class="nav-switches"></div></fieldset><div class="actions"><button type="submit" class="primary" id="save" disabled>Save navigation</button><button type="button" id="revert" disabled>Discard changes</button><span id="dirty" class="muted" role="status"></span></div></form>
+<p id="message" class="message" role="status" aria-live="polite"></p></section></main><footer class="footer">Local editor · Saving updates source JSON. Deploy separately.</footer>
+</body></html>

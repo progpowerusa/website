@@ -4,6 +4,7 @@ import filters from './config/core/filters.js';
 import shortcodes from './config/core/shortcodes.js';
 import publishing from './config/core/publishing.js';
 import { navigationFor, redirectsFor, editionBreadcrumbs } from './config/festival/navigation.js';
+import { loadNavigation, navigationEnabled } from './config/festival/navigation-visibility.js';
 import { labEnabled } from './config/core/environment.js';
 import settings from './src/_data/settings.js';
 export default function (config) {
@@ -17,7 +18,9 @@ export default function (config) {
     config.ignores.add('src/dev/**');
     for (const year of registered.editionYears) if (!registered.editions.some(e=>e.year===year)) config.ignores.add(`src/editions/${year}/**`);
   }
-  config.addFilter('navigationFor', navigationFor);
+  // Read at render time so local content saves are picked up by the existing content watcher.
+  config.addFilter('navigationFor', (year,currentYear)=>navigationFor(year,currentYear,loadNavigation()));
+  config.addFilter('navigationEnabled', key=>navigationEnabled(key,loadNavigation()));
   config.addFilter('redirectsFor', redirectsFor);
   config.addFilter('editionBreadcrumbs', editionBreadcrumbs);
   config.addWatchTarget('./content/');

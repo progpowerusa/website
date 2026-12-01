@@ -2,6 +2,8 @@ import { readFileSync, writeFileSync, mkdirSync, renameSync, rmSync, existsSync,
 import { join, resolve, relative, isAbsolute, dirname } from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
 import { createFestivalContent } from '../../config/festival/content.js';
+import { navigationItems, normalizeNavigation, readNavigationRaw, parseNavigation } from '../../config/festival/navigation-visibility.js';
+import { photoInfoUrl, fetchPhotoDimensions } from './photo-metadata.js';
 import { cloudinaryUrl } from '../../config/core/cloudinary.js';
 
 export class EditorError extends Error {
@@ -17,7 +19,7 @@ function atomic(path, data) {
   try { writeFileSync(temp,data,{flag:'wx'}); renameSync(temp,path); }
   finally { rmSync(temp,{force:true}); }
 }
-export function createStore({root,settings,cloudName='',backupDir=join(root,'.editor-backups')}) {
+export function createStore({root,settings,cloudName='',backupDir=join(root,'.editor-backups'),photoFetch=globalThis.fetch}) {
   root=resolve(root);
   const editions=settings.editions.filter(e=>!e.fixture);
   const years=editions.map(e=>e.year);
@@ -59,10 +61,16 @@ export function createStore({root,settings,cloudName='',backupDir=join(root,'.ed
     const edition=d.records[year];
     const list=edition.artists??=[];
     const id=body.artistId;
-    assert(typeof id==='string'&&idPattern.test(id),'Artist ID must be a lowercase slug.');
+    if(action!=='reorder') assert(typeof id==='string'&&idPattern.test(id),'Artist ID must be a lowercase slug.');
     const index=list.findIndex(a=>a.artistId===id);
     let registryChanged=false;
-    if(action==='delete') {
+    if(action==='reorder') {
+      const ids=body.artistIds;
+      assert(Array.isArray(ids)&&ids.length===list.length&&new Set(ids).size===list.length,'Reorder must include every annual artist exactly once.');
+      const positions=new Map(ids.map((artistId,i)=>[artistId,i+1]));
+      assert(list.every(a=>positions.has(a.artistId)),'Reorder contains an unknown or missing artist.');
+      for(const a of list) a.billingOrder=positions.get(a.artistId);
+    } else if(action==='delete') {
       assert(index>=0,'Artist not found.',404);
       assert(!(edition.performances??[]).some(p=>p.artistId===id),'This artist has associated performances. Remove or reassign them in the annual JSON before deleting.');
       list.splice(index,1); // Retain the permanent registry identity, including historical references.
@@ -132,6 +140,27 @@ export function createStore({root,settings,cloudName='',backupDir=join(root,'.ed
     atomic(editionPath(year),json(edition));
     return state();
   }
+  const navigationPath=join(root,'content/navigation.json');
+  const navigationRevision=raw=>createHash('sha256').update(JSON.stringify(raw)).digest('hex');
+  function navigationState() {
+    const raw=readNavigationRaw(navigationPath);
+    return {revision:navigationRevision(raw),items:navigationItems,visibility:parseNavigation(raw)};
+  }
+  function editNavigation(body) {
+    const raw=readNavigationRaw(navigationPath);
+    assert(body.revision===navigationRevision(raw),'Navigation settings changed on disk. Reload before saving; your changes have not been written.',409);
+    let visibility;
+    try { visibility=normalizeNavigation(body.visibility); }
+    catch(e) { throw new EditorError(e.message); }
+    assert(body.visibility && navigationItems.every(({key})=>Object.hasOwn(body.visibility,key)),'Every navigation switch must be included.');
+    if (JSON.stringify(visibility)===JSON.stringify(parseNavigation(raw))) return navigationState();
+    assert(readNavigationRaw(navigationPath)===raw,'Navigation settings changed during validation. Reload before saving.',409);
+    const backup=join(backupDir,`${new Date().toISOString().replace(/[:.]/g,'-')}-${randomUUID()}`);
+    mkdirSync(backup,{recursive:true});
+    writeFileSync(join(backup,'navigation.json'),raw ?? json(normalizeNavigation()),{flag:'wx'});
+    atomic(navigationPath,json(visibility));
+    return navigationState();
+  }
   function previewPhoto(year,image) {
     assert(years.includes(year),'Unknown edition.');
     assert(cloudName&&settings.features.cloudinary,'Cloudinary is not configured or is disabled.');
@@ -142,5 +171,17 @@ export function createStore({root,settings,cloudName='',backupDir=join(root,'.ed
     try { return cloudinaryUrl(cloudName,image.id,w,Math.max(1,Math.round(w*height/width)),{quality:'auto:eco',fit,version}); }
     catch(e){throw new EditorError(e.message);}
   }
-  return {state,edit,editNews,logoFile,previewPhoto};
+  async function photoInfo(year,image) {
+    assert(years.includes(year),'Unknown edition.');
+    assert(cloudName&&settings.features.cloudinary,'Cloudinary is not configured or is disabled.');
+    let url;
+    try { url=photoInfoUrl(cloudName,year,image?.id,image?.version); }
+    catch(e) { throw new EditorError(e.message); }
+    let dims;
+    try { dims=await fetchPhotoDimensions(url,photoFetch); }
+    catch(e) { throw new EditorError(`Unable to read photo metadata: ${e.message}`,502); }
+    if(!dims) return {found:false};
+    return {found:true,...dims,url:previewPhoto(year,{...image,...dims,fit:'preserve',version:image.version||undefined})};
+  }
+  return {state,edit,editNews,logoFile,previewPhoto,photoInfo,navigationState,editNavigation};
 }

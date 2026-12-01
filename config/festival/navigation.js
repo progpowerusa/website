@@ -1,8 +1,9 @@
 import { editionUrl } from '../core/urls.js';
+import { navigationEnabled } from './navigation-visibility.js';
 export const editionSections = [ ['Lineup','/lineup/'], ['Schedule','/schedule/'], ['Tickets','/tickets/'], ['Festival info','/information/'], ['News','/news/'] ];
-export function navigationFor(year, currentYear) {
+export function navigationFor(year, currentYear, visibility = {}) {
   const active = year ?? currentYear;
-  return [{label:'Home',url:year ? editionUrl('/',year) : '/'}, ...editionSections.map(([label,path])=>({label,url:editionUrl(path,active)})), {label:'About',url:'/about/'}, {label:'Archives',url:'/archive/'}];
+  return [{key:'home',label:'Home',url:year ? editionUrl('/',year) : '/'}, ...editionSections.map(([label,path])=>({key:path.slice(1,-1),label,url:editionUrl(path,active)})), {key:'about',label:'About',url:'/about/'}, {key:'archive',label:'Archives',url:'/archive/'}].filter(item=>navigationEnabled(item.key,visibility));
 }
 export function redirectsFor(year) {
   return [...editionSections.map(([,path])=>[path,editionUrl(path,year)]), ['/bands/',editionUrl('/lineup/',year)], ['/festival/',editionUrl('/information/',year)]];

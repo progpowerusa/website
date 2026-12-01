@@ -26,7 +26,13 @@
         "width": 2172,
         "height": 724
       },
-      "image": null,
+      "image": {
+        "id": "2027/bands/eluveitie/promo",
+        "alt": "eluveitie",
+        "width": 2500,
+        "height": 2835,
+        "fit": "preserve"
+      },
       "links": [
         {
           "label": "Official Website",
@@ -59,7 +65,13 @@
         "width": 2135,
         "height": 736
       },
-      "image": null,
+      "image": {
+        "id": "2027/bands/wind-rose/promo",
+        "alt": "wind rose",
+        "width": 1920,
+        "height": 1080,
+        "fit": "preserve"
+      },
       "links": [
         {
           "label": "Official Website",
@@ -108,7 +120,13 @@
         "width": 2172,
         "height": 724
       },
-      "image": null,
+      "image": {
+        "id": "2027/bands/nevermore/promo",
+        "alt": "asdf",
+        "width": 1024,
+        "height": 574,
+        "fit": "preserve"
+      },
       "links": [
         {
           "label": "Official Website",
@@ -141,7 +159,13 @@
         "width": 2172,
         "height": 724
       },
-      "image": null,
+      "image": {
+        "id": "2027/bands/heat/promo",
+        "alt": "H.E.A.T promotional photograph",
+        "width": 2480,
+        "height": 1653,
+        "fit": "preserve"
+      },
       "links": [
         {
           "label": "Official Website",
@@ -178,7 +202,13 @@
         "width": 2508,
         "height": 627
       },
-      "image": null,
+      "image": {
+        "id": "2027/bands/unleash-the-archers/promo",
+        "alt": "Unleash the Archers",
+        "width": 1440,
+        "height": 960,
+        "fit": "preserve"
+      },
       "links": [
         {
           "label": "Official Website",
@@ -211,7 +241,13 @@
         "width": 2172,
         "height": 724
       },
-      "image": null,
+      "image": {
+        "id": "2027/bands/lynch-mob/promo",
+        "alt": "Lynch Mob promotional photograph",
+        "width": 2048,
+        "height": 1583,
+        "fit": "preserve"
+      },
       "links": [
         {
           "label": "George Lynch Official Website",
@@ -244,7 +280,13 @@
         "width": 2172,
         "height": 724
       },
-      "image": null,
+      "image": {
+        "id": "2027/bands/masterplan/promo",
+        "alt": "Masterplan promotional photograph",
+        "width": 1200,
+        "height": 675,
+        "fit": "preserve"
+      },
       "links": [
         {
           "label": "Official Website",
@@ -272,13 +314,19 @@
       "biography": [
         "a"
       ],
-      "billingOrder": 8,
+      "billingOrder": 9,
       "logo": {
         "path": "editions/2027/logos/metal-church.svg",
         "width": 1254,
         "height": 1254
       },
-      "image": null,
+      "image": {
+        "id": "2027/bands/metal-church/promo",
+        "alt": "Metal Church promotional photograph",
+        "width": 1048,
+        "height": 589,
+        "fit": "preserve"
+      },
       "links": [
         {
           "label": "Official Website",
@@ -307,7 +355,13 @@
         "width": 2170,
         "height": 725
       },
-      "image": null,
+      "image": {
+        "id": "2027/bands/vision-divine/promo",
+        "alt": "Vision Divine promotional photograph",
+        "width": 2560,
+        "height": 1707,
+        "fit": "preserve"
+      },
       "links": [
         {
           "label": "Official Facebook",
@@ -341,7 +395,13 @@
         "width": 2584,
         "height": 868
       },
-      "image": null,
+      "image": {
+        "id": "2027/bands/triosphere/promo",
+        "alt": "Triosphere promotional photograph",
+        "width": 2560,
+        "height": 1707,
+        "fit": "preserve"
+      },
       "links": [
         {
           "label": "Official Website",
@@ -375,7 +435,13 @@
         "width": 2172,
         "height": 724
       },
-      "image": null,
+      "image": {
+        "id": "2027/bands/einar-solberg/promo",
+        "alt": "Einar Solberg promotional photograph",
+        "width": 2100,
+        "height": 1400,
+        "fit": "preserve"
+      },
       "links": [
         {
           "label": "Official Website",
@@ -405,7 +471,13 @@
         "width": 2508,
         "height": 627
       },
-      "image": null,
+      "image": {
+        "id": "2027/bands/silent-skies/promo",
+        "alt": "Silent Skies promotional photograph",
+        "width": 2048,
+        "height": 1791,
+        "fit": "preserve"
+      },
       "links": [
         {
           "label": "Bandcamp",
@@ -438,7 +510,13 @@
         "width": 2172,
         "height": 724
       },
-      "image": null,
+      "image": {
+        "id": "2027/bands/ihlo/promo",
+        "alt": "Ihlo promotional photograph",
+        "width": 1800,
+        "height": 1200,
+        "fit": "preserve"
+      },
       "links": [
         {
           "label": "Official Website",
@@ -475,7 +553,13 @@
         "width": 1672,
         "height": 941
       },
-      "image": null,
+      "image": {
+        "id": "2027/bands/royal-sorrow/promo",
+        "alt": "Royal Sorrow promotional photograph",
+        "width": 1906,
+        "height": 1906,
+        "fit": "preserve"
+      },
       "links": [
         {
           "label": "Official Website",
@@ -507,7 +591,13 @@
         "width": 1448,
         "height": 1086
       },
-      "image": null,
+      "image": {
+        "id": "2027/bands/power-paladin/promo",
+        "alt": "Power Paladin promotional photograph",
+        "width": 2048,
+        "height": 1367,
+        "fit": "preserve"
+      },
       "links": [
         {
           "label": "Official Website",
@@ -540,7 +630,13 @@
         "width": 2009,
         "height": 783
       },
-      "image": null,
+      "image": {
+        "id": "2027/bands/advent-horizon/promo",
+        "alt": "advent horizon",
+        "width": 2000,
+        "height": 1000,
+        "fit": "preserve"
+      },
       "links": [
         {
           "label": "Official Website",
@@ -557,6 +653,33 @@
       ],
       "unlisted": false,
       "noindex": false
+    },
+    {
+      "artistId": "omnium-gatherum",
+      "name": "Omnium Gatherum",
+      "country": "Finland",
+      "genres": [],
+      "description": "seo",
+      "biography": [
+        "bio"
+      ],
+      "billingOrder": 8,
+      "status": "published",
+      "unlisted": false,
+      "noindex": false,
+      "logo": {
+        "path": "editions/2027/logos/omnium-gatherum.svg",
+        "width": 2172,
+        "height": 724
+      },
+      "image": {
+        "id": "2027/bands/omnium-gatherum/promo",
+        "alt": "Omnium Gatherum promotional photograph",
+        "width": 2048,
+        "height": 1152,
+        "fit": "preserve"
+      },
+      "links": []
     }
   ],
   "days": [],

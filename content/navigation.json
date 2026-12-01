@@ -1,0 +1,10 @@
+{
+  "home": true,
+  "lineup": true,
+  "schedule": true,
+  "tickets": true,
+  "information": true,
+  "news": true,
+  "about": true,
+  "archive": true
+}

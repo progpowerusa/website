@@ -72,3 +72,79 @@ test('local artist editor creates, edits, filters and deletes a draft in disposa
     expect(errors).toEqual([]);
   } finally { await page.goto('about:blank'); await new Promise(r=>server.close(r));rmSync(root,{recursive:true,force:true}); }
 });
+
+test('artist sidebar reorders with drag and arrow controls, saves once and cancels safely',async({page})=>{
+  const root=mkdtempSync(join(tmpdir(),'pp-order-browser-'));
+  const annual=join(root,'content/editions/2027.json');
+  mkdirSync(join(root,'content/editions'),{recursive:true});
+  mkdirSync(join(root,'src/assets/editions/2027/logos'),{recursive:true});
+  const ids=['alpha','beta','gamma'];
+  const artists=ids.map((id,i)=>({artistId:id,name:id[0].toUpperCase()+id.slice(1),country:'Finland',genres:['Metal'],description:'Test artist.',biography:['Test biography.'],billingOrder:(i+1)*10,status:i===1?'draft':'published',links:[]}));
+  writeFileSync(join(root,'content/artists.json'),JSON.stringify(ids.map(id=>({id,slug:id}))));
+  writeFileSync(annual,JSON.stringify({...emptyEditionContent(2027),artists}));
+  const store=createStore({root,settings:{currentEdition:2027,editions:[{year:2027}],features:{cloudinary:true}}});
+  const server=createEditorServer(store);await new Promise(r=>server.listen(0,'127.0.0.1',r));
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const order=()=>page.locator('#list li').evaluateAll(rows=>rows.map(row=>row.dataset.artistId));
+  const saved=()=>JSON.parse(readFileSync(annual,'utf8')).artists;
+  try{
+    await page.goto(`http://127.0.0.1:${server.address().port}/`);
+    await expect(page.locator('#count')).toHaveText('(3)');
+    await page.locator('#filter').selectOption('published');
+    await expect(page.locator('#list li')).toHaveCount(2);
+    await page.locator('#orderStart').click();
+    await expect(page.locator('#filter')).toBeDisabled();
+    await expect(page.locator('#list li')).toHaveCount(3);
+    await page.getByRole('button',{name:'Move Gamma up'}).click();
+    expect(await order()).toEqual(['alpha','gamma','beta']);
+    expect(saved()).toEqual(artists);
+    await page.locator('#orderCancel').click();
+    expect(await order()).toEqual(ids);
+    await page.locator('#orderStart').click();
+    const source=page.locator('[data-artist-id="gamma"] .order-grip');
+    const target=page.locator('[data-artist-id="alpha"]');
+    await source.dragTo(target,{targetPosition:{x:20,y:5}});
+    expect(await order()).toEqual(['gamma','alpha','beta']);
+    expect(saved()).toEqual(artists);
+    await page.locator('#orderSave').click();
+    await expect(page.locator('#orderMessage')).toContainText('Billing order saved');
+    expect(saved().map(a=>a.billingOrder)).toEqual([2,3,1]);
+    await page.locator('[data-artist-id="alpha"] button').click();
+    await expect(page.locator('#billingOrder')).toHaveValue('2');
+    await page.locator('#name').fill('Unsaved Alpha');
+    await page.locator('#orderStart').click();
+    await expect(page.locator('#orderMessage')).toContainText('Save or discard');
+    await expect(page.locator('#name')).toHaveValue('Unsaved Alpha');
+    await page.locator('#save').click();
+    await expect(page.locator('#dirty')).toHaveText('');
+    expect(errors).toEqual([]);
+  }finally{await page.goto('about:blank');await new Promise(r=>server.close(r));rmSync(root,{recursive:true,force:true});}
+});
+
+test('artist photo automatically discovers metadata, permits overrides and saves without a missing photo',async({page})=>{
+  const root=mkdtempSync(join(tmpdir(),'pp-photo-browser-'));
+  const annual=join(root,'content/editions/2027.json');
+  mkdirSync(join(root,'content/editions'),{recursive:true});mkdirSync(join(root,'src/assets/editions/2027/logos'),{recursive:true});
+  writeFileSync(join(root,'content/artists.json'),'[]');writeFileSync(annual,JSON.stringify(emptyEditionContent(2027)));
+  const store=createStore({root,settings:{currentEdition:2027,editions:[{year:2027}],features:{cloudinary:true}},cloudName:'example',photoFetch:async url=>url.endsWith('/photo-test/promo')?Response.json({input:{width:2400,height:1600}}):url.endsWith('/photo-test/alternate')?Response.json({input:{width:1000,height:1500}}):new Response('',{status:404})});
+  const server=createEditorServer(store);await new Promise(r=>server.listen(0,'127.0.0.1',r));
+  await page.route('https://res.cloudinary.com/**',r=>r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 2"><rect width="3" height="2"/></svg>'}));
+  const saved=()=>JSON.parse(readFileSync(annual,'utf8')).artists[0];
+  try{
+    await page.goto(`http://127.0.0.1:${server.address().port}/`);
+    await page.locator('#new').click();await page.locator('#name').fill('Photo Test');
+    await expect(page.locator('#photoId')).toHaveValue('2027/bands/photo-test/promo');
+    await expect(page.locator('#photoAlt')).toHaveValue('Photo Test promotional photograph');
+    await expect(page.locator('#photoWidth')).toHaveValue('2400');await expect(page.locator('#photoHeight')).toHaveValue('1600');
+    await expect(page.locator('#photoImage')).toBeVisible();
+    await page.locator('#slug').fill('missing-photo');await expect(page.locator('#photoId')).toHaveValue('');await expect(page.locator('#photoMessage')).toContainText('No photo found');
+    await page.locator('#slug').fill('photo-test');await expect(page.locator('#photoId')).toHaveValue('2027/bands/photo-test/promo');
+    await page.locator('#country').fill('USA');await page.locator('#genres').fill('Metal');await page.locator('#description').fill('Photo test.');await page.locator('#biography').fill('Photo test biography.');
+    await page.locator('#photoAlt').fill('Custom description');await page.locator('#photoId').fill('2027/bands/photo-test/alternate');await page.locator('#photoId').blur();
+    await expect(page.locator('#photoWidth')).toHaveValue('1000');await expect(page.locator('#photoHeight')).toHaveValue('1500');await expect(page.locator('#photoAlt')).toHaveValue('Custom description');
+    await page.locator('#photoWidth').fill('800');await page.locator('#photoHeight').fill('1200');await page.locator('#save').click();await expect(page.locator('#message')).toContainText('Saved to local JSON');
+    expect(saved().image).toEqual({id:'2027/bands/photo-test/alternate',alt:'Custom description',width:800,height:1200,fit:'preserve'});
+    await page.locator('#photoId').fill('');await page.locator('#save').click();await expect(page.locator('#dirty')).toHaveText('');expect(saved().image).toBeNull();
+    await page.locator('#photoFind').click();await expect(page.locator('#photoId')).toHaveValue('2027/bands/photo-test/promo');await expect(page.locator('#photoWidth')).toHaveValue('2400');
+  }finally{await page.goto('about:blank');await new Promise(r=>server.close(r));rmSync(root,{recursive:true,force:true});}
+});

@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { imageHtml } from '../../config/core/cloudinary.js';
 import { readFileSync } from 'node:fs';
+import { loadNavigation } from '../../config/festival/navigation-visibility.js';
+import { navigationFor } from '../../config/festival/navigation.js';
 test('navigation, stylesheet and SVG load',async({page})=>{
   const errors=[]; page.on('pageerror',e=>errors.push(e.message));
   await page.goto('/dev/svg/');
@@ -15,8 +17,14 @@ test('navigation, stylesheet and SVG load',async({page})=>{
 test('normal navigation works without JavaScript',async({browser})=>{
   const context=await browser.newContext({javaScriptEnabled:false});
   const page=await context.newPage(); await page.goto('http://127.0.0.1:8080/2027/');
-  await page.getByRole('link',{name:'Lineup',exact:true}).click();
-  await expect(page).toHaveURL(/\/2027\/lineup\/$/); await context.close();
+  const expected=navigationFor(2027,2027,loadNavigation());
+  const menu=page.getByRole('navigation',{name:'Primary'});
+  await expect(menu.getByRole('link')).toHaveCount(expected.length);
+  for(const item of expected) await expect(menu.getByRole('link',{name:item.label,exact:true})).toHaveAttribute('href',item.url);
+  const next=expected.find(item=>item.key==='lineup')??expected.find(item=>item.key!=='home');
+  if(next){await menu.getByRole('link',{name:next.label,exact:true}).click();await expect(page).toHaveURL(`http://127.0.0.1:8080${next.url}`);}
+  else {await page.locator('.site-header__brand').click();await expect(page).toHaveURL('http://127.0.0.1:8080/2027/');}
+  await context.close();
 });
 for(const [width,dpr,expected] of [[360,1,320],[360,2,640],[1366,1,640],[1366,2,1280]]) {
   test(`responsive image ${width}px DPR ${dpr}`,async({browser})=>{
@@ -102,7 +110,9 @@ test('festival data links lineup, profile and running order in the same edition'
 test('returning artist and annual news retain their own edition data',async({page})=>{
   await page.goto('/2028/bands/demo-aurora/');
   await expect(page.getByText('A different fictional biography for the 2028 return appearance.')).toBeVisible();
-  await page.getByRole('link',{name:'News',exact:true}).first().click();
+  const news=page.getByRole('navigation',{name:'Primary'}).getByRole('link',{name:'News',exact:true});
+  if(loadNavigation().news) await news.click();
+  else {await expect(news).toHaveCount(0);await page.goto('/2028/news/');}
   await expect(page).toHaveURL(/\/2028\/news\/$/);
   await page.getByRole('link',{name:'Fictional announcement 2028'}).click();
   await expect(page).toHaveURL(/\/2028\/news\/demo-announcement\/$/);
