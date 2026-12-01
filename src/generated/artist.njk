@@ -7,10 +7,11 @@ pagination:
 permalink: "{{ entry.url }}"
 eleventyExcludeFromCollections: true
 ---
+{% from "components/svg.njk" import artistLogo %}
 <article class="band">
   <h1>{{ entry.name }}</h1>
   {% include "festival/record-status.njk" %}
-  {% if entry.logo %}<img class="band__logo" src="{{ entry.logo.path | assetUrl }}" width="{{ entry.logo.width }}" height="{{ entry.logo.height }}" alt="{{ entry.name }} logo">{% endif %}
+  {% if entry.logo %}{{ artistLogo(entry, { className: "band__logo", decorative: true }) }}{% endif %}
   <p class="band__country">{{ entry.country }}</p>
   {% if entry.genres.length %}<p class="band__genre">{{ entry.genres | join(', ') }}</p>{% endif %}
   {% if settings.features.cloudinary and cloudinary.cloudName and entry.image %}{% cloudinaryImage entry.image.id, entry.image.alt, { preset: 'artist', width: entry.image.width, height: entry.image.height, fit: entry.image.fit, version: entry.image.version } %}{% endif %}

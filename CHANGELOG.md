@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.3 — artist detail SVG integration
+
+- Generated artist pages use the same annual sprite and artistLogo macro as the lineup, preserving the existing band__logo class and visible heading.
+- Missing logos are omitted; unsupported static artwork retains the shared standalone image fallback. Cloudinary photos, SEO and artist content are unchanged.
+- Regression coverage checks a shared sprite URL and symbol, decorative accessibility, missing logos and preserved Cloudinary markup in a disposable production build.
+- Rolls up the v1.5.2 supplemental lineup, artist reordering, navigation visibility and Cloudinary photo autofill patches into the documented baseline. No new dependencies or runtime JavaScript.
+
 ## 1.5.2 — shared SVG library
 
 - Automatic fingerprinted general and annual artist sprites; source SVGs remain available independently.
