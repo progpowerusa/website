@@ -24,7 +24,7 @@ It now returns a stable `item.key` as well as `label` and `url`. If writing a be
 {% endif %}
 ```
 
-On a non-edition page use `settings.currentEdition` for the destination year. Keys: `home`, `lineup`, `schedule`, `tickets`, `information`, `news`, `about`, `archive`. Hardcoded links are not automatically removed; opt them in deliberately. For new major menu entries, update `config/festival/navigation-visibility.js` and `config/festival/navigation.js` together. Missing recognized settings default to true.
+On a non-edition page use `settings.currentEdition` for the destination year. Keys: `home`, `lineup`, `schedule`, `tickets`, `information`, `news`, `about`, `alumni`, `archive`. Hardcoded links are not automatically removed; opt them in deliberately. For new major menu entries, update `config/festival/navigation-visibility.js` and `config/festival/navigation.js` together. Missing recognized settings default to true.
 
 ## Safety and testing
 
@@ -33,3 +33,7 @@ The editor uses its existing loopback-only HTTP server, origin checks and token 
 After applying the patch, restart Eleventy and the editor once, since both have changed server-side code. Then toggle Schedule off, save, verify it is absent from the primary menu on two pages, and verify `/2027/schedule/` still loads. Toggle back on if desired. Run `npm test` and `npm run build` when ready. New unit tests are included in `test/unit/editor.test.js`; browser tests cover toggling, saving, reloading and discarding, plus shared menu visibility. No new dependencies or public JavaScript are introduced.
 
 The patch is based on the distributed v1.5.2 SVG library, lineup integration and artist reorder patches. Merge any local customizations to overlapping files. It intentionally does not replace public Nunjucks templates, SCSS, content, or package files.
+
+## Alumni — v1.5.3 supplemental patch
+
+The global `Alumni` menu entry points to `/alumni/` and appears between About and Archives. Existing `content/navigation.json` files without an `alumni` key default to visible; other saved switches retain their values. The editor automatically exposes the new switch. Saving it writes `alumni: true` or `alumni: false` to the existing navigation settings. The `/alumni/` and `/alumni/lineups/` routes, their templates, and `settings.features.alumni` remain unchanged. No edition redirects or separate lineups menu entry are added. Restart both servers once after applying the two config changes. Toggle Alumni off and save, verify the shared menu no longer displays Alumni, then visit both routes directly. Turn it back on to restore the menu entry.

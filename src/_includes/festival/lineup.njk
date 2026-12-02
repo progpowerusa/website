@@ -1,16 +1,31 @@
 {% from "components/svg.njk" import artistLogo %}
 {% set festival = festivalContent.byYear[edition.year] %}
-{% if festival.listedArtists.length %}
-<ul class="lineup__artists">
-  {% for artist in festival.listedArtists %}
-  <li class="lineup__artist" data-artist-id="{{ artist.id }}">
-    <a href="{{ artist.url }}">{{ artistLogo(artist, { className: "lineup__logo", decorative: true }) }}{{ artist.name }}</a>
-    {% if artist.fixture %}<small> (local fixture)</small>{% endif %}
-    <p>{{ artist.country }}{% if artist.genres.length %} · {{ artist.genres | join(', ') }}{% endif %}</p>
-  </li>
-  {% endfor %}
-</ul>
-{% else %}<p>Lineup to be added.</p>{% endif %}
-{% set legacyBands = collections.bandsAll | forEdition(edition.year) %}
-{% if legacyBands.length %}<ul>{% for band in legacyBands %}<li><a href="{{ band.url }}">{{ band.data.title }}</a></li>{% endfor %}</ul>{% endif %}
-{% if settings.labEnabled and (edition.year == 2027 or edition.year == 2028) %}<p><a href="{{ '/bands/example-band/' | editionUrl(edition.year) }}">Legacy local sample band</a></p>{% endif %}
+{% set poster = lineupPosters[edition.year] %}
+<div class="lineup{% if poster %} lineup--has-poster{% endif %}">
+  {% if poster.markup %}
+  <div class="lineup__poster">
+    <p><a href="#lineup-artists-{{ edition.year }}">View lineup as a text list</a></p>
+    {{ poster.markup | safe }}
+  </div>
+  {% elif poster %}
+  <picture class="lineup__poster">
+    <source media="(min-width: 768px)" srcset="{{ poster.path | assetUrl }}"{% if poster.width and poster.height %} width="{{ poster.width }}" height="{{ poster.height }}"{% endif %}>
+    {# No desktop artwork request on mobile. The artist links below remain accessible. #}
+    <img class="lineup__poster-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="{{ edition.year }} festival lineup poster" decoding="async">
+  </picture>
+  {% endif %}
+  {% if festival.listedArtists.length %}
+  <ul class="lineup__artists" id="lineup-artists-{{ edition.year }}" aria-label="Artists" tabindex="-1">
+    {% for artist in festival.listedArtists %}
+    <li class="lineup__artist" data-artist-id="{{ artist.id }}">
+      <a href="{{ artist.url }}">{{ artistLogo(artist, { className: "lineup__logo", decorative: true }) }}<span class="lineup__name">{{ artist.name }}</span></a>
+      {% if artist.fixture %}<small> (local fixture)</small>{% endif %}
+      <p>{{ artist.country }}{% if artist.genres.length %} · {{ artist.genres | join(', ') }}{% endif %}</p>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}<p>Lineup to be added.</p>{% endif %}
+  {% set legacyBands = collections.bandsAll | forEdition(edition.year) %}
+  {% if legacyBands.length %}<ul>{% for band in legacyBands %}<li><a href="{{ band.url }}">{{ band.data.title }}</a></li>{% endfor %}</ul>{% endif %}
+  {% if settings.labEnabled and (edition.year == 2027 or edition.year == 2028) %}<p><a href="{{ '/bands/example-band/' | editionUrl(edition.year) }}">Legacy local sample band</a></p>{% endif %}
+</div>

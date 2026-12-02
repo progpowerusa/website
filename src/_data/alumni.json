@@ -1,0 +1,3139 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "title": "Past Line Ups | ProgPower USA",
+    "url": "https://progpowerusa.com/event-info/previous-rosters/",
+    "file": "Past Line Ups _ ProgPower USA.html",
+    "lastModified": "2025-01-27T04:39:58+00:00"
+  },
+  "editions": [
+    {
+      "id": "progpower-25",
+      "edition": 25,
+      "romanNumeral": "XXV",
+      "name": "ProgPower XXV",
+      "year": 2026,
+      "month": 9,
+      "festivalDayCount": 4,
+      "festivalDayCountSource": "dated festival records",
+      "startDate": "2026-09-09",
+      "endDate": "2026-09-12",
+      "sources": [
+        "https://en.wikipedia.org/wiki/ProgPower_USA",
+        "https://www.setlist.fm/festival/2026/progpower-usa-xxv-6bd53286.html",
+        "https://www.melodicmag.com/reviews/progpower-usa-xxv-the-end-of-an-era-and-the-start-of-something-new/"
+      ],
+      "groups": [
+        {
+          "id": "day-1",
+          "type": "festival-days",
+          "label": "Day 1",
+          "dayNumbers": [
+            1
+          ],
+          "date": "2026-09-09",
+          "weekday": "Wednesday",
+          "artistOrder": "performance order",
+          "sources": [
+            "https://www.setlist.fm/festival/2026/progpower-usa-xxv-6bd53286.html"
+          ],
+          "artists": [
+            {
+              "artistId": "the-reticent",
+              "name": "The Reticent"
+            },
+            {
+              "artistId": "noveria",
+              "name": "Noveria"
+            },
+            {
+              "artistId": "conception",
+              "name": "Conception",
+              "special": "Additional set following visa-related cancellations.",
+              "sources": [
+                "https://progpowerusa.com/elvenking-and-fabio-lione-out-at-progpower-usa/",
+                "https://www.setlist.fm/festival/2026/progpower-usa-xxv-6bd53286.html"
+              ]
+            },
+            {
+              "artistId": "threshold",
+              "name": "Threshold"
+            },
+            {
+              "artistId": "ensiferum",
+              "name": "Ensiferum"
+            }
+          ]
+        },
+        {
+          "id": "day-2",
+          "type": "festival-days",
+          "label": "Day 2",
+          "dayNumbers": [
+            2
+          ],
+          "date": "2026-09-10",
+          "weekday": "Thursday",
+          "artistOrder": "performance order",
+          "sources": [
+            "https://www.setlist.fm/festival/2026/progpower-usa-xxv-6bd53286.html"
+          ],
+          "artists": [
+            {
+              "artistId": "fires-in-the-distance",
+              "name": "Fires in the Distance"
+            },
+            {
+              "artistId": "scardust",
+              "name": "Scardust"
+            },
+            {
+              "artistId": "teramaze",
+              "name": "Teramaze"
+            },
+            {
+              "artistId": "ensiferum",
+              "name": "Ensiferum",
+              "special": "Additional set following visa-related cancellations.",
+              "sources": [
+                "https://progpowerusa.com/elvenking-and-fabio-lione-out-at-progpower-usa/",
+                "https://www.setlist.fm/festival/2026/progpower-usa-xxv-6bd53286.html"
+              ]
+            },
+            {
+              "artistId": "firewind",
+              "name": "Firewind"
+            },
+            {
+              "artistId": "conception",
+              "name": "Conception"
+            }
+          ]
+        },
+        {
+          "id": "day-3",
+          "type": "festival-days",
+          "label": "Day 3",
+          "dayNumbers": [
+            3
+          ],
+          "date": "2026-09-11",
+          "weekday": "Friday",
+          "artistOrder": "performance order",
+          "sources": [
+            "https://www.setlist.fm/festival/2026/progpower-usa-xxv-6bd53286.html"
+          ],
+          "artists": [
+            {
+              "artistId": "dgm",
+              "name": "DGM"
+            },
+            {
+              "artistId": "brainstorm",
+              "name": "Brainstorm"
+            },
+            {
+              "artistId": "crimson-glory",
+              "name": "Crimson Glory"
+            },
+            {
+              "artistId": "ashes-of-ares",
+              "name": "Ashes of Ares"
+            },
+            {
+              "artistId": "hammerfall",
+              "name": "HammerFall"
+            },
+            {
+              "artistId": "evergrey",
+              "name": "Evergrey"
+            }
+          ]
+        },
+        {
+          "id": "day-4",
+          "type": "festival-days",
+          "label": "Day 4",
+          "dayNumbers": [
+            4
+          ],
+          "date": "2026-09-12",
+          "weekday": "Saturday",
+          "artistOrder": "performance order",
+          "sources": [
+            "https://www.setlist.fm/festival/2026/progpower-usa-xxv-6bd53286.html"
+          ],
+          "artists": [
+            {
+              "artistId": "sunburst",
+              "name": "Sunburst"
+            },
+            {
+              "artistId": "seven-spires",
+              "name": "Seven Spires"
+            },
+            {
+              "artistId": "roy-khan",
+              "name": "Roy Khan",
+              "special": "Set of Kamelot songs from his tenure as vocalist (1998–2011).",
+              "sources": [
+                "https://bravewords.com/news/conception-vocalist-roy-khan-performs-kamelot-set-at-progpower-usa-2026-fan-filmed-video-of-entire-show-available/?amp=1"
+              ]
+            },
+            {
+              "artistId": "redemption",
+              "name": "Redemption"
+            },
+            {
+              "artistId": "the-gathering",
+              "name": "The Gathering",
+              "special": "Reunion performance featuring Anneke van Giersbergen.",
+              "sources": [
+                "https://bravewords.com/news/watch-the-gatherings-entire-progpower-2026-show-fan-filmed-video/?amp=1"
+              ]
+            },
+            {
+              "artistId": "voyager",
+              "name": "Voyager"
+            }
+          ]
+        }
+      ],
+      "cancellations": [
+        {
+          "artistId": "elvenking",
+          "name": "Elvenking",
+          "reason": "Did not perform; excluded from alumni counts.",
+          "sources": [
+            "https://progpowerusa.com/elvenking-and-fabio-lione-out-at-progpower-usa/"
+          ]
+        },
+        {
+          "artistId": "fabio-liones-dawn-of-victory",
+          "name": "Fabio Lione’s Dawn of Victory",
+          "reason": "Did not perform; excluded from alumni counts.",
+          "sources": [
+            "https://progpowerusa.com/elvenking-and-fabio-lione-out-at-progpower-usa/"
+          ]
+        },
+        {
+          "artistId": "nevermore",
+          "name": "Nevermore",
+          "reason": "Did not perform; excluded from alumni counts.",
+          "sources": [
+            "https://www.loudersound.com/bands-artists/nevermore-cancel-september-usa-show"
+          ]
+        },
+        {
+          "artistId": "eluveitie",
+          "name": "Eluveitie",
+          "reason": "Did not perform; excluded from alumni counts.",
+          "sources": [
+            "https://ultimatemetal.com/threads/progpower-usa-xxv-2026-details-announced.1806160/"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "progpower-24",
+      "edition": 24,
+      "romanNumeral": "XXIV",
+      "name": "ProgPower XXIV",
+      "year": 2025,
+      "month": 9,
+      "festivalDayCount": 4,
+      "festivalDayCountSource": "dated festival records",
+      "startDate": "2025-09-03",
+      "endDate": "2025-09-06",
+      "sources": [
+        "https://en.wikipedia.org/wiki/ProgPower_USA",
+        "https://www.setlist.fm/festival/2025/progpower-usa-xxiv-63d586c7.html",
+        "https://www.melodicmag.com/reviews/live-events/progpower-usa-2025-more-than-just-a-festival/"
+      ],
+      "groups": [
+        {
+          "id": "day-1",
+          "type": "festival-days",
+          "label": "Day 1",
+          "dayNumbers": [
+            1
+          ],
+          "date": "2025-09-03",
+          "weekday": "Wednesday",
+          "artistOrder": "performance order",
+          "sources": [
+            "https://www.setlist.fm/festival/2025/progpower-usa-xxiv-63d586c7.html"
+          ],
+          "artists": [
+            {
+              "artistId": "aries-descendant",
+              "name": "Aries Descendant"
+            },
+            {
+              "artistId": "secret-sphere",
+              "name": "Secret Sphere"
+            },
+            {
+              "artistId": "eclipse",
+              "name": "Eclipse"
+            },
+            {
+              "artistId": "green-carnation",
+              "name": "Green Carnation",
+              "special": "Pre-release full-album performance of A Dark Poem, Part I: The Shores of Melancholia.",
+              "sources": [
+                "https://www.melodicmag.com/reviews/live-events/progpower-usa-2025-more-than-just-a-festival/",
+                "https://www.setlist.fm/setlist/green-carnation/2025/center-stage-atlanta-ga-7b5dfe50.html"
+              ]
+            },
+            {
+              "artistId": "visions-of-atlantis",
+              "name": "Visions of Atlantis"
+            }
+          ]
+        },
+        {
+          "id": "day-2",
+          "type": "festival-days",
+          "label": "Day 2",
+          "dayNumbers": [
+            2
+          ],
+          "date": "2025-09-04",
+          "weekday": "Thursday",
+          "artistOrder": "performance order",
+          "sources": [
+            "https://www.setlist.fm/festival/2025/progpower-usa-xxiv-63d586c7.html"
+          ],
+          "artists": [
+            {
+              "artistId": "alterium",
+              "name": "Alterium"
+            },
+            {
+              "artistId": "maestrick",
+              "name": "Maestrick"
+            },
+            {
+              "artistId": "anciients",
+              "name": "Anciients"
+            },
+            {
+              "artistId": "novembers-doom",
+              "name": "Novembers Doom"
+            },
+            {
+              "artistId": "vola",
+              "name": "VOLA"
+            },
+            {
+              "artistId": "sonata-arctica",
+              "name": "Sonata Arctica"
+            }
+          ]
+        },
+        {
+          "id": "day-3",
+          "type": "festival-days",
+          "label": "Day 3",
+          "dayNumbers": [
+            3
+          ],
+          "date": "2025-09-05",
+          "weekday": "Friday",
+          "artistOrder": "performance order",
+          "sources": [
+            "https://www.setlist.fm/festival/2025/progpower-usa-xxiv-63d586c7.html"
+          ],
+          "artists": [
+            {
+              "artistId": "sometime-in-february",
+              "name": "Sometime in February"
+            },
+            {
+              "artistId": "majestica",
+              "name": "Majestica"
+            },
+            {
+              "artistId": "belakor",
+              "name": "Be’lakor"
+            },
+            {
+              "artistId": "rivers-of-nihil",
+              "name": "Rivers of Nihil"
+            },
+            {
+              "artistId": "progject",
+              "name": "ProgJect",
+              "special": "Classic progressive rock tribute set.",
+              "sources": [
+                "https://www.setlist.fm/setlist/progject/2025/center-stage-atlanta-ga-3427563.html"
+              ]
+            },
+            {
+              "artistId": "orden-ogan",
+              "name": "Orden Ogan",
+              "performanceNote": "Performed live with prerecorded lead vocals because Seeb Levermann was ill.",
+              "sources": [
+                "https://www.melodicmag.com/reviews/live-events/progpower-usa-2025-more-than-just-a-festival/",
+                "https://www.setlist.fm/setlist/orden-ogan/2025/center-stage-atlanta-ga-635dfe43.html"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "day-4",
+          "type": "festival-days",
+          "label": "Day 4",
+          "dayNumbers": [
+            4
+          ],
+          "date": "2025-09-06",
+          "weekday": "Saturday",
+          "artistOrder": "performance order",
+          "sources": [
+            "https://www.setlist.fm/festival/2025/progpower-usa-xxiv-63d586c7.html"
+          ],
+          "artists": [
+            {
+              "artistId": "lux-terminus",
+              "name": "Lux Terminus"
+            },
+            {
+              "artistId": "night-demon",
+              "name": "Night Demon"
+            },
+            {
+              "artistId": "saigon-kick",
+              "name": "Saigon Kick",
+              "special": "Featuring Jeff Scott Soto on vocals.",
+              "sources": [
+                "https://en.wikipedia.org/wiki/ProgPower_USA",
+                "https://www.setlist.fm/setlist/saigon-kick/2025/center-stage-atlanta-ga-2347b0bf.html"
+              ]
+            },
+            {
+              "artistId": "cemetery-skyline",
+              "name": "Cemetery Skyline"
+            },
+            {
+              "artistId": "skald",
+              "name": "SKÁLD"
+            },
+            {
+              "artistId": "symphony-x",
+              "name": "Symphony X"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "progpower-23",
+      "edition": 23,
+      "romanNumeral": "XXIII",
+      "name": "ProgPower XXIII",
+      "year": 2024,
+      "month": 9,
+      "festivalDayCount": 4,
+      "festivalDayCountSource": "source group labels",
+      "groups": [
+        {
+          "id": "days-3-4",
+          "type": "festival-days",
+          "label": "Day 3 & 4",
+          "dayNumbers": [
+            3,
+            4
+          ],
+          "artists": [
+            {
+              "artistId": "winger",
+              "name": "Winger",
+              "special": "Pull performed in full.",
+              "sources": [
+                "https://en.wikipedia.org/wiki/ProgPower_USA",
+                "https://jammagazineblog.wordpress.com/2024/10/05/dreams-come-true-progpower/"
+              ]
+            },
+            {
+              "artistId": "amorphis",
+              "name": "Amorphis"
+            },
+            {
+              "artistId": "pagans-mind",
+              "name": "Pagan’s Mind"
+            },
+            {
+              "artistId": "lovebites",
+              "name": "Lovebites"
+            },
+            {
+              "artistId": "damian-wilson",
+              "name": "Damian Wilson",
+              "special": "Career retrospective including material from Ayreon and Threshold.",
+              "sources": [
+                "https://jammagazineblog.wordpress.com/2024/10/05/dreams-come-true-progpower/"
+              ]
+            },
+            {
+              "artistId": "soen",
+              "name": "Soen"
+            },
+            {
+              "artistId": "elegy",
+              "name": "Elegy"
+            },
+            {
+              "artistId": "illumishade",
+              "name": "Illumishade",
+              "sources": [
+                "https://en.wikipedia.org/wiki/ProgPower_USA",
+                "https://jammagazineblog.wordpress.com/2024/10/05/dreams-come-true-progpower/"
+              ]
+            },
+            {
+              "artistId": "fifth-angel",
+              "name": "Fifth Angel"
+            },
+            {
+              "artistId": "disillusion",
+              "name": "Disillusion"
+            },
+            {
+              "artistId": "striker",
+              "name": "Striker"
+            },
+            {
+              "artistId": "frozen-crown",
+              "name": "Frozen Crown"
+            }
+          ]
+        },
+        {
+          "id": "days-1-2",
+          "type": "festival-days",
+          "label": "Day 1 & 2",
+          "dayNumbers": [
+            1,
+            2
+          ],
+          "artists": [
+            {
+              "artistId": "angra",
+              "name": "Angra"
+            },
+            {
+              "artistId": "dark-tranquillity",
+              "name": "Dark Tranquillity"
+            },
+            {
+              "artistId": "circus-maximus",
+              "name": "Circus Maximus"
+            },
+            {
+              "artistId": "leprous",
+              "name": "Leprous"
+            },
+            {
+              "artistId": "dream-evil",
+              "name": "Dream Evil"
+            },
+            {
+              "artistId": "twilight-force",
+              "name": "Twilight Force"
+            },
+            {
+              "artistId": "victorius",
+              "name": "Victorius"
+            },
+            {
+              "artistId": "earthside",
+              "name": "Earthside",
+              "sources": [
+                "https://en.wikipedia.org/wiki/ProgPower_USA",
+                "https://www.sonicperspectives.com/news/leprous-october-2024/"
+              ]
+            },
+            {
+              "artistId": "temperance",
+              "name": "Temperance"
+            },
+            {
+              "artistId": "darkwater",
+              "name": "Darkwater"
+            },
+            {
+              "artistId": "nospun",
+              "name": "NoSpun"
+            }
+          ]
+        },
+        {
+          "id": "gold-badge-show",
+          "type": "ancillary-show",
+          "label": "Gold Badge / Sponsor Show",
+          "dayNumbers": [
+            4
+          ],
+          "date": "2024-09-07",
+          "sources": [
+            "https://jammagazineblog.wordpress.com/2024/10/05/dreams-come-true-progpower/"
+          ],
+          "artists": [
+            {
+              "artistId": "jeff-scott-soto-and-jason-bieler",
+              "name": "Jeff Scott Soto & Jason Bieler",
+              "special": "Acoustic duo set for Gold Badge holders and sponsors.",
+              "sources": [
+                "https://jammagazineblog.wordpress.com/2024/10/05/dreams-come-true-progpower/",
+                "https://www.rocketsports-ent.com/progpower-usa-xxiii-soars-and-concludes-on-day-4-in-atlanta/"
+              ]
+            }
+          ],
+          "venue": "The Loft",
+          "access": "gold-badge-and-sponsors"
+        }
+      ],
+      "cancellations": [
+        {
+          "artistId": "monuments",
+          "name": "Monuments",
+          "groupId": "days-1-2",
+          "reason": "Replaced by Earthside.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/ProgPower_USA",
+            "https://www.sonicperspectives.com/news/leprous-october-2024/"
+          ],
+          "replacementArtistId": "earthside"
+        },
+        {
+          "artistId": "eleine",
+          "name": "Eleine",
+          "groupId": "days-3-4",
+          "reason": "Cancelled; Illumishade performed instead.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/ProgPower_USA",
+            "https://jammagazineblog.wordpress.com/2024/10/05/dreams-come-true-progpower/",
+            "https://ultimatemetal.com/threads/eleine-out-illumishade-in-for-progpower-usa-xxiii-day-4.1784905/"
+          ],
+          "replacementArtistId": "illumishade"
+        }
+      ]
+    },
+    {
+      "id": "progpower-22",
+      "edition": 22,
+      "romanNumeral": "XXII",
+      "name": "ProgPower XXII",
+      "year": 2023,
+      "month": 9,
+      "festivalDayCount": 4,
+      "festivalDayCountSource": "source group labels",
+      "groups": [
+        {
+          "id": "days-3-4",
+          "type": "festival-days",
+          "label": "Day 3 & 4",
+          "dayNumbers": [
+            3,
+            4
+          ],
+          "artists": [
+            {
+              "artistId": "kamelot",
+              "name": "Kamelot"
+            },
+            {
+              "artistId": "myrath",
+              "name": "Myrath"
+            },
+            {
+              "artistId": "caligulas-horse",
+              "name": "Caligula’s Horse"
+            },
+            {
+              "artistId": "unleash-the-archers",
+              "name": "Unleash the Archers"
+            },
+            {
+              "artistId": "green-carnation",
+              "name": "Green Carnation"
+            },
+            {
+              "artistId": "delain",
+              "name": "Delain"
+            },
+            {
+              "artistId": "ad-infinitum",
+              "name": "Ad Infinitum"
+            },
+            {
+              "artistId": "visions-of-atlantis",
+              "name": "Visions of Atlantis"
+            },
+            {
+              "artistId": "battle-beast",
+              "name": "Battle Beast"
+            },
+            {
+              "artistId": "evil-invaders",
+              "name": "Evil Invaders"
+            },
+            {
+              "artistId": "the-cryptex",
+              "name": "The Cryptex"
+            },
+            {
+              "artistId": "povertys-no-crime",
+              "name": "Poverty’s No Crime"
+            }
+          ]
+        },
+        {
+          "id": "days-1-2",
+          "type": "festival-days",
+          "label": "Day 1 & 2",
+          "dayNumbers": [
+            1,
+            2
+          ],
+          "artists": [
+            {
+              "artistId": "doro",
+              "name": "Doro"
+            },
+            {
+              "artistId": "beast-in-black",
+              "name": "Beast in Black"
+            },
+            {
+              "artistId": "swallow-the-sun",
+              "name": "Swallow the Sun"
+            },
+            {
+              "artistId": "vola",
+              "name": "Vola"
+            },
+            {
+              "artistId": "cynic",
+              "name": "Cynic"
+            },
+            {
+              "artistId": "the-halo-effect",
+              "name": "The Halo Effect"
+            },
+            {
+              "artistId": "elvenking",
+              "name": "Elvenking"
+            },
+            {
+              "artistId": "zero-hour",
+              "name": "Zero Hour"
+            },
+            {
+              "artistId": "seven-kingdoms",
+              "name": "Seven Kingdoms"
+            },
+            {
+              "artistId": "the-reticent",
+              "name": "The Reticent"
+            }
+          ]
+        },
+        {
+          "id": "gold-badge-show",
+          "type": "ancillary-show",
+          "label": "Gold Badge / VIP Show",
+          "dayNumbers": [
+            4
+          ],
+          "date": "2023-09-09",
+          "access": "restricted",
+          "sources": [
+            "https://metalinjection.net/show-recap/ready-progpower-usa-xxii-day-three-four-recap",
+            "https://deadrhetoric.com/concert-reviews/progpower-usa-xxii-day-1-september-6-2023-center-stage-theater-atlanta-ga/"
+          ],
+          "artists": [
+            {
+              "artistId": "green-carnation",
+              "name": "Green Carnation",
+              "special": "Exclusive acoustic set for Gold Badge holders.",
+              "sources": [
+                "https://metalinjection.net/show-recap/ready-progpower-usa-xxii-day-three-four-recap",
+                "https://deadrhetoric.com/concert-reviews/progpower-usa-xxii-day-1-september-6-2023-center-stage-theater-atlanta-ga/"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "progpower-21",
+      "edition": 21,
+      "romanNumeral": "XXI",
+      "name": "ProgPower XXI",
+      "year": 2022,
+      "month": 6,
+      "festivalDayCount": 4,
+      "festivalDayCountSource": "source group labels",
+      "groups": [
+        {
+          "id": "days-3-4",
+          "type": "festival-days",
+          "label": "Day 3 & 4",
+          "dayNumbers": [
+            3,
+            4
+          ],
+          "artists": [
+            {
+              "artistId": "conception",
+              "name": "Conception"
+            },
+            {
+              "artistId": "rhapsody",
+              "name": "Rhapsody"
+            },
+            {
+              "artistId": "jeff-scott-soto-queen-tribute",
+              "name": "Jeff Scott Soto (Queen Tribute)",
+              "special": "Queen tribute set.",
+              "sources": [
+                "https://en.wikipedia.org/wiki/ProgPower_USA",
+                "https://metalinjection.net/show-recap/progpower-usa-xxi-day-three-recap"
+              ]
+            },
+            {
+              "artistId": "ihsahn",
+              "name": "Ihsahn"
+            },
+            {
+              "artistId": "jason-bieler-and-bvb-orchestra",
+              "name": "Jason Bieler & BVB Orchestra"
+            },
+            {
+              "artistId": "ray-alder",
+              "name": "Ray Alder"
+            },
+            {
+              "artistId": "witherfall",
+              "name": "Witherfall"
+            },
+            {
+              "artistId": "riot",
+              "name": "Riot"
+            },
+            {
+              "artistId": "aether-realm",
+              "name": "Aether Realm"
+            },
+            {
+              "artistId": "thank-you-scientist",
+              "name": "Thank You Scientist"
+            },
+            {
+              "artistId": "the-cyberiam",
+              "name": "The Cyberiam"
+            },
+            {
+              "artistId": "arion",
+              "name": "Arion"
+            }
+          ]
+        },
+        {
+          "id": "days-1-2",
+          "type": "festival-days",
+          "label": "Day 1 & 2",
+          "dayNumbers": [
+            1,
+            2
+          ],
+          "artists": [
+            {
+              "artistId": "stratovarius",
+              "name": "Stratovarius"
+            },
+            {
+              "artistId": "hypocrisy",
+              "name": "Hypocrisy"
+            },
+            {
+              "artistId": "pain-of-salvation",
+              "name": "Pain of Salvation"
+            },
+            {
+              "artistId": "flotsam-and-jetsam",
+              "name": "Flotsam & Jetsam"
+            },
+            {
+              "artistId": "seven-spires",
+              "name": "Seven Spires"
+            },
+            {
+              "artistId": "klone",
+              "name": "Klone"
+            },
+            {
+              "artistId": "wilderun",
+              "name": "Wilderun"
+            },
+            {
+              "artistId": "spektra",
+              "name": "Spektra"
+            },
+            {
+              "artistId": "mindmaze",
+              "name": "Mindmaze"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "progpower-20",
+      "edition": 20,
+      "romanNumeral": "XX",
+      "name": "ProgPower XX",
+      "year": 2019,
+      "month": 9,
+      "festivalDayCount": 4,
+      "festivalDayCountSource": "source group labels",
+      "groups": [
+        {
+          "id": "days-3-4",
+          "type": "festival-days",
+          "label": "Day 3 & 4",
+          "dayNumbers": [
+            3,
+            4
+          ],
+          "artists": [
+            {
+              "artistId": "demons-and-wizards",
+              "name": "Demons & Wizards"
+            },
+            {
+              "artistId": "seventh-wonder",
+              "name": "Seventh Wonder"
+            },
+            {
+              "artistId": "threshold",
+              "name": "Threshold"
+            },
+            {
+              "artistId": "orden-ogan",
+              "name": "Orden Ogan"
+            },
+            {
+              "artistId": "poets-of-the-fall",
+              "name": "Poets of the Fall"
+            },
+            {
+              "artistId": "psychotic-waltz",
+              "name": "Psychotic Waltz"
+            },
+            {
+              "artistId": "barren-earth",
+              "name": "Barren Earth"
+            },
+            {
+              "artistId": "caligulas-horse",
+              "name": "Caligula’s Horse"
+            },
+            {
+              "artistId": "jag-panzer",
+              "name": "Jag Panzer"
+            },
+            {
+              "artistId": "subsignal",
+              "name": "Subsignal"
+            },
+            {
+              "artistId": "sorcerer",
+              "name": "Sorcerer"
+            },
+            {
+              "artistId": "paladin",
+              "name": "Paladin"
+            }
+          ]
+        },
+        {
+          "id": "days-1-2",
+          "type": "festival-days",
+          "label": "Day 1 & 2",
+          "dayNumbers": [
+            1,
+            2
+          ],
+          "artists": [
+            {
+              "artistId": "evergrey",
+              "name": "Evergrey"
+            },
+            {
+              "artistId": "insomnium",
+              "name": "Insomnium"
+            },
+            {
+              "artistId": "sanctuary",
+              "name": "Sanctuary"
+            },
+            {
+              "artistId": "galneryus",
+              "name": "Galneryus"
+            },
+            {
+              "artistId": "theocracy",
+              "name": "Theocracy"
+            },
+            {
+              "artistId": "mayan",
+              "name": "MaYaN"
+            },
+            {
+              "artistId": "while-heaven-wept",
+              "name": "While Heaven Wept"
+            },
+            {
+              "artistId": "tomorrows-eve",
+              "name": "Tomorrow’s Eve"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "progpower-19",
+      "edition": 19,
+      "romanNumeral": "XIX",
+      "name": "ProgPower XIX",
+      "year": 2018,
+      "month": 9,
+      "festivalDayCount": 4,
+      "festivalDayCountSource": "source group labels",
+      "groups": [
+        {
+          "id": "days-3-4",
+          "type": "festival-days",
+          "label": "Day 3 & 4",
+          "dayNumbers": [
+            3,
+            4
+          ],
+          "artists": [
+            {
+              "artistId": "tarja",
+              "name": "Tarja"
+            },
+            {
+              "artistId": "sons-of-apollo",
+              "name": "Sons of Apollo"
+            },
+            {
+              "artistId": "redemption",
+              "name": "Redemption"
+            },
+            {
+              "artistId": "alestorm",
+              "name": "Alestorm"
+            },
+            {
+              "artistId": "labyrinth",
+              "name": "Labyrinth"
+            },
+            {
+              "artistId": "vuur",
+              "name": "VuuR"
+            },
+            {
+              "artistId": "bloodbound",
+              "name": "bloodbound"
+            },
+            {
+              "artistId": "soen",
+              "name": "Soen"
+            },
+            {
+              "artistId": "persefone",
+              "name": "Persefone"
+            },
+            {
+              "artistId": "eclipse",
+              "name": "Eclipse"
+            },
+            {
+              "artistId": "manimal",
+              "name": "Manimal"
+            },
+            {
+              "artistId": "triosphere",
+              "name": "Triosphere"
+            }
+          ]
+        },
+        {
+          "id": "days-1-2",
+          "type": "festival-days",
+          "label": "Day 1 & 2",
+          "dayNumbers": [
+            1,
+            2
+          ],
+          "artists": [
+            {
+              "artistId": "angra",
+              "name": "Angra",
+              "special": "25th-anniversary fan-selected set including ØMNI live (final album track played from tape).",
+              "sources": [
+                "https://en.wikipedia.org/wiki/ProgPower_USA",
+                "https://www.metalunderground.com/news/details.cfm?newsid=136920",
+                "https://www.setlist.fm/setlist/angra/2018/center-stage-atlanta-ga-43e85b87.html"
+              ]
+            },
+            {
+              "artistId": "voyager",
+              "name": "Voyager"
+            },
+            {
+              "artistId": "doro",
+              "name": "Doro"
+            },
+            {
+              "artistId": "nocturnal-rites",
+              "name": "Nocturnal Rites"
+            },
+            {
+              "artistId": "gloryhammer",
+              "name": "Gloryhammer"
+            },
+            {
+              "artistId": "oceans-of-slumber",
+              "name": "Oceans of Slumber"
+            },
+            {
+              "artistId": "ross-the-boss",
+              "name": "Ross the Boss",
+              "special": "Manowar material.",
+              "sources": [
+                "https://en.wikipedia.org/wiki/ProgPower_USA"
+              ]
+            },
+            {
+              "artistId": "cellar-darling",
+              "name": "Cellar Darling"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "progpower-18",
+      "edition": 18,
+      "romanNumeral": "XVIII",
+      "name": "ProgPower XVIII",
+      "year": 2017,
+      "month": 9,
+      "festivalDayCount": 4,
+      "festivalDayCountSource": "source group labels",
+      "groups": [
+        {
+          "id": "days-3-4",
+          "type": "festival-days",
+          "label": "Day 3 & 4",
+          "dayNumbers": [
+            3,
+            4
+          ],
+          "artists": [
+            {
+              "artistId": "mike-portnoys-shattered-fortress",
+              "name": "Mike Portnoy’s Shattered Fortress",
+              "special": "Dream Theater’s Twelve-step Suite, featuring members of Haken and The Neal Morse Band.",
+              "sources": [
+                "https://en.wikipedia.org/wiki/ProgPower_USA"
+              ]
+            },
+            {
+              "artistId": "katatonia",
+              "name": "Katatonia"
+            },
+            {
+              "artistId": "myrath",
+              "name": "Myrath"
+            },
+            {
+              "artistId": "amaranthe",
+              "name": "Amaranthe"
+            },
+            {
+              "artistId": "angel-dust",
+              "name": "Angel Dust"
+            },
+            {
+              "artistId": "pain",
+              "name": "Pain"
+            },
+            {
+              "artistId": "lords-of-black",
+              "name": "Lords of Black"
+            },
+            {
+              "artistId": "snowy-shaw",
+              "name": "Snowy Shaw"
+            },
+            {
+              "artistId": "distorted-harmony",
+              "name": "Distorted Harmony"
+            },
+            {
+              "artistId": "dynazty",
+              "name": "Dynazty"
+            },
+            {
+              "artistId": "daydream-xi",
+              "name": "Daydream XI",
+              "sources": [
+                "https://en.wikipedia.org/wiki/ProgPower_USA",
+                "https://www.metalunderground.com/news/details.cfm?newsid=134591"
+              ]
+            },
+            {
+              "artistId": "seven-spires",
+              "name": "Seven Spires",
+              "sources": [
+                "https://en.wikipedia.org/wiki/ProgPower_USA",
+                "https://sevenspiresband.com/past-performances"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "days-1-2",
+          "type": "festival-days",
+          "label": "Day 1 & 2",
+          "dayNumbers": [
+            1,
+            2
+          ],
+          "artists": [
+            {
+              "artistId": "haken",
+              "name": "Haken",
+              "special": "Visions performed in full.",
+              "sources": [
+                "https://en.wikipedia.org/wiki/ProgPower_USA"
+              ]
+            },
+            {
+              "artistId": "metal-church",
+              "name": "Metal Church"
+            },
+            {
+              "artistId": "orphaned-land",
+              "name": "Orphaned Land"
+            },
+            {
+              "artistId": "between-the-buried-and-me",
+              "name": "Between the Buried and Me",
+              "special": "Colors performed in full.",
+              "sources": [
+                "https://en.wikipedia.org/wiki/ProgPower_USA"
+              ]
+            },
+            {
+              "artistId": "serenity",
+              "name": "Serenity"
+            },
+            {
+              "artistId": "vanden-plas",
+              "name": "Vanden Plas"
+            },
+            {
+              "artistId": "power-quest",
+              "name": "Power Quest"
+            },
+            {
+              "artistId": "twilight-force",
+              "name": "Twilight Force"
+            },
+            {
+              "artistId": "next-to-none",
+              "name": "Next to None"
+            }
+          ]
+        }
+      ],
+      "cancellations": [
+        {
+          "artistId": "teramaze",
+          "name": "Teramaze",
+          "groupId": "days-3-4",
+          "reason": "Seven Spires filled in on short notice.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/ProgPower_USA",
+            "https://sevenspiresband.com/past-performances"
+          ],
+          "replacementArtistId": "seven-spires"
+        },
+        {
+          "artistId": "sunburst",
+          "name": "Sunburst",
+          "groupId": "days-3-4",
+          "reason": "Daydream XI replaced Sunburst.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/ProgPower_USA",
+            "https://www.metalunderground.com/news/details.cfm?newsid=134591"
+          ],
+          "replacementArtistId": "daydream-xi"
+        }
+      ]
+    },
+    {
+      "id": "progpower-17",
+      "edition": 17,
+      "romanNumeral": "XVII",
+      "name": "ProgPower XVII",
+      "year": 2016,
+      "month": 9,
+      "festivalDayCount": 4,
+      "festivalDayCountSource": "Wikipedia: four-day format began in 2016",
+      "groups": [
+        {
+          "id": "main-show",
+          "type": "main-show",
+          "label": "Main Show",
+          "dayNumbers": [
+            3,
+            4
+          ],
+          "artists": [
+            {
+              "artistId": "devin-townsend-project",
+              "name": "Devin Townsend Project",
+              "special": "Featuring guest Anneke van Giersbergen.",
+              "sources": [
+                "https://en.wikipedia.org/wiki/ProgPower_USA"
+              ]
+            },
+            {
+              "artistId": "fates-warning",
+              "name": "Fates Warning",
+              "special": "Awaken the Guardian performed in full with the classic lineup featuring John Arch.",
+              "sources": [
+                "https://en.wikipedia.org/wiki/ProgPower_USA"
+              ]
+            },
+            {
+              "artistId": "haken",
+              "name": "Haken"
+            },
+            {
+              "artistId": "scar-symmetry",
+              "name": "Scar Symmetry"
+            },
+            {
+              "artistId": "green-carnation",
+              "name": "Green Carnation",
+              "special": "Light of Day, Day of Darkness performed in full.",
+              "sources": [
+                "https://en.wikipedia.org/wiki/ProgPower_USA"
+              ]
+            },
+            {
+              "artistId": "freedom-call",
+              "name": "Freedom Call"
+            },
+            {
+              "artistId": "refuge",
+              "name": "Refuge",
+              "special": "Classic 1988–1993 Rage lineup.",
+              "sources": [
+                "https://en.wikipedia.org/wiki/ProgPower_USA"
+              ]
+            },
+            {
+              "artistId": "the-gentle-storm",
+              "name": "The Gentle Storm"
+            },
+            {
+              "artistId": "serious-black",
+              "name": "Serious Black"
+            },
+            {
+              "artistId": "vanishing-point",
+              "name": "Vanishing Point"
+            },
+            {
+              "artistId": "savage-messiah",
+              "name": "Savage Messiah"
+            },
+            {
+              "artistId": "ascendia",
+              "name": "Ascendia"
+            }
+          ]
+        },
+        {
+          "id": "showcase",
+          "type": "showcase",
+          "label": "Showcase",
+          "dayNumbers": [
+            1,
+            2
+          ],
+          "artists": [
+            {
+              "artistId": "blind-guardian",
+              "name": "Blind Guardian"
+            },
+            {
+              "artistId": "dragonforce",
+              "name": "Dragonforce"
+            },
+            {
+              "artistId": "circus-maximus",
+              "name": "Circus Maximus"
+            },
+            {
+              "artistId": "spocks-beard",
+              "name": "Spock’s Beard"
+            },
+            {
+              "artistId": "pyramaze",
+              "name": "Pyramaze"
+            },
+            {
+              "artistId": "stream-of-passion",
+              "name": "Stream Of Passion"
+            },
+            {
+              "artistId": "ghostship-octavious",
+              "name": "Ghostship Octavious"
+            },
+            {
+              "artistId": "lord",
+              "name": "Lord"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/ProgPower_USA"
+      ]
+    },
+    {
+      "id": "progpower-16",
+      "edition": 16,
+      "romanNumeral": "XVI",
+      "name": "ProgPower XVI",
+      "year": 2015,
+      "month": 9,
+      "festivalDayCount": 4,
+      "festivalDayCountSource": "Four calendar days including separately named ancillary shows; official schedule",
+      "groups": [
+        {
+          "id": "main-show",
+          "type": "main-show",
+          "label": "Main Show",
+          "dayNumbers": null,
+          "artists": [
+            {
+              "artistId": "angra",
+              "name": "Angra",
+              "special": "Holy Land performed in full.",
+              "sources": [
+                "https://en.wikipedia.org/wiki/ProgPower_USA",
+                "https://metalinsider.net/events/review-progpower-usa-xvi-day-2-91215-center-stage-theater-atlanta-ga"
+              ]
+            },
+            {
+              "artistId": "falconer",
+              "name": "Falconer",
+              "special": "Billed at the time as their final live performance.",
+              "sources": [
+                "https://en.wikipedia.org/wiki/ProgPower_USA",
+                "https://metalinsider.net/reviews/review-progpower-usa-xvi-day-1-91115-center-stage-theater-atlanta-ga"
+              ]
+            },
+            {
+              "artistId": "royal-hunt",
+              "name": "Royal Hunt",
+              "special": "Paradox performed in full.",
+              "sources": [
+                "https://en.wikipedia.org/wiki/ProgPower_USA",
+                "https://metalinsider.net/events/review-progpower-usa-xvi-day-2-91215-center-stage-theater-atlanta-ga"
+              ]
+            },
+            {
+              "artistId": "voyager",
+              "name": "Voyager",
+              "date": "2015-09-11",
+              "performanceNote": "Fan-selected setlist",
+              "sources": [
+                "https://progpowerusa.com/ppusa-xvi-schedule.pdf",
+                "https://metalinsider.net/reviews/review-progpower-usa-xvi-day-1-91115-center-stage-theater-atlanta-ga",
+                "https://en.wikipedia.org/wiki/ProgPower_USA"
+              ],
+              "special": "Fan-selected setlist."
+            },
+            {
+              "artistId": "riverside",
+              "name": "Riverside"
+            },
+            {
+              "artistId": "soto",
+              "name": "Soto",
+              "special": "Extended career retrospective following Hibria’s cancellation.",
+              "sources": [
+                "https://metalinsider.net/reviews/review-progpower-usa-xvi-day-1-91115-center-stage-theater-atlanta-ga"
+              ]
+            },
+            {
+              "artistId": "dragonland",
+              "name": "Dragonland",
+              "date": "2015-09-12",
+              "special": "Additional set including material omitted from the previous performance.",
+              "sources": [
+                "https://www.metalunderground.com/news/details.cfm?newsid=116565",
+                "https://metalinsider.net/events/review-progpower-usa-xvi-day-2-91215-center-stage-theater-atlanta-ga"
+              ]
+            },
+            {
+              "artistId": "native-construct",
+              "name": "Native Construct"
+            },
+            {
+              "artistId": "unleash-the-archers",
+              "name": "Unleash The Archers"
+            },
+            {
+              "artistId": "helker",
+              "name": "Helker"
+            },
+            {
+              "artistId": "anathema",
+              "name": "Anathema",
+              "date": "2015-09-11",
+              "sources": [
+                "https://progpowerusa.com/ppusa-xvi-schedule.pdf",
+                "https://metalinsider.net/reviews/review-progpower-usa-xvi-day-1-91115-center-stage-theater-atlanta-ga"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "showcase",
+          "type": "showcase",
+          "label": "Showcase",
+          "dayNumbers": null,
+          "artists": [
+            {
+              "artistId": "saxon",
+              "name": "Saxon"
+            },
+            {
+              "artistId": "armored-saint",
+              "name": "Armored Saint"
+            },
+            {
+              "artistId": "dragonland",
+              "name": "Dragonland"
+            },
+            {
+              "artistId": "almah",
+              "name": "Almah"
+            }
+          ]
+        },
+        {
+          "id": "mid-week-mayhem",
+          "type": "special-event",
+          "label": "Mid-Week Mayhem",
+          "dayNumbers": null,
+          "date": "2015-09-09",
+          "sources": [
+            "https://progpowerusa.com/ppusa-xvi-schedule.pdf",
+            "https://www.metalunderground.com/news/details.cfm?newsid=116734"
+          ],
+          "artists": [
+            {
+              "artistId": "halcyon-way",
+              "name": "Halcyon Way"
+            },
+            {
+              "artistId": "ashes-of-ares",
+              "name": "Ashes of Ares"
+            },
+            {
+              "artistId": "voyager",
+              "name": "Voyager",
+              "performanceNote": "I Am the ReVolution performed in its entirety",
+              "sources": [
+                "https://progpowerusa.com/ppusa-xvi-schedule.pdf",
+                "https://en.wikipedia.org/wiki/ProgPower_USA",
+                "https://www.metalunderground.com/news/details.cfm?newsid=116734"
+              ],
+              "special": "I Am the ReVolution performed in full."
+            },
+            {
+              "artistId": "evergrey",
+              "name": "Evergrey"
+            }
+          ]
+        },
+        {
+          "id": "acoustic-show",
+          "type": "special-event",
+          "label": "Evergrey acoustic show",
+          "dayNumbers": null,
+          "date": "2015-09-10",
+          "sources": [
+            "https://progpowerusa.com/ppusa-xvi-schedule.pdf",
+            "https://www.setlist.fm/setlist/evergrey/2015/center-stage-the-loft-atlanta-ga-bf7414a.html"
+          ],
+          "artists": [
+            {
+              "artistId": "evergrey",
+              "name": "Evergrey",
+              "performanceNote": "Acoustic set",
+              "special": "Acoustic performance.",
+              "sources": [
+                "https://www.metalunderground.com/news/details.cfm?newsid=116763"
+              ]
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "https://progpowerusa.com/ppusa-xvi-schedule.pdf"
+      ],
+      "cancellations": [
+        {
+          "artistId": "dynazty",
+          "name": "Dynazty",
+          "sourceName": "Dynasty",
+          "sources": [
+            "https://progpowerusa.com/ppusa-xvi-schedule.pdf",
+            "https://www.metalunderground.com/news/details.cfm?newsid=116565",
+            "https://metalinsider.net/events/review-progpower-usa-xvi-day-2-91215-center-stage-theater-atlanta-ga"
+          ],
+          "groupId": "main-show",
+          "reason": "Visa issues; Dragonland performed an additional set.",
+          "replacementArtistId": "dragonland"
+        },
+        {
+          "artistId": "hibria",
+          "name": "Hibria",
+          "groupId": "main-show",
+          "reason": "Visa issues; Jeff Scott Soto extended his existing set.",
+          "sources": [
+            "https://metalinsider.net/reviews/review-progpower-usa-xvi-day-1-91115-center-stage-theater-atlanta-ga",
+            "https://www.metalunderground.com/news/details.cfm?newsid=116565"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "progpower-15",
+      "edition": 15,
+      "romanNumeral": "XV",
+      "name": "ProgPower XV",
+      "year": 2014,
+      "month": 9,
+      "festivalDayCount": null,
+      "festivalDayCountSource": null,
+      "groups": [
+        {
+          "id": "main-show",
+          "type": "main-show",
+          "label": "Main Show",
+          "dayNumbers": null,
+          "artists": [
+            {
+              "artistId": "jon-olivas-pain",
+              "name": "Jon Oliva’s Pain",
+              "special": "Savatage’s Streets: A Rock Opera performed in full.",
+              "sources": [
+                "https://en.wikipedia.org/wiki/ProgPower_USA",
+                "https://www.metalunderground.com/news/details.cfm?newsid=96132"
+              ]
+            },
+            {
+              "artistId": "pain-of-salvation",
+              "name": "Pain Of Salvation",
+              "special": "Remedy Lane performed in full.",
+              "sources": [
+                "https://en.wikipedia.org/wiki/ProgPower_USA",
+                "https://www.metalunderground.com/news/details.cfm?newsid=96132"
+              ]
+            },
+            {
+              "artistId": "stratovarius",
+              "name": "Stratovarius",
+              "special": "Visions performed in full.",
+              "sources": [
+                "https://en.wikipedia.org/wiki/ProgPower_USA",
+                "https://www.metalunderground.com/news/details.cfm?newsid=96132"
+              ]
+            },
+            {
+              "artistId": "seventh-wonder",
+              "name": "Seventh Wonder",
+              "special": "Mercy Falls performed in full.",
+              "sources": [
+                "https://en.wikipedia.org/wiki/ProgPower_USA",
+                "https://www.metalunderground.com/news/details.cfm?newsid=96132"
+              ]
+            },
+            {
+              "artistId": "masterplan",
+              "name": "Masterplan"
+            },
+            {
+              "artistId": "overkill",
+              "name": "Overkill"
+            },
+            {
+              "artistId": "leprous",
+              "name": "Leprous"
+            },
+            {
+              "artistId": "voodoo-circle",
+              "name": "Voodoo Circle"
+            },
+            {
+              "artistId": "divided-multitude",
+              "name": "Divided Multitude"
+            },
+            {
+              "artistId": "orden-ogan",
+              "name": "Orden Ogan"
+            },
+            {
+              "artistId": "need",
+              "name": "Need"
+            },
+            {
+              "artistId": "withem",
+              "name": "Withem"
+            }
+          ]
+        },
+        {
+          "id": "showcase",
+          "type": "showcase",
+          "label": "Showcase",
+          "dayNumbers": null,
+          "artists": [
+            {
+              "artistId": "pagans-mind",
+              "name": "Pagan’s Mind",
+              "special": "Celestial Entrance performed in full.",
+              "sources": [
+                "https://en.wikipedia.org/wiki/ProgPower_USA",
+                "https://www.metalunderground.com/news/details.cfm?newsid=96132"
+              ]
+            },
+            {
+              "artistId": "dgm",
+              "name": "DGM"
+            },
+            {
+              "artistId": "draekon",
+              "name": "Draekon"
+            }
+          ]
+        },
+        {
+          "id": "mid-week-mayhem",
+          "type": "ancillary-show",
+          "label": "Mid-Week Mayhem",
+          "dayNumbers": null,
+          "date": "2014-09-10",
+          "sources": [
+            "https://en.wikipedia.org/wiki/ProgPower_USA",
+            "https://www.metalunderground.com/news/details.cfm?newsid=106307"
+          ],
+          "artists": [
+            {
+              "artistId": "vangough",
+              "name": "Vangough"
+            },
+            {
+              "artistId": "theocracy",
+              "name": "Theocracy"
+            },
+            {
+              "artistId": "pain-of-salvation",
+              "name": "Pain of Salvation"
+            }
+          ]
+        },
+        {
+          "id": "gold-badge-show",
+          "type": "ancillary-show",
+          "label": "Gold Badge / VIP Show",
+          "dayNumbers": null,
+          "date": "2014-09-13",
+          "access": "restricted",
+          "sources": [
+            "https://www.metalunderground.com/news/details.cfm?newsid=106415",
+            "https://www.metalunderground.com/interviews/details.cfm?newsid=106596"
+          ],
+          "artists": [
+            {
+              "artistId": "seventh-wonder",
+              "name": "Seventh Wonder",
+              "special": "Show No Mercy: additional set without Mercy Falls songs, including an acoustic medley.",
+              "sources": [
+                "https://www.metalunderground.com/news/details.cfm?newsid=106415",
+                "https://www.metalunderground.com/interviews/details.cfm?newsid=106596"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "progpower-14",
+      "edition": 14,
+      "romanNumeral": "XIV",
+      "name": "ProgPower XIV",
+      "year": 2013,
+      "month": 9,
+      "festivalDayCount": null,
+      "festivalDayCountSource": null,
+      "groups": [
+        {
+          "id": "main-show",
+          "type": "main-show",
+          "label": "Main Show",
+          "dayNumbers": null,
+          "artists": [
+            {
+              "artistId": "shadow-gallery",
+              "name": "Shadow Gallery"
+            },
+            {
+              "artistId": "sabaton",
+              "name": "Sabaton"
+            },
+            {
+              "artistId": "soilwork",
+              "name": "Soilwork"
+            },
+            {
+              "artistId": "armored-saint",
+              "name": "Armored Saint"
+            },
+            {
+              "artistId": "circus-maximus",
+              "name": "Circus Maximus"
+            },
+            {
+              "artistId": "ashes-of-ares",
+              "name": "Ashes of Ares"
+            },
+            {
+              "artistId": "wolf",
+              "name": "Wolf"
+            },
+            {
+              "artistId": "wolverine",
+              "name": "Wolverine"
+            },
+            {
+              "artistId": "xandria",
+              "name": "Xandria"
+            },
+            {
+              "artistId": "heavens-cry",
+              "name": "Heaven’s Cry"
+            },
+            {
+              "artistId": "myrath",
+              "name": "Myrath"
+            },
+            {
+              "artistId": "damnation-angels",
+              "name": "Damnation Angels"
+            },
+            {
+              "artistId": "divinity-compromised",
+              "name": "Divinity Compromised"
+            }
+          ]
+        },
+        {
+          "id": "showcase",
+          "type": "showcase",
+          "label": "Show Case",
+          "dayNumbers": null,
+          "artists": [
+            {
+              "artistId": "luca-turillis-rhapsody",
+              "name": "Luca Turilli’s Rhapsody"
+            },
+            {
+              "artistId": "circle-ii-circle",
+              "name": "Circle II Circle"
+            },
+            {
+              "artistId": "in-the-silence",
+              "name": "In The Silence"
+            }
+          ]
+        },
+        {
+          "id": "gold-badge-show",
+          "type": "ancillary-show",
+          "label": "Gold Badge / VIP Show",
+          "dayNumbers": null,
+          "date": "2013-09-07",
+          "access": "restricted",
+          "sources": [
+            "https://www.metalunderground.com/news/details.cfm?newsid=95568"
+          ],
+          "artists": [
+            {
+              "artistId": "wolverine",
+              "name": "Wolverine",
+              "special": "Exclusive acoustic set for Gold Badge holders and sponsors.",
+              "sources": [
+                "https://www.metalunderground.com/news/details.cfm?newsid=95568"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "progpower-13",
+      "edition": 13,
+      "romanNumeral": "XIII",
+      "name": "ProgPower XIII",
+      "year": 2012,
+      "month": 9,
+      "festivalDayCount": null,
+      "festivalDayCountSource": null,
+      "groups": [
+        {
+          "id": "main-show",
+          "type": "main-show",
+          "label": "Main Show",
+          "dayNumbers": null,
+          "artists": [
+            {
+              "artistId": "symphony-x",
+              "name": "Symphony X"
+            },
+            {
+              "artistId": "epica",
+              "name": "Epica"
+            },
+            {
+              "artistId": "pretty-maids",
+              "name": "Pretty Maids"
+            },
+            {
+              "artistId": "redemption",
+              "name": "Redemption"
+            },
+            {
+              "artistId": "mayan",
+              "name": "Mayan"
+            },
+            {
+              "artistId": "primordial",
+              "name": "Primordial"
+            },
+            {
+              "artistId": "mystic-prophecy",
+              "name": "Mystic Prophecy"
+            },
+            {
+              "artistId": "serenity",
+              "name": "Serenity"
+            },
+            {
+              "artistId": "amaranthe",
+              "name": "Amaranthe"
+            },
+            {
+              "artistId": "solution-45",
+              "name": "Solution .45"
+            },
+            {
+              "artistId": "lanfear",
+              "name": "Lanfear"
+            },
+            {
+              "artistId": "kingcrow",
+              "name": "Kingcrow"
+            },
+            {
+              "artistId": "beyond-the-bridge",
+              "name": "Beyond The Bridge"
+            },
+            {
+              "artistId": "sinbreed",
+              "name": "Sinbreed"
+            }
+          ]
+        },
+        {
+          "id": "showcase",
+          "type": "showcase",
+          "label": "Show Case",
+          "dayNumbers": null,
+          "artists": [
+            {
+              "artistId": "nightwish",
+              "name": "Nightwish"
+            },
+            {
+              "artistId": "kamelot",
+              "name": "Kamelot"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "progpower-12",
+      "edition": 12,
+      "romanNumeral": "XII",
+      "name": "ProgPower XII",
+      "year": 2011,
+      "month": 9,
+      "festivalDayCount": null,
+      "festivalDayCountSource": null,
+      "groups": [
+        {
+          "id": "main-show",
+          "type": "main-show",
+          "label": "Main Show",
+          "dayNumbers": null,
+          "artists": [
+            {
+              "artistId": "therion",
+              "name": "Therion"
+            },
+            {
+              "artistId": "sanctuary",
+              "name": "Sanctuary"
+            },
+            {
+              "artistId": "ihsahn",
+              "name": "Ihsahn"
+            },
+            {
+              "artistId": "forbidden",
+              "name": "Forbidden"
+            },
+            {
+              "artistId": "mob-rules",
+              "name": "Mob Rules"
+            },
+            {
+              "artistId": "labyrinth",
+              "name": "Labyrinth"
+            },
+            {
+              "artistId": "eldritch",
+              "name": "Eldritch"
+            },
+            {
+              "artistId": "red-circuit",
+              "name": "Red Circuit"
+            },
+            {
+              "artistId": "while-heaven-wept",
+              "name": "While Heaven Wept"
+            },
+            {
+              "artistId": "voyager",
+              "name": "Voyager"
+            },
+            {
+              "artistId": "darkwater",
+              "name": "Darkwater"
+            },
+            {
+              "artistId": "haken",
+              "name": "Haken"
+            },
+            {
+              "artistId": "creations-end",
+              "name": "Creation’s End"
+            }
+          ]
+        },
+        {
+          "id": "showcase",
+          "type": "showcase",
+          "label": "Show Case",
+          "dayNumbers": null,
+          "artists": [
+            {
+              "artistId": "evergrey",
+              "name": "Evergrey",
+              "special": "In Search of Truth performed in full.",
+              "sources": [
+                "https://en.wikipedia.org/wiki/ProgPower_USA",
+                "https://blabbermouth.net/news/evergrey-to-perform-entire-in-search-of-truth-album-at-progpower-usa-xii-festival"
+              ]
+            },
+            {
+              "artistId": "vanden-plas",
+              "name": "Vanden Plas"
+            },
+            {
+              "artistId": "powerglove",
+              "name": "Powerglove"
+            }
+          ]
+        },
+        {
+          "id": "mid-week-mayhem",
+          "type": "ancillary-show",
+          "label": "Mid-Week Mayhem",
+          "dayNumbers": null,
+          "date": "2011-09-14",
+          "sources": [
+            "https://en.wikipedia.org/wiki/ProgPower_USA",
+            "https://www.metalunderground.com/news/details.cfm?newsid=71769"
+          ],
+          "artists": [
+            {
+              "artistId": "evergrey",
+              "name": "Evergrey",
+              "special": "Acoustic set.",
+              "sources": [
+                "https://www.metalunderground.com/news/details.cfm?newsid=71769",
+                "https://blabbermouth.net/news/evergrey-to-perform-entire-in-search-of-truth-album-at-progpower-usa-xii-festival"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "progpower-11",
+      "edition": 11,
+      "romanNumeral": "XI",
+      "name": "ProgPower XI",
+      "year": 2010,
+      "month": 9,
+      "festivalDayCount": null,
+      "festivalDayCountSource": null,
+      "groups": [
+        {
+          "id": "main-show",
+          "type": "main-show",
+          "label": "Main Show",
+          "dayNumbers": null,
+          "artists": [
+            {
+              "artistId": "kamelot",
+              "name": "Kamelot"
+            },
+            {
+              "artistId": "hammerfall",
+              "name": "Hammerfall"
+            },
+            {
+              "artistId": "nocturnal-rites",
+              "name": "Nocturnal Rites"
+            },
+            {
+              "artistId": "tarot",
+              "name": "Tarot"
+            },
+            {
+              "artistId": "tyr",
+              "name": "Tyr"
+            },
+            {
+              "artistId": "delain",
+              "name": "Delain"
+            },
+            {
+              "artistId": "dgm",
+              "name": "DGM"
+            },
+            {
+              "artistId": "seventh-wonder",
+              "name": "Seventh Wonder"
+            },
+            {
+              "artistId": "leaves-eyes",
+              "name": "Leaves’ Eyes"
+            },
+            {
+              "artistId": "oceans-of-sadness",
+              "name": "Oceans Of Sadness"
+            },
+            {
+              "artistId": "blackguard",
+              "name": "Blackguard"
+            },
+            {
+              "artistId": "stormwarrior",
+              "name": "Stormwarrior"
+            },
+            {
+              "artistId": "illusion-suite",
+              "name": "Illusion Suite"
+            }
+          ]
+        },
+        {
+          "id": "showcase",
+          "type": "showcase",
+          "label": "Show Case",
+          "dayNumbers": null,
+          "artists": [
+            {
+              "artistId": "accept",
+              "name": "Accept"
+            },
+            {
+              "artistId": "leprous",
+              "name": "Leprous"
+            },
+            {
+              "artistId": "borealis",
+              "name": "Borealis"
+            },
+            {
+              "artistId": "six-minute-century",
+              "name": "Six Minute Century"
+            }
+          ]
+        },
+        {
+          "id": "gold-badge-show",
+          "type": "ancillary-show",
+          "label": "Gold Badge / VIP Show",
+          "dayNumbers": null,
+          "date": "2010-09-11",
+          "access": "restricted",
+          "sources": [
+            "https://ultimatemetal.com/threads/the-official-first-impressions-updates-reviews-of-this-years-progpower.622858/page-6",
+            "https://ultimatemetal.com/threads/progpower-xi.623592/"
+          ],
+          "artists": [
+            {
+              "artistId": "seventh-wonder",
+              "name": "Seventh Wonder",
+              "special": "Gold Badge set with acoustic and electric material.",
+              "sources": [
+                "https://ultimatemetal.com/threads/the-official-first-impressions-updates-reviews-of-this-years-progpower.622858/page-6",
+                "https://ultimatemetal.com/threads/progpower-xi.623592/"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "progpower-10",
+      "edition": 10,
+      "romanNumeral": "X",
+      "name": "ProgPower X",
+      "year": 2009,
+      "month": 9,
+      "festivalDayCount": null,
+      "festivalDayCountSource": null,
+      "groups": [
+        {
+          "id": "main-show",
+          "type": "main-show",
+          "label": "Main Show",
+          "dayNumbers": null,
+          "artists": [
+            {
+              "artistId": "fates-warning",
+              "name": "Fates Warning"
+            },
+            {
+              "artistId": "crimson-glory",
+              "name": "Crimson Glory"
+            },
+            {
+              "artistId": "royal-hunt",
+              "name": "Royal Hunt"
+            },
+            {
+              "artistId": "brainstorm",
+              "name": "Brainstorm"
+            },
+            {
+              "artistId": "sabaton",
+              "name": "Sabaton"
+            },
+            {
+              "artistId": "pagans-mind",
+              "name": "Pagan’s Mind"
+            },
+            {
+              "artistId": "orphaned-land",
+              "name": "Orphaned Land"
+            },
+            {
+              "artistId": "diablo-swing-orchestra",
+              "name": "Diablo Swing Orchestra"
+            },
+            {
+              "artistId": "circus-maximus",
+              "name": "Circus Maximus"
+            },
+            {
+              "artistId": "mindflow",
+              "name": "Mindflow"
+            },
+            {
+              "artistId": "cage",
+              "name": "Cage"
+            }
+          ]
+        },
+        {
+          "id": "showcase",
+          "type": "showcase",
+          "label": "Show Case",
+          "dayNumbers": null,
+          "artists": [
+            {
+              "artistId": "primal-fear",
+              "name": "Primal Fear"
+            },
+            {
+              "artistId": "enchant",
+              "name": "Enchant"
+            },
+            {
+              "artistId": "suspyre",
+              "name": "Suspyre"
+            },
+            {
+              "artistId": "futures-end",
+              "name": "Future’s End"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "progpower-09",
+      "edition": 9,
+      "romanNumeral": "IX",
+      "name": "ProgPower IX",
+      "year": 2008,
+      "month": 9,
+      "festivalDayCount": null,
+      "festivalDayCountSource": null,
+      "groups": [
+        {
+          "id": "main-show",
+          "type": "main-show",
+          "label": "Main Show",
+          "dayNumbers": null,
+          "artists": [
+            {
+              "artistId": "iced-earth",
+              "name": "Iced Earth"
+            },
+            {
+              "artistId": "amorphis",
+              "name": "Amorphis"
+            },
+            {
+              "artistId": "jon-olivas-pain",
+              "name": "Jon Oliva’s Pain"
+            },
+            {
+              "artistId": "riverside",
+              "name": "Riverside"
+            },
+            {
+              "artistId": "iron-savior",
+              "name": "Iron Savior"
+            },
+            {
+              "artistId": "mustasch",
+              "name": "Mustasch"
+            },
+            {
+              "artistId": "rob-rock",
+              "name": "Rob Rock"
+            },
+            {
+              "artistId": "andromeda",
+              "name": "Andromeda"
+            },
+            {
+              "artistId": "elvenking",
+              "name": "Elvenking"
+            },
+            {
+              "artistId": "spheric-universe-experience",
+              "name": "Spheric Universe Experience"
+            },
+            {
+              "artistId": "saint-deamon",
+              "name": "Saint Deamon"
+            },
+            {
+              "artistId": "pathosray",
+              "name": "Pathosray"
+            }
+          ]
+        },
+        {
+          "id": "showcase",
+          "type": "showcase",
+          "label": "Show Case",
+          "dayNumbers": null,
+          "artists": [
+            {
+              "artistId": "helloween",
+              "name": "Helloween"
+            },
+            {
+              "artistId": "gamma-ray",
+              "name": "Gamma Ray"
+            },
+            {
+              "artistId": "manticora",
+              "name": "Manticora"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "progpower-08",
+      "edition": 8,
+      "romanNumeral": "VIII",
+      "name": "ProgPower VIII",
+      "year": 2007,
+      "month": 10,
+      "festivalDayCount": null,
+      "festivalDayCountSource": null,
+      "groups": [
+        {
+          "id": "main-show",
+          "type": "main-show",
+          "label": "Main Show",
+          "dayNumbers": null,
+          "artists": [
+            {
+              "artistId": "all-star-jam",
+              "name": "All Star Jam",
+              "special": "Festival-closing collaborative cover set.",
+              "sources": [
+                "https://en.wikipedia.org/wiki/ProgPower_USA",
+                "https://metal-temple.com/report/all-star-jam-after-forever-and-more-at-progpower-usa-2007/"
+              ],
+              "entryType": "collaboration"
+            },
+            {
+              "artistId": "sonata-arctica",
+              "name": "Sonata Arctica"
+            },
+            {
+              "artistId": "after-forever",
+              "name": "After Forever"
+            },
+            {
+              "artistId": "primal-fear",
+              "name": "Primal Fear"
+            },
+            {
+              "artistId": "pagans-mind",
+              "name": "Pagan’s Mind"
+            },
+            {
+              "artistId": "threshold",
+              "name": "Threshold"
+            },
+            {
+              "artistId": "redemption",
+              "name": "Redemption"
+            },
+            {
+              "artistId": "virgin-steele",
+              "name": "Virgin Steele"
+            },
+            {
+              "artistId": "firewind",
+              "name": "Firewind"
+            },
+            {
+              "artistId": "communic",
+              "name": "Communic"
+            },
+            {
+              "artistId": "raintime",
+              "name": "Raintime"
+            }
+          ]
+        },
+        {
+          "id": "showcase",
+          "type": "showcase",
+          "label": "Show Case",
+          "dayNumbers": null,
+          "artists": [
+            {
+              "artistId": "freak-kitchen",
+              "name": "Freak Kitchen"
+            },
+            {
+              "artistId": "cellador",
+              "name": "Cellador"
+            },
+            {
+              "artistId": "krucible",
+              "name": "Krucible"
+            },
+            {
+              "artistId": "halcyon-way",
+              "name": "Halcyon Way"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "progpower-07",
+      "edition": 7,
+      "romanNumeral": "VII",
+      "name": "ProgPower VII",
+      "year": 2006,
+      "month": 9,
+      "festivalDayCount": null,
+      "festivalDayCountSource": null,
+      "groups": [
+        {
+          "id": "main-show",
+          "type": "main-show",
+          "label": "Main Show",
+          "dayNumbers": null,
+          "artists": [
+            {
+              "artistId": "evergrey",
+              "name": "Evergrey"
+            },
+            {
+              "artistId": "jorn",
+              "name": "Jorn",
+              "special": "All-star performance led by Jørn Lande (announced as part of his headline set).",
+              "sources": [
+                "https://www.metalunderground.com/news/details.cfm?newsid=19332"
+              ]
+            },
+            {
+              "artistId": "epica",
+              "name": "Epica"
+            },
+            {
+              "artistId": "mercenary",
+              "name": "Mercenary"
+            },
+            {
+              "artistId": "freak-kitchen",
+              "name": "Freak Kitchen"
+            },
+            {
+              "artistId": "thunderstone",
+              "name": "Thunderstone"
+            },
+            {
+              "artistId": "savage-circus",
+              "name": "Savage Circus"
+            },
+            {
+              "artistId": "vision-divine",
+              "name": "Vision Divine"
+            },
+            {
+              "artistId": "pyramaze",
+              "name": "Pyramaze"
+            },
+            {
+              "artistId": "zero-hour",
+              "name": "Zero Hour"
+            }
+          ]
+        },
+        {
+          "id": "showcase",
+          "type": "showcase",
+          "label": "Show Case",
+          "dayNumbers": null,
+          "artists": [
+            {
+              "artistId": "circle-ii-circle",
+              "name": "Circle II Circle"
+            },
+            {
+              "artistId": "leatherwolf",
+              "name": "Leatherwolf"
+            },
+            {
+              "artistId": "circus-maximus",
+              "name": "Circus Maximus"
+            },
+            {
+              "artistId": "theocracy",
+              "name": "Theocracy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "progpower-06",
+      "edition": 6,
+      "romanNumeral": "VI",
+      "name": "ProgPower VI",
+      "year": 2005,
+      "month": 9,
+      "festivalDayCount": null,
+      "festivalDayCountSource": null,
+      "groups": [
+        {
+          "id": "main-show",
+          "type": "main-show",
+          "label": "Main Show",
+          "dayNumbers": null,
+          "artists": [
+            {
+              "artistId": "stratovarius",
+              "name": "Stratovarius"
+            },
+            {
+              "artistId": "angra",
+              "name": "Angra"
+            },
+            {
+              "artistId": "conception",
+              "name": "Conception"
+            },
+            {
+              "artistId": "therion",
+              "name": "Therion"
+            },
+            {
+              "artistId": "orphaned-land",
+              "name": "Orphaned Land"
+            },
+            {
+              "artistId": "pink-cream-69",
+              "name": "Pink Cream 69"
+            },
+            {
+              "artistId": "symphorce",
+              "name": "Symphorce"
+            },
+            {
+              "artistId": "manticora",
+              "name": "Manticora"
+            },
+            {
+              "artistId": "circus-maximus",
+              "name": "Circus Maximus"
+            },
+            {
+              "artistId": "stride",
+              "name": "Stride"
+            }
+          ]
+        },
+        {
+          "id": "showcase",
+          "type": "showcase",
+          "label": "Show Case",
+          "dayNumbers": null,
+          "artists": [
+            {
+              "artistId": "dreamscape",
+              "name": "Dreamscape"
+            },
+            {
+              "artistId": "dc-cooper",
+              "name": "DC Cooper"
+            },
+            {
+              "artistId": "orphaned-land",
+              "name": "Orphaned Land",
+              "special": "Acoustic set.",
+              "sources": [
+                "https://en.wikipedia.org/wiki/ProgPower_USA"
+              ]
+            },
+            {
+              "artistId": "outworld",
+              "name": "Outworld"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "progpower-05",
+      "edition": 5,
+      "romanNumeral": "V",
+      "name": "ProgPower V",
+      "year": 2004,
+      "month": 9,
+      "festivalDayCount": null,
+      "festivalDayCountSource": null,
+      "groups": [
+        {
+          "id": "main-show",
+          "type": "main-show",
+          "label": "Main Show",
+          "dayNumbers": null,
+          "artists": [
+            {
+              "artistId": "weapons-of-mass-destruction",
+              "name": "Weapons Of Mass Destruction"
+            },
+            {
+              "artistId": "edguy",
+              "name": "Edguy"
+            },
+            {
+              "artistId": "kamelot",
+              "name": "Kamelot"
+            },
+            {
+              "artistId": "pain-of-salvation",
+              "name": "Pain Of Salvation"
+            },
+            {
+              "artistId": "tad-morose",
+              "name": "Tad Morose"
+            },
+            {
+              "artistId": "brainstorm",
+              "name": "Brainstorm"
+            },
+            {
+              "artistId": "wuthering-heights",
+              "name": "Wuthering Heights"
+            },
+            {
+              "artistId": "dreamscape",
+              "name": "Dreamscape"
+            },
+            {
+              "artistId": "adagio",
+              "name": "Adagio"
+            },
+            {
+              "artistId": "into-eternity",
+              "name": "Into Eternity"
+            }
+          ]
+        },
+        {
+          "id": "showcase",
+          "type": "showcase",
+          "label": "Show Case",
+          "dayNumbers": null,
+          "artists": [
+            {
+              "artistId": "prototype",
+              "name": "Prototype"
+            },
+            {
+              "artistId": "magistral",
+              "name": "Magistral"
+            },
+            {
+              "artistId": "enertia",
+              "name": "Enertia"
+            },
+            {
+              "artistId": "halcyon-way",
+              "name": "Halcyon Way"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "progpower-04",
+      "edition": 4,
+      "romanNumeral": "IV",
+      "name": "ProgPower IV",
+      "year": 2003,
+      "month": 9,
+      "festivalDayCount": null,
+      "festivalDayCountSource": null,
+      "groups": [
+        {
+          "id": "main-show",
+          "type": "main-show",
+          "label": "Main Show",
+          "dayNumbers": null,
+          "artists": [
+            {
+              "artistId": "nightwish",
+              "name": "Nightwish"
+            },
+            {
+              "artistId": "rage",
+              "name": "Rage"
+            },
+            {
+              "artistId": "symphony-x",
+              "name": "Symphony X"
+            },
+            {
+              "artistId": "evergrey",
+              "name": "Evergrey"
+            },
+            {
+              "artistId": "circle-ii-circle",
+              "name": "Circle II Circle"
+            },
+            {
+              "artistId": "vanden-plas",
+              "name": "Vanden Plas"
+            },
+            {
+              "artistId": "secret-sphere",
+              "name": "Secret Sphere"
+            },
+            {
+              "artistId": "mercenary",
+              "name": "Mercenary"
+            },
+            {
+              "artistId": "pagans-mind",
+              "name": "Pagan’s Mind"
+            },
+            {
+              "artistId": "redemption",
+              "name": "Redemption"
+            }
+          ]
+        },
+        {
+          "id": "showcase",
+          "type": "showcase",
+          "label": "Show Case",
+          "dayNumbers": null,
+          "artists": [
+            {
+              "artistId": "katagory-v",
+              "name": "Katagory V"
+            },
+            {
+              "artistId": "stride",
+              "name": "Stride"
+            },
+            {
+              "artistId": "prymary",
+              "name": "Prymary"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "progpower-03",
+      "edition": 3,
+      "romanNumeral": "III",
+      "name": "ProgPower III",
+      "year": 2002,
+      "month": 11,
+      "festivalDayCount": null,
+      "festivalDayCountSource": null,
+      "groups": [
+        {
+          "id": "main-show",
+          "type": "main-show",
+          "label": "Main Show",
+          "dayNumbers": null,
+          "artists": [
+            {
+              "artistId": "blind-guardian",
+              "name": "Blind Guardian"
+            },
+            {
+              "artistId": "gamma-ray",
+              "name": "Gamma Ray"
+            },
+            {
+              "artistId": "angra",
+              "name": "Angra"
+            },
+            {
+              "artistId": "pain-of-salvation",
+              "name": "Pain Of Salvation"
+            },
+            {
+              "artistId": "devin-townsend-band",
+              "name": "Devin Townsend Band"
+            },
+            {
+              "artistId": "edguy",
+              "name": "Edguy"
+            },
+            {
+              "artistId": "threshold",
+              "name": "Threshold"
+            },
+            {
+              "artistId": "silent-force",
+              "name": "Silent Force"
+            },
+            {
+              "artistId": "reading-zero",
+              "name": "Reading Zero"
+            },
+            {
+              "artistId": "zero-hour",
+              "name": "Zero Hour"
+            }
+          ]
+        },
+        {
+          "id": "showcase",
+          "type": "showcase",
+          "label": "Show Case",
+          "dayNumbers": null,
+          "artists": [
+            {
+              "artistId": "magistral",
+              "name": "Magistral"
+            },
+            {
+              "artistId": "cea-serin",
+              "name": "Cea Serin"
+            },
+            {
+              "artistId": "persephones-dream",
+              "name": "Persephone’s Dream"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "progpower-02",
+      "edition": 2,
+      "romanNumeral": "II",
+      "name": "ProgPower II",
+      "year": 2001,
+      "month": 11,
+      "festivalDayCount": 2,
+      "festivalDayCountSource": "user-provided historical context",
+      "groups": [
+        {
+          "id": "main-show",
+          "type": "main-show",
+          "label": "Main Show",
+          "dayNumbers": null,
+          "artists": [
+            {
+              "artistId": "symphony-x",
+              "name": "Symphony X"
+            },
+            {
+              "artistId": "kamelot",
+              "name": "Kamelot"
+            },
+            {
+              "artistId": "evergrey",
+              "name": "Evergrey"
+            },
+            {
+              "artistId": "ark",
+              "name": "Ark"
+            },
+            {
+              "artistId": "angel-dust",
+              "name": "Angel Dust"
+            },
+            {
+              "artistId": "steel-prophet",
+              "name": "Steel Prophet"
+            },
+            {
+              "artistId": "spiral-architect",
+              "name": "Spiral Architect"
+            },
+            {
+              "artistId": "nightingale",
+              "name": "Nightingale"
+            },
+            {
+              "artistId": "balance-of-power",
+              "name": "Balance Of Power"
+            },
+            {
+              "artistId": "superior",
+              "name": "Superior"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "progpower-01",
+      "edition": 1,
+      "romanNumeral": "I",
+      "name": "ProgPower I",
+      "year": 2001,
+      "month": 2,
+      "festivalDayCount": 2,
+      "festivalDayCountSource": "user-provided historical context",
+      "groups": [
+        {
+          "id": "main-show",
+          "type": "main-show",
+          "label": "Main Show",
+          "dayNumbers": null,
+          "artists": [
+            {
+              "artistId": "symphony-x",
+              "name": "Symphony X"
+            },
+            {
+              "artistId": "pain-of-salvation",
+              "name": "Pain Of Salvation"
+            },
+            {
+              "artistId": "evergrey",
+              "name": "Evergrey"
+            },
+            {
+              "artistId": "jag-panzer",
+              "name": "Jag Panzer"
+            },
+            {
+              "artistId": "destinys-end",
+              "name": "Destiny’s End"
+            },
+            {
+              "artistId": "ion-vein",
+              "name": "Ion Vein"
+            },
+            {
+              "artistId": "reading-zero",
+              "name": "Reading Zero"
+            },
+            {
+              "artistId": "zero-hour",
+              "name": "Zero Hour"
+            },
+            {
+              "artistId": "power-of-omens",
+              "name": "Power Of Omens"
+            },
+            {
+              "artistId": "etheria",
+              "name": "Etheria"
+            },
+            {
+              "artistId": "onward",
+              "name": "Onward"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNotes": [
+    {
+      "type": "coverage",
+      "message": "Original HTML covers I–XXIII; XXIV and XXV added from Wikipedia and dated setlist records, cross-checked with available post-event reviews. Earlier editions selectively reviewed; ancillary performances may still be missing. Upcoming XXVI excluded."
+    },
+    {
+      "type": "day-granularity",
+      "message": "Day numbers are recorded only when explicitly labeled in the source. A grouped listing does not identify individual performance days; null means the source does not specify day numbers. The two-day count for editions I and II comes from user-provided context; historical Main Show/Showcase transitions are otherwise left unspecified. Edition XVI covers four calendar days including ancillary shows, with dates supplied by the official schedule; historical numbered day labels are not retroactively assigned. Wikipedia documents the formal four-day transition in 2016; mapped the legacy group labels for XVII accordingly. XXIV and XXV have individual day groups."
+    },
+    {
+      "type": "artist-identity",
+      "message": "Artist IDs are provisional normalized keys based on source names. Case differences are merged; possible spelling variants or related projects are not silently merged. Reconcile IDs with the existing artist registry before integration."
+    },
+    {
+      "type": "order",
+      "message": "Original HTML edition, group and artist order preserved except explicit corrections and appended supplemental listings. Source list order is not verified as billing or performance order."
+    },
+    {
+      "type": "multiple-performances-within-edition",
+      "artistId": "orphaned-land",
+      "edition": 6,
+      "message": "Listed in both Main Show and Show Case; these are two distinct performances at one festival edition, as confirmed by the user. Preserve and count both performances."
+    },
+    {
+      "type": "related-projects",
+      "artistIds": [
+        "devin-townsend-band",
+        "devin-townsend-project"
+      ],
+      "message": "Distinct source billing names retained separately; any shared alumni identity should be explicitly decided."
+    },
+    {
+      "type": "related-projects",
+      "artistIds": [
+        "rhapsody",
+        "luca-turillis-rhapsody"
+      ],
+      "message": "Distinct source billing names retained separately pending identity review."
+    },
+    {
+      "type": "counting-rule",
+      "message": "Every artist listing represents a separate performance, including repeated listings within the same edition. Count all listings for performanceCount and distinct edition IDs for editionCount. Never deduplicate performance listings by artist ID or calendar year."
+    },
+    {
+      "type": "supplemental-source",
+      "edition": 16,
+      "message": "2015 supplemental performances retained; later review confirms Dynazty and Hibria cancelled, Dragonland performed twice, and Soto played a longer set. See cancellations for original entries and sources.",
+      "sources": [
+        "https://progpowerusa.com/ppusa-xvi-schedule.pdf",
+        "https://www.metalunderground.com/news/details.cfm?newsid=116734",
+        "https://metalinsider.net/reviews/review-progpower-usa-xvi-day-1-91115-center-stage-theater-atlanta-ga",
+        "https://www.setlist.fm/setlist/evergrey/2015/center-stage-the-loft-atlanta-ga-bf7414a.html",
+        "https://en.wikipedia.org/wiki/ProgPower_USA"
+      ]
+    },
+    {
+      "type": "coverage-review",
+      "edition": 16,
+      "message": "The official schedule lists an unnamed Saturday VIP/Gold Badge show. Its performer and scope remain to be verified before adding it. Other ancillary shows in earlier years may be missing."
+    },
+    {
+      "type": "special-sets",
+      "message": "Optional special string describes a documented distinctive set. Absence does not imply a standard set; it means no special note has been recorded. Guest musicians are not automatically separate performances. Named collaborations count as one set and keep a separate artist ID pending explicit member-credit rules."
+    },
+    {
+      "type": "cancellations",
+      "message": "Confirmed cancelled bookings are preserved separately under each edition’s cancellations array and never included in performance counts. Original source names retained in cancellation records. Other historical cancellations may remain undiscovered."
+    },
+    {
+      "type": "coverage-review",
+      "message": "2025/2026 main stage rosters cross-referenced with setlist.fm, Wikipedia, Melodic Magazine and targeted BraveWords articles; VIP/ancillary sets not exhaustively verified. Older special sets sampled from Wikipedia and available reviews; not a comprehensive review of every year."
+    },
+    {
+      "type": "artist-identity",
+      "message": "2022 Jeff Scott Soto Queen tribute and 2015 Soto billing remain separate provisional IDs; confirm artist registry mapping, including Rhapsody vs Turilli/Lione Rhapsody and Riot vs Riot V. No individual guest credits inferred."
+    },
+    {
+      "type": "coverage-review",
+      "message": "Additional Gold Badge sets documented for 2010, 2013, 2014, 2023 and 2024. The 2010 record relies on multiple attendee reports. Other restricted-access shows remain to be researched."
+    }
+  ]
+}

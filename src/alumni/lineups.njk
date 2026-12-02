@@ -1,0 +1,40 @@
+---
+layout: layouts/base.njk
+title: Past Lineups
+description: Browse past ProgPower USA festival lineups by edition.
+permalink: /alumni/lineups/index.html
+---
+{% include "alumni/styles.njk" %}
+<section class="alumni" aria-labelledby="lineups-title">
+  <h1 id="lineups-title">Past Lineups</h1>
+  <p><a href="/alumni/">Browse all alumni</a></p>
+  <div class="alumni__directory">
+  {% for edition in alumniIndex.editions %}
+    <details class="alumni__artist" id="{{ edition.id }}">
+      <summary><span class="alumni__name">{{ edition.name | escape }}</span><span class="alumni__count">{{ edition.year }}</span></summary>
+      <div class="alumni__history">
+        {% for group in edition.groups %}
+        <h3>{{ group.label | escape }}{% if group.weekday %} · {{ group.weekday | escape }}{% endif %}</h3>
+        <ul class="alumni__performances">
+        {% for artist in group.artists %}
+          <li><a href="/alumni/#artist-{{ artist.canonicalId | escape }}">{{ artist.name | escape }}</a>{% if artist.special %}<span class="alumni__special">Special set: {{ artist.special | escape }}</span>{% endif %}</li>
+        {% endfor %}
+        </ul>
+        {% endfor %}
+      </div>
+    </details>
+  {% endfor %}
+  </div>
+  <p class="alumni__footnote">Original billing and historical groupings are preserved. Individual set dates are shown only where documented.</p>
+</section>
+<script>
+(function () {
+  function openTarget() {
+    const id = location.hash.slice(1);
+    const target = document.getElementById(id);
+    if (target && target.matches('.alumni__artist')) { target.open = true; target.scrollIntoView(); }
+  }
+  window.addEventListener('hashchange', openTarget);
+  openTarget();
+}());
+</script>

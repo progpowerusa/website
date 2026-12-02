@@ -1,6 +1,30 @@
 ---
 layout: layouts/page.njk
 title: Festival information
-description: Festival information for the 2027 festival edition.
+description: Information about the ProgPower USA event including band roster, lodging, transportation and more.
 ---
-{% include "festival/information.njk" %}
+<p class="festival-info__review-note"><strong>2027 information pending confirmation.</strong> The information below is carried forward from the previous festival website and may change.</p>
+<nav class="festival-info__navigation" aria-label="Festival information">
+  <ul>
+    <li><a href="/2027/information/faq/">Frequently asked questions</a></li>
+    <li><a href="/2027/information/hotels/">Hotel information</a></li>
+    <li><a href="/2027/information/transportation/">Transportation</a></li>
+    <li><a href="/2027/information/transportation/#parking">Parking information</a></li>
+    <li><a href="/2027/lineup/">Artist roster</a></li>
+    <li><a href="/2027/schedule/">Schedule</a></li>
+  </ul>
+</nav>
+<section class="festival-info__venues" id="venue-details">
+<h2>Venue Details</h2>
+<p>One Building. Three Venues. All ProgPower USA!</p>
+<p>Center Stage | 1374 West Peachtree St. NW – Atlanta, Georgia 30309 | Phone: <a href="tel:4048851365">404-885-1365</a></p>
+<p><a href="http://www.centerstage-atlanta.com/">Center Stage website</a></p>
+<article class="venue" id="center-stage"><h3>Center Stage Theater</h3><ul><li>Location: First Floor, Main Entrance</li><li>Capacity: 1050 Persons, 700 Seats</li><li>Bars: 3 Full Service Bars</li><li>Main Event Venue</li></ul></article>
+<article class="venue" id="the-loft"><h3>The Loft</h3><ul><li>Location: Second Floor</li><li>Capacity: 650 Persons</li><li>Bars: 2 Full Service Bars</li><li>Gold Badge / VIP Show</li></ul></article>
+<article class="venue" id="vinyl"><h3>Vinyl</h3><ul><li>Location: First Floor, Immediately to Left</li><li>Capacity: 300 Persons</li><li>Bars: 1 Full Service Bar</li><li>ProgPower USA Vendor Room</li></ul></article>
+</section>
+<section class="festival-info__signings" id="autograph-signings"><h2>Autograph Signings</h2><p>Please note:</p><ul><li>All signing sessions are strictly on a volunteer basis &amp; subject to cancellation or time change. Any changes made to the schedule will be announced via social media outlets and posted in the lobby.</li><li>Photos are generally done at the END of the signing session. We kindly ask that no one takes posed photos in the Signing line, as this really speeds up the process for everyone and helps ensure every fan gets to say a quick hello.</li><li>For safety reasons, we do NOT allow anyone behind the autograph table with the artists.</li><li>Generally, bands commit to a 30 minute session and its the artists’ discretion to extend or stop after 30 mins. Usually fans begin lining up around 30 minutes or so before the start of the session.</li><li>Limit 3 items per person.</li></ul><p><b><i>*Check <a href="http://www.facebook.com/ProgPowerUSA">Facebook</a> for latest autograph times and changes!</i></b></p><p>2027 signing times to be confirmed.</p></section>
+{% set festival = festivalContent.byYear[edition.year] %}
+{% if festival.venues.length or festival.faq.length or festival.sponsors.length %}
+  {% include "festival/information.njk" %}
+{% endif %}

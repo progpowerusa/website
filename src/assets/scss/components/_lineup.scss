@@ -1,0 +1,54 @@
+.lineup {
+  &__poster { display: none; }
+
+  &__poster-image {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  // Native SVG links. Only standard navigation/focus affordances, not effects.
+  &__poster-link {
+    cursor: pointer;
+    &:focus {
+      outline: 3px solid var(--color-focus, #fff);
+      outline-offset: 4px;
+    }
+    // Where supported, make the whole logo bounds clickable. Other browsers
+    // retain the native painted-path link and the visible HTML alternative.
+    > g { pointer-events: bounding-box; }
+  }
+
+  &__artists {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__artist {
+    min-width: 0;
+    text-align: center;
+
+    > a { display: block; }
+  }
+
+  &__logo {
+    display: block;
+    width: 100%;
+    max-width: 28rem;
+    height: auto;
+    margin-inline: auto;
+    margin-block-end: .75rem;
+  }
+
+  @media (min-width: 768px) {
+    &--has-poster {
+      .lineup__poster { display: block; margin-block-end: 2rem; }
+      .lineup__artists { grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: 1rem; display: none;}
+      .lineup__logo { display: none; }
+    }
+  }
+}

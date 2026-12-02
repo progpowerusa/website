@@ -3,7 +3,7 @@ import { labEnabled } from '../../config/core/environment.js';
 const configuration = {
   currentEdition: 2027,
   editionYears: [2027, 2028], // 2028 is a local-only fictional rollover fixture; replace with real edition later.
-  features: { viewTransitions: true, cloudinary: true },
+  features: { viewTransitions: true, cloudinary: true, alumni: true },
   transitions: { duration: 200 }
 };
 export default function settings() {

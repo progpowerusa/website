@@ -6,6 +6,6 @@
 @layer tokens { @include meta.load-css("core/tokens"); }
 @layer base { @include meta.load-css("core/base"); @include meta.load-css("core/images"); }
 @layer components { @include meta.load-css("components/shell"); }
+@layer festival { @include meta.load-css("components/lineup"); }
 @layer utilities { @include meta.load-css("core/accessibility"); }
 // Import your own modules via meta.load-css within a layer, or @use at the top.
-//

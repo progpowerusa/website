@@ -56,17 +56,21 @@ test('navigation defaults to visible, filters all edition menus, and leaves redi
   const {loadNavigation,normalizeNavigation,navigationEnabled}=await import('../../config/festival/navigation-visibility.js');
   const {navigationFor,redirectsFor,editionBreadcrumbs}=await import('../../config/festival/navigation.js');
   const path=join(root,'content/navigation.json');
-  const defaults=loadNavigation(path);assert.equal(Object.keys(defaults).length,8);assert.ok(Object.values(defaults).every(Boolean));
+  const defaults=loadNavigation(path);assert.equal(Object.keys(defaults).length,9);assert.ok(Object.values(defaults).every(Boolean));
   writeFileSync(path,JSON.stringify({news:false,tickets:false}));const flags=loadNavigation(path);
+  assert.equal(flags.alumni,true);
   for(const year of [undefined,2026,2027]){
-    const menu=navigationFor(year,2027,flags);assert.equal(menu.length,6);assert.ok(!menu.some(x=>['news','tickets'].includes(x.key)));assert.equal(menu.find(x=>x.key==='lineup').url,`/${year??2027}/lineup/`);
+    const menu=navigationFor(year,2027,flags);assert.equal(menu.length,7);assert.ok(!menu.some(x=>['news','tickets'].includes(x.key)));assert.equal(menu.find(x=>x.key==='lineup').url,`/${year??2027}/lineup/`);
+    assert.deepEqual(menu.find(x=>x.key==='alumni'),{key:'alumni',label:'Alumni',url:'/alumni/'});
+    assert.deepEqual(navigationFor(year,2027,{...flags,alumni:false}),menu.filter(x=>x.key!=='alumni'));
   }
+  assert.equal(navigationEnabled('alumni',flags),true);assert.equal(navigationEnabled('alumni',{...flags,alumni:false}),false);assert.ok(!redirectsFor(2027).some(([path])=>path.startsWith('/alumni/')));
   assert.equal(navigationEnabled('news',flags),false);assert.equal(redirectsFor(2027).find(([path])=>path==='/news/')[1],'/2027/news/');assert.equal(editionBreadcrumbs('/2027/news/a/',2027,'A')[1].url,'/2027/news/');
   assert.throws(()=>normalizeNavigation({news:'false'}),/boolean/);assert.throws(()=>normalizeNavigation({unknown:true}),/Unknown/);
 });
 test('navigation saves separately, backs up previous values, and rejects stale or malformed updates',t=>{
-  const {root,read,store,save}=setup(t);save();const before=store.state();const nav=store.navigationState();const visibility={...nav.visibility,schedule:false,archive:false};
-  const result=store.editNavigation({revision:nav.revision,visibility});assert.equal(result.visibility.schedule,false);assert.equal(result.visibility.archive,false);assert.deepEqual(read('content/navigation.json'),visibility);assert.deepEqual(store.state(),before);
+  const {root,read,store,save}=setup(t);save();const before=store.state();const nav=store.navigationState();const visibility={...nav.visibility,schedule:false,archive:false,alumni:false};
+  const result=store.editNavigation({revision:nav.revision,visibility});assert.equal(result.visibility.schedule,false);assert.equal(result.visibility.archive,false);assert.equal(result.visibility.alumni,false);assert.deepEqual(read('content/navigation.json'),visibility);assert.deepEqual(store.state(),before);
   const backups=readdirSync(join(root,'.editor-backups')).map(dir=>join(root,'.editor-backups',dir,'navigation.json'));const prev=backups.find(path=>{try{readFileSync(path);return true;}catch{return false;}});assert.ok(prev);assert.deepEqual(JSON.parse(readFileSync(prev,'utf8')),nav.visibility);
   assert.throws(()=>store.editNavigation({revision:nav.revision,visibility}),/changed on disk/);assert.throws(()=>store.editNavigation({revision:result.revision,visibility:{schedule:true}}),/Every navigation switch/);assert.throws(()=>store.editNavigation({revision:result.revision,visibility:{...visibility,news:1}}),/boolean/);
   assert.deepEqual(read('content/navigation.json'),visibility);assert.equal(store.editNavigation({revision:result.revision,visibility}).revision,result.revision);
@@ -74,8 +78,8 @@ test('navigation saves separately, backs up previous values, and rejects stale o
 test('navigation HTTP routes enforce local token, origin and revisions',async t=>{
   const {store}=setup(t);const server=createEditorServer(store);await new Promise(r=>server.listen(0,'127.0.0.1',r));t.after(()=>new Promise(r=>server.close(r)));const base=`http://127.0.0.1:${server.address().port}`;
   for(const p of ['/navigation/','/navigation.js','/navigation.css'])assert.equal((await fetch(base+p)).status,200);
-  const state=await (await fetch(base+'/api/navigation')).json();const body={revision:state.revision,visibility:{...state.visibility,lineup:false}};const post=(token,origin=base)=>fetch(base+'/api/navigation',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','X-Editor-Token':token},body:JSON.stringify(body)});
-  assert.equal((await post('invalid')).status,403);assert.equal((await post(state.token,'https://example.com')).status,403);const response=await post(state.token);assert.equal(response.status,200);assert.equal((await response.json()).visibility.lineup,false);assert.equal((await post(state.token)).status,409);
+  const state=await (await fetch(base+'/api/navigation')).json();assert.ok(state.items.some(x=>x.key==='alumni'&&x.label==='Alumni'));assert.equal(state.visibility.alumni,true);const body={revision:state.revision,visibility:{...state.visibility,lineup:false,alumni:false}};const post=(token,origin=base)=>fetch(base+'/api/navigation',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','X-Editor-Token':token},body:JSON.stringify(body)});
+  assert.equal((await post('invalid')).status,403);assert.equal((await post(state.token,'https://example.com')).status,403);const response=await post(state.token);assert.equal(response.status,200);const saved=await response.json();assert.equal(saved.visibility.lineup,false);assert.equal(saved.visibility.alumni,false);assert.equal((await post(state.token)).status,409);
 });
 
 test('photo lookup convention and metadata URL preserve public IDs, version and original dimensions',async()=>{

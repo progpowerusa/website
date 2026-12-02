@@ -1,0 +1,40 @@
+<script>
+(function () {
+  const directory = document.getElementById('alumni-directory');
+  const search = document.getElementById('alumni-search');
+  const sort = document.getElementById('alumni-sort');
+  const repeat = document.getElementById('alumni-repeat');
+  const results = document.getElementById('alumni-results');
+  const rows = Array.from(directory.children);
+  const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'');
+  const nameOrder = (a,b) => a.dataset.name.localeCompare(b.dataset.name, 'en', {sensitivity:'base'});
+  function filter() {
+    const term = normalize(search.value);
+    let visible = 0;
+    for (const row of rows) {
+      row.hidden = (repeat.checked && Number(row.dataset.editions) < 2) || !normalize(row.dataset.search).includes(term);
+      if (!row.hidden) visible++;
+    }
+    results.textContent = `${visible} of ${rows.length} artists`;
+  }
+  function reorder() {
+    rows.sort((a,b) => sort.value === 'name' ? nameOrder(a,b) : Number(b.dataset[sort.value]) - Number(a.dataset[sort.value]) || nameOrder(a,b));
+    for (const row of rows) directory.appendChild(row);
+  }
+  function openTarget() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target || !rows.includes(target)) return;
+    if (target.hidden) { search.value = ''; repeat.checked = false; filter(); }
+    target.open = true;
+    target.scrollIntoView();
+  }
+  search.addEventListener('input', filter);
+  repeat.addEventListener('change', filter);
+  sort.addEventListener('change', reorder);
+  window.addEventListener('hashchange', openTarget);
+  document.querySelector('.alumni__controls').hidden = false;
+  results.hidden = false;
+  filter();
+  openTarget();
+}());
+</script>

@@ -1,0 +1,44 @@
+---
+layout: layouts/base.njk
+title: Alumni
+description: Explore the history of ProgPower USA through its past performers.
+permalink: /alumni/index.html
+---
+{% include "alumni/styles.njk" %}
+<section class="alumni" aria-labelledby="alumni-title">
+  <h1 id="alumni-title">ProgPower USA Alumni</h1>
+  <p>Explore the artists who have performed at ProgPower USA from {{ alumniIndex.stats.firstYear }} to {{ alumniIndex.stats.lastYear }}.</p>
+  <p class="alumni__stats">{{ alumniIndex.stats.artistCount }} acts · {{ alumniIndex.stats.performanceCount }} recorded performances · {{ alumniIndex.stats.editionCount }} editions</p>
+  <p><a href="/alumni/lineups/">Browse past lineups by edition</a></p>
+  <div class="alumni__controls" hidden>
+    <div><label for="alumni-search">Find an artist</label><input type="search" id="alumni-search" autocomplete="off" placeholder="Search artists or aliases"></div>
+    <div><label for="alumni-sort">Sort by</label><select id="alumni-sort"><option value="name">Artist A–Z</option><option value="performances">Most performances</option><option value="editions">Most editions</option></select></div>
+    <label class="alumni__check"><input type="checkbox" id="alumni-repeat"> Returning acts only</label>
+  </div>
+  <p id="alumni-results" aria-live="polite" hidden></p>
+  <div id="alumni-directory" class="alumni__directory">
+    {% for artist in alumniIndex.artists %}
+    <details class="alumni__artist" id="artist-{{ artist.id | escape }}" data-name="{{ artist.name | escape }}" data-search="{{ artist.name | escape }} {{ artist.billedNames | join(' ') | escape }}" data-performances="{{ artist.performanceCount }}" data-editions="{{ artist.editionCount }}">
+      <summary><span class="alumni__name">{{ artist.name | escape }}</span><span class="alumni__count">{{ artist.performanceCount }} {% if artist.performanceCount == 1 %}set{% else %}sets{% endif %}</span></summary>
+      <div class="alumni__history">
+        <p>{{ artist.editionCount }} festival {% if artist.editionCount == 1 %}edition{% else %}editions{% endif %}</p>
+        <ul class="alumni__performances">
+        {% for performance in artist.performances %}
+          <li><a href="/alumni/lineups/#{{ performance.editionId }}">{{ performance.year }} · {{ performance.editionName | escape }}</a><span>{{ performance.group | escape }}{% if performance.billedAs != artist.name %} · Billed as {{ performance.billedAs | escape }}{% endif %}</span>{% if performance.special %}<span class="alumni__special">Special set: {{ performance.special | escape }}</span>{% endif %}</li>
+        {% endfor %}
+        </ul>
+        {% if artist.related.length %}
+        <h3>Related alumni</h3>
+        <ul class="alumni__related">
+        {% for group in artist.related %}
+          <li>{% for other in group.artists %}<a href="#artist-{{ other.id | escape }}">{{ other.name | escape }}</a>{% if not loop.last %}, {% endif %}{% endfor %}<span>{{ group.description | escape }}</span></li>
+        {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+  <p class="alumni__footnote">Historical records are still being reviewed. Some early or ancillary sets may be missing.</p>
+</section>
+{% include "alumni/directory-script.njk" %}

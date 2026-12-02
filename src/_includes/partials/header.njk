@@ -1,6 +1,10 @@
+{% from "components/svg.njk" import svg %}
 <header class="site-header">
   <div class="site-header__inner">
-    <a class="site-header__brand" href="{% if edition %}{{ '/' | editionUrl(edition.year) }}{% else %}/{% endif %}">{{ site.name }}</a>
+    <a class="site-header__brand" href="{% if edition %}{{ '/' | editionUrl(edition.year) }}{% else %}/{% endif %}">{{ svg("branding/progpower-usa", {
+    className: "header__logo",
+    label: "ProgPower USA"
+}) }}{{ site.name }}</a>
     {% include "partials/navigation.njk" %}
   </div>
 </header>

@@ -1,0 +1,8 @@
+{# Set alumniArtistId to the current artist's registry ID before including. #}
+{% set past = alumniIndex.byId[alumniArtistId] %}
+{% set related = alumniIndex.relatedById[alumniArtistId] %}
+{% if past %}
+  <a class="artist__alumni" href="/alumni/#artist-{{ past.id | escape }}">Returning artist · {{ past.performanceCount }} previous {% if past.performanceCount == 1 %}set{% else %}sets{% endif %}</a>
+{% elif related and related.length %}
+  <span class="artist__related-alumni">Related alumni: {% for group in related %}{% for other in group.artists %}<a href="/alumni/#artist-{{ other.id | escape }}">{{ other.name | escape }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% if not loop.last %}; {% endif %}{% endfor %}</span>
+{% endif %}

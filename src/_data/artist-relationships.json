@@ -1,0 +1,646 @@
+{
+  "schemaVersion": 1,
+  "description": "Curated artist connections; separate from historical performance records.",
+  "rules": {
+    "aliases": "Resolve aliases for canonical identity and direct performance totals; retain original billing in the alumni record.",
+    "groups": "Each group is an explicit independent relationship tag. Only direct group membership is used; never traverse overlapping groups.",
+    "combineHistory": "Optional editorial rollup, not a change to direct artist totals. Roll up unique performance records, not distinct artists or years. Do not publish review-needed rollups until reviewed.",
+    "personnel": "Musical affiliations do not prove individual musicians performed at a particular festival.",
+    "returningArtist": "Only canonical direct historical appearances qualify for returning artist status; group relationships can produce separate related-alumni tags.",
+    "verification": "source-checked means musical relationship is supported by linked source(s), not a festival lineup audit; review-needed is a provisional relationship for editorial review."
+  },
+  "aliases": {
+    "weapons-of-mass-destruction": "savatage"
+  },
+  "aliasNotes": {
+    "weapons-of-mass-destruction": {
+      "description": "Savatage billed under an alternative name at ProgPower V, per festival team input.",
+      "verification": "user-confirmed"
+    }
+  },
+  "externalArtists": {
+    "savatage": {
+      "name": "Savatage",
+      "reason": "Canonical identity for historical Weapons of Mass Destruction billing."
+    },
+    "nevermore": {
+      "name": "Nevermore",
+      "reason": "Upcoming artist reference; exact registry ID not checked."
+    }
+  },
+  "groups": [
+    {
+      "id": "devin-townsend",
+      "name": "Devin Townsend",
+      "type": "principal-artist",
+      "combineHistory": true,
+      "artists": [
+        "devin-townsend-band",
+        "devin-townsend-project"
+      ],
+      "description": "Distinct projects led by Devin Townsend.",
+      "people": [
+        "Devin Townsend"
+      ],
+      "verification": "source-checked",
+      "sources": [
+        "https://musicbrainz.org/artist/93e8c41e-8e4f-4d08-bbf5-bc1a903b2423"
+      ]
+    },
+    {
+      "id": "savatage-family",
+      "name": "Savatage musical legacy",
+      "type": "musical-legacy",
+      "combineHistory": true,
+      "artists": [
+        "savatage",
+        "jon-olivas-pain"
+      ],
+      "description": "Savatage and Jon Oliva’s subsequent band; historical billing is preserved via the alias mapping.",
+      "people": [
+        "Jon Oliva"
+      ],
+      "verification": "source-checked",
+      "sources": [
+        "https://www.savatage.com/about/history",
+        "https://www.allmusic.com/artist/jon-olivas-pain-mn0000251539"
+      ]
+    },
+    {
+      "id": "savatage-zak-stevens",
+      "name": "Savatage / Circle II Circle",
+      "type": "related-project",
+      "combineHistory": false,
+      "artists": [
+        "savatage",
+        "circle-ii-circle",
+        "jon-olivas-pain"
+      ],
+      "description": "Zak Stevens formed Circle II Circle after Savatage, with songwriting contributions from Jon Oliva.",
+      "people": [
+        "Zak Stevens",
+        "Jon Oliva"
+      ],
+      "verification": "source-checked",
+      "sources": [
+        "https://blabbermouth.net/news/former-savatage-singer-to-release-circle-ii-circle-debut-in-the-u-s",
+        "https://blabbermouth.net/news/jon-oliva-s-pain-circle-ii-circle-manticora-to-team-up-for-north-american-tour"
+      ]
+    },
+    {
+      "id": "rage-family",
+      "name": "Rage / Refuge",
+      "type": "legacy-lineup",
+      "combineHistory": true,
+      "artists": [
+        "rage",
+        "refuge"
+      ],
+      "description": "Refuge reunited the classic Rage lineup.",
+      "people": [
+        "Peavy Wagner",
+        "Manni Schmidt",
+        "Chris Efthimiadis"
+      ],
+      "verification": "source-checked",
+      "sources": [
+        "https://www.rage-official.com/the-legendary-rage-line-up/"
+      ]
+    },
+    {
+      "id": "anneke-van-giersbergen",
+      "name": "Anneke van Giersbergen",
+      "type": "principal-artist",
+      "combineHistory": false,
+      "artists": [
+        "the-gathering",
+        "the-gentle-storm",
+        "vuur"
+      ],
+      "description": "Former and subsequent bands/projects fronted by Anneke; keep band totals separate.",
+      "people": [
+        "Anneke van Giersbergen"
+      ],
+      "verification": "source-checked",
+      "sources": [
+        "https://www.annekevangiersbergen.com/",
+        "https://www.vuur.band/"
+      ]
+    },
+    {
+      "id": "rhapsody-family",
+      "name": "Rhapsody musical legacy",
+      "type": "splinter-project",
+      "combineHistory": false,
+      "artists": [
+        "rhapsody",
+        "luca-turillis-rhapsody"
+      ],
+      "description": "Related Rhapsody projects; the exact identity of the 2022 billing Rhapsody requires resolution before aggregation.",
+      "people": [
+        "Luca Turilli"
+      ],
+      "verification": "review-needed",
+      "sources": [
+        "https://www.nuclearblast.com/pages/rhapsody-turilli-lione",
+        "https://www.metal-archives.com/bands/Luca_Turilli%27s_Rhapsody/3540348143"
+      ]
+    },
+    {
+      "id": "jeff-scott-soto",
+      "name": "Jeff Scott Soto",
+      "type": "principal-artist",
+      "combineHistory": true,
+      "artists": [
+        "soto",
+        "jeff-scott-soto-queen-tribute",
+        "jeff-scott-soto-and-jason-bieler"
+      ],
+      "description": "Soto-led and co-billed performances; aggregate only these explicitly selected projects.",
+      "people": [
+        "Jeff Scott Soto"
+      ],
+      "verification": "review-needed",
+      "sources": []
+    },
+    {
+      "id": "jeff-scott-soto-sons-of-apollo",
+      "name": "Jeff Scott Soto / Sons of Apollo",
+      "type": "shared-member",
+      "combineHistory": false,
+      "artists": [
+        "soto",
+        "jeff-scott-soto-queen-tribute",
+        "sons-of-apollo"
+      ],
+      "description": "Solo/band projects connected through vocalist Jeff Scott Soto.",
+      "people": [
+        "Jeff Scott Soto"
+      ],
+      "verification": "source-checked",
+      "sources": [
+        "https://www.allmusic.com/artist/jeff-scott-soto-mn0000231097"
+      ]
+    },
+    {
+      "id": "jason-bieler",
+      "name": "Jason Bieler",
+      "type": "principal-artist",
+      "combineHistory": false,
+      "artists": [
+        "saigon-kick",
+        "jason-bieler-and-bvb-orchestra",
+        "jeff-scott-soto-and-jason-bieler"
+      ],
+      "description": "Founding member of Saigon Kick and subsequent personal and collaborative projects.",
+      "people": [
+        "Jason Bieler"
+      ],
+      "verification": "review-needed",
+      "sources": []
+    },
+    {
+      "id": "peter-tagtgren",
+      "name": "Peter Tägtgren",
+      "type": "principal-artist",
+      "combineHistory": true,
+      "artists": [
+        "hypocrisy",
+        "pain"
+      ],
+      "description": "Two distinct bands led by Peter Tägtgren.",
+      "people": [
+        "Peter Tägtgren"
+      ],
+      "verification": "source-checked",
+      "sources": [
+        "https://www.painworldwide.com/band"
+      ]
+    },
+    {
+      "id": "mikael-stanne",
+      "name": "Mikael Stanne",
+      "type": "shared-member",
+      "combineHistory": false,
+      "artists": [
+        "dark-tranquillity",
+        "the-halo-effect",
+        "cemetery-skyline"
+      ],
+      "description": "Vocalist in three distinct bands.",
+      "people": [
+        "Mikael Stanne"
+      ],
+      "verification": "source-checked",
+      "sources": [
+        "https://centurymedia.bandcamp.com/album/nordic-gothic-24-bit-hd-audio"
+      ]
+    },
+    {
+      "id": "cemetery-skyline-insomnium",
+      "name": "Cemetery Skyline / Insomnium",
+      "type": "shared-member",
+      "combineHistory": false,
+      "artists": [
+        "cemetery-skyline",
+        "insomnium"
+      ],
+      "description": "Guitarist connection.",
+      "people": [
+        "Markus Vanhala"
+      ],
+      "verification": "source-checked",
+      "sources": [
+        "https://centurymedia.bandcamp.com/album/nordic-gothic-24-bit-hd-audio"
+      ]
+    },
+    {
+      "id": "cemetery-skyline-amorphis",
+      "name": "Cemetery Skyline / Amorphis",
+      "type": "shared-member",
+      "combineHistory": false,
+      "artists": [
+        "cemetery-skyline",
+        "amorphis"
+      ],
+      "description": "Keyboardist connection.",
+      "people": [
+        "Santeri Kallio"
+      ],
+      "verification": "source-checked",
+      "sources": [
+        "https://centurymedia.bandcamp.com/album/nordic-gothic-24-bit-hd-audio"
+      ]
+    },
+    {
+      "id": "roy-khan",
+      "name": "Roy Khan",
+      "type": "shared-member",
+      "combineHistory": false,
+      "artists": [
+        "roy-khan",
+        "kamelot",
+        "conception"
+      ],
+      "description": "Solo artist and vocalist of Conception and formerly Kamelot; individual festival lineup participation must be checked separately.",
+      "people": [
+        "Roy Khan"
+      ],
+      "verification": "source-checked",
+      "sources": [
+        "https://roykhanofficial.com/biography/"
+      ]
+    },
+    {
+      "id": "edu-falaschi",
+      "name": "Edu Falaschi",
+      "type": "related-project",
+      "combineHistory": false,
+      "artists": [
+        "angra",
+        "almah"
+      ],
+      "description": "Former Angra vocalist and founder of Almah.",
+      "people": [
+        "Edu Falaschi"
+      ],
+      "verification": "review-needed",
+      "sources": []
+    },
+    {
+      "id": "ray-alder",
+      "name": "Ray Alder",
+      "type": "shared-member",
+      "combineHistory": false,
+      "artists": [
+        "fates-warning",
+        "redemption",
+        "ray-alder"
+      ],
+      "description": "Solo artist and vocalist of Fates Warning and formerly Redemption.",
+      "people": [
+        "Ray Alder"
+      ],
+      "verification": "review-needed",
+      "sources": []
+    },
+    {
+      "id": "tarja-nightwish",
+      "name": "Tarja / Nightwish",
+      "type": "related-project",
+      "combineHistory": false,
+      "artists": [
+        "nightwish",
+        "tarja"
+      ],
+      "description": "Original Nightwish vocalist and subsequent solo artist.",
+      "people": [
+        "Tarja Turunen"
+      ],
+      "verification": "review-needed",
+      "sources": []
+    },
+    {
+      "id": "marco-hietala",
+      "name": "Marco Hietala",
+      "type": "shared-member",
+      "combineHistory": false,
+      "artists": [
+        "nightwish",
+        "tarot"
+      ],
+      "description": "Longtime vocalist/bassist of Tarot and former member of Nightwish.",
+      "people": [
+        "Marco Hietala"
+      ],
+      "verification": "review-needed",
+      "sources": []
+    },
+    {
+      "id": "kai-hansen",
+      "name": "Kai Hansen",
+      "type": "related-project",
+      "combineHistory": false,
+      "artists": [
+        "helloween",
+        "gamma-ray",
+        "iron-savior"
+      ],
+      "description": "Founding Helloween and Gamma Ray musician; also an early Iron Savior member.",
+      "people": [
+        "Kai Hansen"
+      ],
+      "verification": "review-needed",
+      "sources": []
+    },
+    {
+      "id": "matt-barlow",
+      "name": "Matt Barlow",
+      "type": "shared-member",
+      "combineHistory": false,
+      "artists": [
+        "iced-earth",
+        "ashes-of-ares",
+        "pyramaze"
+      ],
+      "description": "Former Iced Earth and Pyramaze vocalist and founding member of Ashes of Ares.",
+      "people": [
+        "Matt Barlow"
+      ],
+      "verification": "review-needed",
+      "sources": []
+    },
+    {
+      "id": "damian-wilson",
+      "name": "Damian Wilson",
+      "type": "related-project",
+      "combineHistory": false,
+      "artists": [
+        "threshold",
+        "damian-wilson"
+      ],
+      "description": "Former Threshold vocalist and subsequent solo performances.",
+      "people": [
+        "Damian Wilson"
+      ],
+      "verification": "review-needed",
+      "sources": []
+    },
+    {
+      "id": "christian-alvestam",
+      "name": "Christian Älvestam",
+      "type": "splinter-project",
+      "combineHistory": false,
+      "artists": [
+        "scar-symmetry",
+        "solution-45"
+      ],
+      "description": "Former Scar Symmetry vocalist and founding Solution .45 vocalist.",
+      "people": [
+        "Christian Älvestam"
+      ],
+      "verification": "review-needed",
+      "sources": []
+    },
+    {
+      "id": "jorn-lande",
+      "name": "Jørn Lande",
+      "type": "shared-member",
+      "combineHistory": false,
+      "artists": [
+        "ark",
+        "jorn",
+        "masterplan"
+      ],
+      "description": "Vocalist of ARK, Jorn and formerly Masterplan; do not imply he appeared at all festival sets.",
+      "people": [
+        "Jørn Lande"
+      ],
+      "verification": "review-needed",
+      "sources": []
+    },
+    {
+      "id": "hansi-kursch",
+      "name": "Hansi Kürsch",
+      "type": "collaboration",
+      "combineHistory": false,
+      "artists": [
+        "blind-guardian",
+        "demons-and-wizards"
+      ],
+      "description": "Blind Guardian vocalist and co-founder of Demons & Wizards.",
+      "people": [
+        "Hansi Kürsch"
+      ],
+      "verification": "source-checked",
+      "sources": [
+        "https://www.allmusic.com/artist/demons-wizards-mn0000817128"
+      ]
+    },
+    {
+      "id": "jon-schaffer",
+      "name": "Jon Schaffer",
+      "type": "collaboration",
+      "combineHistory": false,
+      "artists": [
+        "iced-earth",
+        "demons-and-wizards"
+      ],
+      "description": "Iced Earth guitarist and co-founder of Demons & Wizards.",
+      "people": [
+        "Jon Schaffer"
+      ],
+      "verification": "source-checked",
+      "sources": [
+        "https://www.allmusic.com/artist/demons-wizards-mn0000817128"
+      ]
+    },
+    {
+      "id": "mike-portnoy",
+      "name": "Mike Portnoy",
+      "type": "shared-member",
+      "combineHistory": false,
+      "artists": [
+        "mike-portnoys-shattered-fortress",
+        "sons-of-apollo"
+      ],
+      "description": "Mike Portnoy’s live event and separate supergroup.",
+      "people": [
+        "Mike Portnoy"
+      ],
+      "verification": "review-needed",
+      "sources": []
+    },
+    {
+      "id": "shattered-fortress-haken",
+      "name": "Shattered Fortress / Haken",
+      "type": "collaboration",
+      "combineHistory": false,
+      "artists": [
+        "mike-portnoys-shattered-fortress",
+        "haken"
+      ],
+      "description": "Shattered Fortress featured Haken musicians.",
+      "people": [
+        "Mike Portnoy"
+      ],
+      "verification": "source-checked",
+      "sources": [
+        "https://progreport.com/portnoy-announces-another-performance-shattered-fortress/"
+      ]
+    },
+    {
+      "id": "tom-englund",
+      "name": "Tom S. Englund",
+      "type": "shared-member",
+      "combineHistory": false,
+      "artists": [
+        "evergrey",
+        "redemption"
+      ],
+      "description": "Evergrey vocalist and later Redemption vocalist.",
+      "people": [
+        "Tom S. Englund"
+      ],
+      "verification": "review-needed",
+      "sources": []
+    },
+    {
+      "id": "tommy-karevik",
+      "name": "Tommy Karevik",
+      "type": "shared-member",
+      "combineHistory": false,
+      "artists": [
+        "kamelot",
+        "seventh-wonder"
+      ],
+      "description": "Vocalist of Kamelot and formerly Seventh Wonder.",
+      "people": [
+        "Tommy Karevik"
+      ],
+      "verification": "review-needed",
+      "sources": []
+    },
+    {
+      "id": "dc-cooper",
+      "name": "D.C. Cooper",
+      "type": "shared-member",
+      "combineHistory": false,
+      "artists": [
+        "royal-hunt",
+        "dc-cooper",
+        "silent-force"
+      ],
+      "description": "Royal Hunt and Silent Force vocalist, plus solo project.",
+      "people": [
+        "D.C. Cooper"
+      ],
+      "verification": "review-needed",
+      "sources": []
+    },
+    {
+      "id": "lance-king",
+      "name": "Lance King",
+      "type": "shared-member",
+      "combineHistory": false,
+      "artists": [
+        "balance-of-power",
+        "pyramaze",
+        "krucible"
+      ],
+      "description": "Vocalist connection; festival-era lineups require verification.",
+      "people": [
+        "Lance King"
+      ],
+      "verification": "review-needed",
+      "sources": []
+    },
+    {
+      "id": "alex-beyrodt",
+      "name": "Alex Beyrodt",
+      "type": "shared-member",
+      "combineHistory": false,
+      "artists": [
+        "primal-fear",
+        "silent-force",
+        "voodoo-circle"
+      ],
+      "description": "Guitarist connection.",
+      "people": [
+        "Alex Beyrodt"
+      ],
+      "verification": "review-needed",
+      "sources": []
+    },
+    {
+      "id": "mark-jansen",
+      "name": "Mark Jansen",
+      "type": "related-project",
+      "combineHistory": false,
+      "artists": [
+        "after-forever",
+        "epica",
+        "mayan"
+      ],
+      "description": "Former After Forever member and founder of Epica and MaYaN.",
+      "people": [
+        "Mark Jansen"
+      ],
+      "verification": "review-needed",
+      "sources": []
+    },
+    {
+      "id": "floor-jansen",
+      "name": "Floor Jansen",
+      "type": "shared-member",
+      "combineHistory": false,
+      "artists": [
+        "after-forever",
+        "nightwish"
+      ],
+      "description": "Former After Forever vocalist and Nightwish vocalist.",
+      "people": [
+        "Floor Jansen"
+      ],
+      "verification": "review-needed",
+      "sources": []
+    },
+    {
+      "id": "sanctuary-nevermore",
+      "name": "Sanctuary / Nevermore",
+      "type": "related-project",
+      "combineHistory": false,
+      "artists": [
+        "sanctuary",
+        "nevermore"
+      ],
+      "description": "Nevermore emerged from the Sanctuary musical lineage; not a direct alias or proof of a prior Nevermore appearance.",
+      "people": [
+        "Warrel Dane",
+        "Jim Sheppard"
+      ],
+      "verification": "review-needed",
+      "sources": []
+    }
+  ]
+}
