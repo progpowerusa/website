@@ -1,0 +1,63 @@
+import { test, expect } from '@playwright/test';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createAlumniStore } from '../../tools/editor/alumni-store.js';
+import { createEditorServer } from '../../tools/editor/server.js';
+test('alumni manager edits links and display names, saves, discards, manages editions and relationships', async ({ page }) => {
+    const root = mkdtempSync(join(tmpdir(), 'pp-alumni-browser-'));
+    const dir = join(root, 'src/_data');
+    mkdirSync(dir, { recursive: true });
+    const perf = (artistId, name) => ({ artistId, name, sources: ['https://example.com/source'] });
+    const group = artists => ({ id: 'main', label: 'Main show', type: 'main-show', dayNumbers: null, artists });
+    const archive = { schemaVersion: 1, editions: [{ id: 'pp-2', edition: 2, name: 'PP II', year: 2001, groups: [group([perf('alpha', 'Alpha'), perf('beta', 'Beta')])] }, { id: 'pp-1', edition: 1, name: 'PP I', year: 2001, groups: [group([perf('alpha', 'Alpha')])] }], artistLinks: { alpha: { metalArchivesUrl: null, status: 'unresolved' } } };
+    const relationships = { schemaVersion: 1, aliases: {}, groups: [{ id: 'alpha-beta', name: 'Alpha / Beta', type: 'shared-member', artists: ['alpha', 'beta'], verification: 'review-needed', combineHistory: false, description: 'Original', sources: [] }] };
+    writeFileSync(join(dir, 'alumni.json'), JSON.stringify(archive));
+    writeFileSync(join(dir, 'artist-relationships.json'), JSON.stringify(relationships));
+    const store = createAlumniStore({ root });
+    const server = createEditorServer(store);
+    await new Promise(r => server.listen(0, '127.0.0.1', r));
+    page.on('dialog', d => d.accept());
+    try {
+        await page.goto(`http://127.0.0.1:${server.address().port}/alumni/`);
+        await expect(page.locator('#message')).toHaveText('Files loaded.');
+        await expect(page.locator('#list-count')).toHaveText('2 records');
+        await page.locator('#search').fill('Alpha');
+        await page.locator('#records button').click();
+        await page.getByLabel('Display name', { exact: true }).fill('Alpha revised');
+        await page.getByLabel('Metal Archives URL', { exact: true }).fill('https://www.metal-archives.com/band/view/id/123');
+        await page.getByLabel('Metal Archives verification status', { exact: true }).selectOption('verified');
+        await expect(page.locator('#dirty')).toHaveText('Unsaved changes');
+        await page.keyboard.press('Control+s');
+        await expect(page.locator('#message')).toContainText('Alumni saved');
+        let saved = store.alumniState();
+        expect(saved.archive.artistNames.alpha).toBe('Alpha revised');
+        expect(saved.archive.editions[0].groups[0].artists[0].name).toBe('Alpha');
+        expect(saved.archive.artistLinks.alpha.status).toBe('verified');
+        await page.getByLabel('Display name', { exact: true }).fill('Discard me');
+        await page.getByRole('button', { name: 'Discard changes' }).click();
+        await expect(page.getByLabel('Display name', { exact: true })).toHaveValue('Alpha revised');
+        await page.getByRole('button', { name: 'Festival editions', exact: true }).click();
+        await page.locator('#search').fill('2001');
+        await expect(page.locator('#list-count')).toHaveText('2 records');
+        await page.locator('#records button').first().click();
+        await expect(page.getByLabel('Edition ID', { exact: true })).toHaveValue('pp-2');
+        await page.getByLabel('Add performer by artist ID or name', { exact: true }).fill('alpha');
+        await page.getByRole('button', { name: 'Add', exact: true }).first().click();
+        await expect(page.locator('#stats .alumni-manager__stat').filter({ hasText: 'Performances' })).toContainText('4');
+        await page.getByRole('button', { name: 'Save changes' }).click();
+        await expect(page.locator('#message')).toContainText('Alumni saved');
+        expect(store.alumniState().archive.editions[0].groups[0].artists.filter(p => p.artistId === 'alpha')).toHaveLength(2);
+        await page.getByRole('button', { name: 'Relationships & aliases', exact: true }).click();
+        await page.locator('#records button').first().click();
+        await page.getByLabel('Description', { exact: true }).fill('Updated source context');
+        await page.getByRole('button', { name: 'Save changes' }).click();
+        await expect(page.locator('#message')).toContainText('Alumni saved');
+        expect(JSON.parse(readFileSync(join(dir, 'artist-relationships.json'), 'utf8')).groups[0].description).toBe('Updated source context');
+    }
+    finally {
+        await page.goto('about:blank');
+        await new Promise(r => server.close(r));
+        rmSync(root, { recursive: true, force: true });
+    }
+});

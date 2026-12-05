@@ -120,3 +120,17 @@ test('photo-info HTTP endpoint requires the local token and returns metadata wit
   assert.equal((await post('bad')).status,403);assert.equal((await post(s.token,'https://example.com')).status,403);assert.equal(calls,0);
   assert.equal((await fetch(base+'/photo-metadata.js')).status,200);const res=await post(s.token);assert.equal(res.status,200);assert.equal((await res.json()).height,987);assert.equal(calls,1);assert.equal(store.state().revision,s.revision);
 });
+
+test('artist biographies opt into Markdown without changing stable identity or unrelated fields', t=>{
+  const {save,read,write,settings}=setup(t);save();
+  const file='content/editions/2027.json',before=read(file);before.artists[0].custom='keep';before.artists[0].biography=['Original *literal* text','Second paragraph'];write(file,before);
+  let s=save({create:false,record:{name:'Renamed'}});assert.deepEqual(s.records[2027].artists[0].biography,before.artists[0].biography);
+  const source='First **bold** paragraph.\n\n- Second';
+  s=save({create:false,record:{biographyMarkdown:source}});const a=s.records[2027].artists[0];assert.equal(a.biographyMarkdown,source);assert.ok(!Object.hasOwn(a,'biography'));assert.equal(a.custom,'keep');assert.equal(a.artistId,'test-artist');assert.equal(s.registry[0].slug,'test-artist');
+  const c=createFestivalContent({editions:settings.editions,registry:s.registry,records:{2027:read(file),2026:read('content/editions/2026.json')},lab:true});assert.equal(c.profiles[0].biographyMarkdown,source);assert.deepEqual(c.profiles[0].biography,[]);
+  s=save({create:false,record:{biographyMarkdown:null,biography:['Plain again']}});assert.ok(!Object.hasOwn(s.records[2027].artists[0],'biographyMarkdown'));assert.deepEqual(s.records[2027].artists[0].biography,['Plain again']);
+});
+test('reject empty, non-text and oversized Markdown artist biographies without writing',t=>{
+  const {save,read}=setup(t);save();const file='content/editions/2027.json',old=read(file);
+  for(const value of ['', '   ', {},'a'.repeat(100001)]){assert.throws(()=>save({create:false,record:{biographyMarkdown:value}}),/Biography Markdown|biographyMarkdown/);assert.deepEqual(read(file),old);}
+});

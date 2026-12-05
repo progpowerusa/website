@@ -2,5 +2,10 @@
 {% if edition.fixture or festival.event.status == 'fixture' %}<p>Fictional test content — not an announcement.</p>{% endif %}
 {% if festival.event %}<p><time datetime="{{ festival.event.startDate }}">{{ festival.event.startDay }}</time> – <time datetime="{{ festival.event.endDate }}">{{ festival.event.endDay }}</time></p>{% else %}<p>Confirmed information will be added later.</p>{% endif %}
 <p><a href="{{ '/lineup/' | editionUrl(edition.year) }}">View lineup</a></p>
-{% if festival.listedArtists.length %}<section class="edition__artists"><h2>Artists</h2><ul>{% for artist in festival.listedArtists %}<li><a href="{{ artist.url }}">{{ artist.name }}</a></li>{% endfor %}</ul></section>{% endif %}
+<section class="edition__artists">
+  <h2>Artists</h2>
+  {% set lineupYear = edition.year %}
+  {% set showLineupPoster = true %}
+  {% include "festival/lineup.njk" %}
+</section>
 {% if festival.news.length %}<section class="edition__news"><h2>Latest news</h2><ul>{% for item in festival.news %}{% if loop.index <= 3 %}<li><a href="{{ item.url }}">{{ item.title }}</a></li>{% endif %}{% endfor %}</ul><p><a href="{{ '/news/' | editionUrl(edition.year) }}">All news</a></p></section>{% endif %}

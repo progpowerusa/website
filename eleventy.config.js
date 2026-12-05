@@ -24,6 +24,9 @@ export default function (config) {
   config.addFilter('redirectsFor', redirectsFor);
   config.addFilter('editionBreadcrumbs', editionBreadcrumbs);
   config.addWatchTarget('./content/');
+  // Local Alumni Manager saves these global data sources via atomic replacement.
+  config.addWatchTarget('./src/_data/alumni.json');
+  config.addWatchTarget('./src/_data/artist-relationships.json');
   if (registered.labEnabled) config.addWatchTarget('./test/fixtures/festival/');
   config.setNunjucksEnvironmentOptions({ autoescape:true });
   // SCSS, JS source and fingerprinted SVGs are compiled, not copied wholesale.

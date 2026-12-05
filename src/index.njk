@@ -8,5 +8,12 @@ description: Explore the current ProgPower USA festival edition.
 <p><a href="{{ '/' | editionUrl(settings.currentEdition) }}">Explore the current festival</a></p>
 {% set festival = festivalContent.byYear[settings.currentEdition] %}
 {% if festival.event %}<p>Festival dates: {{ festival.event.startDay }} – {{ festival.event.endDay }}{% if festival.event.status == 'fixture' %} (local fixture only){% endif %}</p>{% endif %}
+<section class="home__lineup">
+  <h2>Lineup</h2>
+  {% set lineupYear = settings.currentEdition %}
+  {% set showLineupPoster = true %}
+  {% include "festival/lineup.njk" %}
+  <p><a href="{{ '/lineup/' | editionUrl(settings.currentEdition) }}">View full lineup</a></p>
+</section>
 {% if festival.news.length %}<section class="home__news"><h2>Latest announcements</h2><ul>{% for item in festival.news %}{% if loop.index <= 3 %}<li><a href="{{ item.url }}">{{ item.title }}</a></li>{% endif %}{% endfor %}</ul><p><a href="{{ '/news/' | editionUrl(settings.currentEdition) }}">All news</a></p></section>{% endif %}
 {% if settings.labEnabled %}<p><a href="/dev/">Framework test lab</a></p>{% endif %}

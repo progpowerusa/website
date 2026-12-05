@@ -1,24 +1,17 @@
-import { readFileSync, writeFileSync, mkdirSync, renameSync, rmSync, existsSync, realpathSync, statSync } from 'node:fs';
-import { join, resolve, relative, isAbsolute, dirname } from 'node:path';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, realpathSync, statSync } from 'node:fs';
+import { join, resolve, relative, isAbsolute } from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
 import { createFestivalContent } from '../../config/festival/content.js';
 import { navigationItems, normalizeNavigation, readNavigationRaw, parseNavigation } from '../../config/festival/navigation-visibility.js';
 import { photoInfoUrl, fetchPhotoDimensions } from './photo-metadata.js';
 import { cloudinaryUrl } from '../../config/core/cloudinary.js';
 
-export class EditorError extends Error {
-  constructor(message, status=400) { super(message); this.status=status; }
-}
-const assert = (condition,message,status=400) => { if(!condition) throw new EditorError(message,status); };
-const json = value => JSON.stringify(value,null,2)+'\n';
+import { EditorError, assert, json, atomic } from './local-files.js';
+import { createAlumniStore } from './alumni-store.js';
+export { EditorError } from './local-files.js';
 const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const read = path => JSON.parse(readFileSync(path,'utf8'));
-const fields = ['name','country','genres','description','biography','billingOrder','status','unlisted','noindex','logo','image','links'];
-function atomic(path, data) {
-  const temp=join(dirname(path),`.editor-${randomUUID()}.tmp`);
-  try { writeFileSync(temp,data,{flag:'wx'}); renameSync(temp,path); }
-  finally { rmSync(temp,{force:true}); }
-}
+const fields = ['name','country','genres','description','biography','biographyMarkdown','billingOrder','status','unlisted','noindex','logo','image','links'];
 export function createStore({root,settings,cloudName='',backupDir=join(root,'.editor-backups'),photoFetch=globalThis.fetch}) {
   root=resolve(root);
   const editions=settings.editions.filter(e=>!e.fixture);
@@ -86,6 +79,10 @@ export function createStore({root,settings,cloudName='',backupDir=join(root,'.ed
       assert(body.create===!existing,'Artist already exists in this edition, or was removed. Reload before editing.',409);
       const record={...existing,artistId:id};
       for(const key of fields) if(Object.hasOwn(body.record,key)) record[key]=body.record[key];
+      if(Object.hasOwn(body.record,'biographyMarkdown')) {
+        if(record.biographyMarkdown===null) delete record.biographyMarkdown;
+        else if(record.biographyMarkdown!==undefined) delete record.biography;
+      }
       assert(['draft','published'].includes(record.status),'Editor supports draft and published artist records only.');
       if(record.logo) logoFile(year,record.logo.path);
       if(existing) list[index]=record; else list.push(record);
@@ -124,9 +121,10 @@ export function createStore({root,settings,cloudName='',backupDir=join(root,'.ed
       assert(body.record&&typeof body.record==='object'&&!Array.isArray(body.record),'Missing article record.');
       assert(body.create===!existing,'Article already exists or was removed. Reload before editing.',409);
       const record={...existing,id};
-      for(const key of ['title','description','publishedAt','body','markdown','image','status','pinned','unlisted','noindex']) if(Object.hasOwn(body.record,key)) record[key]=body.record[key];
+      for(const key of ['title','description','summaryMarkdown','publishedAt','body','markdown','image','status','pinned','unlisted','noindex']) if(Object.hasOwn(body.record,key)) record[key]=body.record[key];
       assert(['draft','published'].includes(record.status),'Editor supports draft and published articles only.');
       if(record.markdown!=null) delete record.body; else delete record.markdown;
+      if(record.summaryMarkdown==null) delete record.summaryMarkdown;
       const today=new Date().toISOString().slice(0,10);
       if(existing && today>=record.publishedAt) record.lastModified=today;
       else if(!existing || record.lastModified<record.publishedAt) delete record.lastModified;
@@ -183,5 +181,5 @@ export function createStore({root,settings,cloudName='',backupDir=join(root,'.ed
     if(!dims) return {found:false};
     return {found:true,...dims,url:previewPhoto(year,{...image,...dims,fit:'preserve',version:image.version||undefined})};
   }
-  return {state,edit,editNews,logoFile,previewPhoto,photoInfo,navigationState,editNavigation};
+  return {state,edit,editNews,logoFile,previewPhoto,photoInfo,navigationState,editNavigation,...createAlumniStore({root,backupDir})};
 }

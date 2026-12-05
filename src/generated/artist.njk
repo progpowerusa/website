@@ -15,7 +15,7 @@ eleventyExcludeFromCollections: true
   <p class="band__country">{{ entry.country }}</p>
   {% if entry.genres.length %}<p class="band__genre">{{ entry.genres | join(', ') }}</p>{% endif %}
   {% if settings.features.cloudinary and cloudinary.cloudName and entry.image %}{% cloudinaryImage entry.image.id, entry.image.alt, { preset: 'artist', width: entry.image.width, height: entry.image.height, fit: entry.image.fit, version: entry.image.version } %}{% endif %}
-  <div class="band__description">{% for paragraph in entry.biography %}<p>{{ paragraph }}</p>{% endfor %}</div>
+  <div class="band__description">{% if entry.biographyMarkdown %}{{ entry.biographyMarkdown | renderNewsMarkdown | safe }}{% else %}{% for paragraph in entry.biography %}<p>{{ paragraph }}</p>{% endfor %}{% endif %}</div>
   {% if entry.performances.length %}<section class="band__performances"><h2>Festival appearances</h2><ul>{% for performance in entry.performances %}<li>{% include "festival/performance-details.njk" %}</li>{% endfor %}</ul><a href="{{ '/schedule/' | editionUrl(entry.edition.year) }}">Full festival schedule</a></section>{% endif %}
   {% if entry.links.length %}<section class="band__links"><h2>Artist links</h2><ul>{% for link in entry.links %}<li><a href="{{ link.url }}">{{ link.label }}</a></li>{% endfor %}</ul></section>{% endif %}
 </article>

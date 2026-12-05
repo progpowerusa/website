@@ -9,3 +9,13 @@
 
 /* Artist sidebar billing reorder: no public-site assets. */
 .order-actions{margin-top:.75rem}.order-actions>button{width:100%}.order-buttons{display:flex;gap:.4rem;flex-wrap:wrap}.order-buttons button{flex:1;padding:.45rem .5rem}.order-actions .hint:empty{display:none}.artist-list--reorder{max-height:65vh;overflow-y:auto;padding:4px;overscroll-behavior:contain}.artist-list--reorder li{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:.3rem;border:1px solid var(--line);border-radius:6px;padding:.35rem;position:relative}.artist-list--reorder .order-grip{cursor:grab;user-select:none;font-weight:800;padding:.5rem .25rem;color:var(--muted);font-size:1.15rem;line-height:1}.artist-list--reorder .order-grip:active{cursor:grabbing}.artist-list--reorder .order-details{display:grid;min-width:0;overflow-wrap:anywhere}.artist-list--reorder button{width:auto;padding:.2rem .4rem;justify-content:center}.artist-list--reorder .order-before{box-shadow:0 -3px 0 var(--accent)}.artist-list--reorder .order-after{box-shadow:0 3px 0 var(--accent)}.artist-list--reorder .order-dragging{opacity:.5}
+
+/* Local Markdown controls; use existing editor tokens. */
+.markdown-editor__toolbar{display:flex;flex-wrap:wrap;gap:.3rem;padding:.35rem;border:1px solid var(--line);border-radius:6px 6px 0 0;background:var(--bg)}
+.markdown-editor__button{padding:.3rem .55rem;min-width:2rem;line-height:1.3}
+.markdown-editor__button[data-command="bold"]{font-weight:750}.markdown-editor__button[data-command="italic"]{font-style:italic}
+.markdown-editor__toolbar:not([hidden])+.markdown-editor__source{border-top:0;border-radius:0 0 6px 6px}
+.markdown-editor__source{font-family:ui-monospace,Consolas,monospace;line-height:1.5}
+.markdown-editor__preview-actions{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;margin:.5rem 0}
+.markdown-editor__preview-actions label{margin:0}.markdown-editor__preview{min-height:3rem;background:var(--bg);margin:.4rem 0 1rem}
+.markdown-editor__details{margin:.8rem 0;padding:.6rem;border:1px solid var(--line);border-radius:6px}.markdown-editor__details summary{cursor:pointer;font-weight:600}

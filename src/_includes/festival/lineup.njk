@@ -1,23 +1,32 @@
 {% from "components/svg.njk" import artistLogo %}
-{% set festival = festivalContent.byYear[edition.year] %}
-{% set poster = lineupPosters[edition.year] %}
+{# Homepages opt into the poster; dedicated lineup pages use the full logo list. #}
+{% set lineupYear = lineupYear or edition.year %}
+{% set festival = festivalContent.byYear[lineupYear] %}
+{% set poster = false %}
+{% if showLineupPoster %}{% set poster = lineupPosters[lineupYear] %}{% endif %}
 <div class="lineup{% if poster %} lineup--has-poster{% endif %}">
   {% if poster.markup %}
   <div class="lineup__poster">
-    <p><a href="#lineup-artists-{{ edition.year }}">View lineup as a text list</a></p>
+    <p><a href="#lineup-artists-{{ lineupYear }}">View lineup as a text list</a></p>
     {{ poster.markup | safe }}
   </div>
   {% elif poster %}
   <picture class="lineup__poster">
     <source media="(min-width: 768px)" srcset="{{ poster.path | assetUrl }}"{% if poster.width and poster.height %} width="{{ poster.width }}" height="{{ poster.height }}"{% endif %}>
     {# No desktop artwork request on mobile. The artist links below remain accessible. #}
-    <img class="lineup__poster-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="{{ edition.year }} festival lineup poster" decoding="async">
+    <img class="lineup__poster-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="{{ lineupYear }} festival lineup poster" decoding="async">
   </picture>
   {% endif %}
   {% if festival.listedArtists.length %}
-  <ul class="lineup__artists" id="lineup-artists-{{ edition.year }}" aria-label="Artists" tabindex="-1">
+  <ul class="lineup__artists" id="lineup-artists-{{ lineupYear }}" aria-label="Artists" tabindex="-1">
     {% for artist in festival.listedArtists %}
     <li class="lineup__artist" data-artist-id="{{ artist.id }}">
+      {% if not showLineupPoster and settings.features.cloudinary and cloudinary.cloudName and artist.image %}
+        {% set photoWidth = 640 if artist.image.width > 640 else artist.image.width %}
+        {% set photoHeight = (artist.image.height * photoWidth / artist.image.width) | round %}
+        {% if photoHeight < 1 %}{% set photoHeight = 1 %}{% endif %}
+        {% cloudinaryImage artist.image.id, artist.image.alt, { preset: 'thumbnail', width: photoWidth, height: photoHeight, sizes: '(min-width: 640px) 640px, 100vw', fit: artist.image.fit, version: artist.image.version, className: 'lineup__photo' } %}
+      {% endif %}
       <a href="{{ artist.url }}">{{ artistLogo(artist, { className: "lineup__logo", decorative: true }) }}<span class="lineup__name">{{ artist.name }}</span></a>
       {% if artist.fixture %}<small> (local fixture)</small>{% endif %}
       <p>{{ artist.country }}{% if artist.genres.length %} · {{ artist.genres | join(', ') }}{% endif %}</p>
@@ -25,7 +34,7 @@
     {% endfor %}
   </ul>
   {% else %}<p>Lineup to be added.</p>{% endif %}
-  {% set legacyBands = collections.bandsAll | forEdition(edition.year) %}
+  {% set legacyBands = collections.bandsAll | forEdition(lineupYear) %}
   {% if legacyBands.length %}<ul>{% for band in legacyBands %}<li><a href="{{ band.url }}">{{ band.data.title }}</a></li>{% endfor %}</ul>{% endif %}
-  {% if settings.labEnabled and (edition.year == 2027 or edition.year == 2028) %}<p><a href="{{ '/bands/example-band/' | editionUrl(edition.year) }}">Legacy local sample band</a></p>{% endif %}
+  {% if settings.labEnabled and (lineupYear == 2027 or lineupYear == 2028) %}<p><a href="{{ '/bands/example-band/' | editionUrl(lineupYear) }}">Legacy local sample band</a></p>{% endif %}
 </div>

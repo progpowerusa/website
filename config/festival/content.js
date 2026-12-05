@@ -88,7 +88,10 @@ export function createFestivalContent({editions, registry, records, lab=false, c
       const description=text(a.description,`${w}.description`);
       const schema={'@type':'MusicGroup',name,...(genres.length?{genre:genres}:{}),...(external.length?{sameAs:external.map(l=>l.url)}:{})};
       const socialImage=image&&cloudName&&cloudinaryEnabled?cloudinaryUrl(cloudName,image.id,1200,630,{social:true,version:image.version}):'';
-      return metadata({id,name,title:name,slug:identity.slug,url:profileUrl,description,country:text(a.country,`${w}.country`),genres,biography:paragraphs(a.biography,`${w}.biography`),image,logo:a.logo==null?null:logoPath(a.logo,y,w),links:external,billingOrder:order(a.billingOrder??999,w),schema,socialImage,socialImageAlt:image?.alt??'',...f},edition);
+      const biographyMarkdown=a.biographyMarkdown==null?null:a.biographyMarkdown;
+      if(biographyMarkdown!==null) text(biographyMarkdown,`${w}.biographyMarkdown`);
+      if(biographyMarkdown!==null && a.biographyMarkdown.length>100000) fail(w,'Biography Markdown exceeds 100,000 characters');
+      return metadata({id,name,title:name,slug:identity.slug,url:profileUrl,description,country:text(a.country,`${w}.country`),genres,biography:biographyMarkdown===null?paragraphs(a.biography,`${w}.biography`):[],...(biographyMarkdown!==null?{biographyMarkdown}:{}),image,logo:a.logo==null?null:logoPath(a.logo,y,w),links:external,billingOrder:order(a.billingOrder??999,w),schema,socialImage,socialImageAlt:image?.alt??'',...f},edition);
     });
     const artistMap=unique(artists,'id',`${where}.artists`);
     const simple=(key, fn)=>{const items=readArray(key).map(a=>{const w=`${y}.${key}.${a.id}`;return {id:slug(a.id,w),...flags(a,w),...fn(a,w)};});unique(items,'id',`${where}.${key}`);return items;};
@@ -117,13 +120,15 @@ export function createFestivalContent({editions, registry, records, lab=false, c
       const lastModified=a.lastModified?date(a.lastModified,w):null;
       if(lastModified&&lastModified<publishedAt) fail(w,'lastModified precedes publication');
       const markdown=a.markdown==null?null:text(a.markdown,`${w}.markdown`);
+      const summaryMarkdown=a.summaryMarkdown==null?null:text(a.summaryMarkdown,`${w}.summaryMarkdown`);
+      if(summaryMarkdown!==null && summaryMarkdown.length>10000) fail(w,'Summary Markdown exceeds 10,000 characters');
       if(markdown!==null && markdown.length>100000) fail(w,'Markdown exceeds 100,000 characters');
       const body=markdown===null?paragraphs(a.body,w):[];
       const pinned=bool(a.pinned,`${w}.pinned`);
       const image=photo(a.image,y,`${w}.image`);
       if(image&&cloudinaryEnabled&&a.status==='published'&&!edition.fixture&&!cloudName) fail(w,'configure CLOUDINARY_CLOUD_NAME before publishing a photo');
       const socialImage=image&&cloudName&&cloudinaryEnabled?cloudinaryUrl(cloudName,image.id,1200,630,{social:true,version:image.version}):'';
-      return {title,description,publishedAt,lastModified,body,markdown,pinned,image,socialImage,socialImageAlt:image?.alt??'',url:editionUrl(`/news/${a.id}/`,y),schema:{'@type':'NewsArticle',headline:title,description,datePublished:publishedAt,...(lastModified?{dateModified:lastModified}:{}),...(socialImage?{image:socialImage}:{})}};
+      return {title,description,publishedAt,lastModified,body,markdown,...(summaryMarkdown!==null?{summaryMarkdown}:{}),pinned,image,socialImage,socialImageAlt:image?.alt??'',url:editionUrl(`/news/${a.id}/`,y),schema:{'@type':'NewsArticle',headline:title,description,datePublished:publishedAt,...(lastModified?{dateModified:lastModified}:{}),...(socialImage?{image:socialImage}:{})}};
     }).map(a=>metadata(a,edition));
     let event=null;
     if(input.event!=null) {
