@@ -9,7 +9,7 @@ import { labEnabled } from './config/core/environment.js';
 import settings from './src/_data/settings.js';
 export default function (config) {
   const registered = settings(); // fail early on invalid configuration
-  const assetUrl = registerAssets(config, registered.labEnabled);
+  const assetUrl = registerAssets(config, registered.labEnabled, { enabled: registered.features.viewTransitions, duration: registered.transitions.duration });
   collections(config); filters(config); shortcodes(config, assetUrl);
   publishing(config, data => {
     if (data.edition && !registered.editions.some(e => e.year === data.edition.year)) throw new Error(`Unregistered edition: ${data.edition.year}`);

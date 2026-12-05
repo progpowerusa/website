@@ -2,7 +2,5 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {% include "partials/seo.njk" %}
 <link rel="stylesheet" href="{{ 'css/main.css' | assetUrl }}">
-{% if settings.features.viewTransitions %}<link rel="stylesheet" href="{{ 'css/transitions.css' | assetUrl }}">
-<style>:root { --view-transition-duration: {{ settings.transitions.duration }}ms; }</style>{% endif %}
 <script type="module" src="{{ 'js/site.js' | assetUrl }}"></script>
 {% include "partials/structured-data.njk" %}

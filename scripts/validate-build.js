@@ -37,7 +37,8 @@ for (const file of files) {
   const canonical = decode(html.match(/<link rel="canonical" href="([^"]*)"/i)?.[1]);
   const robotsTag = html.match(/<meta name="robots" content="([^"]*)"/i)?.[1];
   const noindex = /\bnoindex\b/i.test(robotsTag || '');
-  if (!/href="\/assets\/build\/main\.[0-9a-f]{16}\.css"/.test(html)) errors.push(`${label}: missing fingerprinted main stylesheet`);
+  const stylesheets = [...html.matchAll(/<link\b[^>]*>/gi)].map(m=>m[0]).filter(tag=>/\brel=["']stylesheet["']/i.test(tag));
+  if (stylesheets.length!==1 || !/href="\/assets\/build\/main\.[0-9a-f]{16}\.css"/.test(stylesheets[0])) errors.push(`${label}: expected exactly one fingerprinted main stylesheet`);
   if (!title || !description || !canonical || !robotsTag) errors.push(`${label}: missing title, description, canonical or robots metadata`);
   if (canonical && !/^https?:\/\//.test(canonical)) errors.push(`${label}: canonical is not absolute`);
   if (preview && !noindex) errors.push(`${label}: preview page missing noindex`);
@@ -129,7 +130,9 @@ for (const file of files) {
 async function cssFiles(dir) {
   const list=[]; for(const e of await readdir(dir,{withFileTypes:true})) { const path=join(dir,e.name); if(e.isDirectory()) list.push(...await cssFiles(path)); else if(e.name.endsWith('.css')) list.push(path); } return list;
 }
-for(const file of await cssFiles(join(base,'assets','build'))) {
+const compiledCss = await cssFiles(join(base,'assets','build'));
+if (compiledCss.length!==1 || !/^main\.[0-9a-f]{16}\.css$/.test(compiledCss[0]?.split(sep).pop() || '')) errors.push('Expected exactly one compiled public CSS file in a clean build');
+for(const file of compiledCss) {
   const label=file.slice(base.length).replaceAll('\\','/'); const css=await readFile(file,'utf8');
   for(const m of css.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/gi)) await checkRef(m[1].trim(),label,label);
 }

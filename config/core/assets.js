@@ -5,6 +5,7 @@ import { build } from 'esbuild';
 import { optimize } from 'svgo';
 import { assetKey, hashedAsset, resolveAsset } from './asset-utils.js';
 import { buildSvgLibrary } from './svg-assets.js';
+import { siteCssEntry } from './css-entry.js';
 
 async function files(dir) {
   const results=[];
@@ -22,7 +23,7 @@ async function files(dir) {
 export function optimizeStandaloneSvg(source) {
   return optimize(source,{multipass:false,plugins:['cleanupAttrs','sortAttrs']}).data;
 }
-export async function buildAssets({output,development=false,lab=false,root=process.cwd()}) {
+export async function buildAssets({output,development=false,lab=false,root=process.cwd(),transitions}) {
   const manifest=new Map(), svgSources=new Map(); const source=join(root,'src','assets');
   async function emit(key,data) {
     key=assetKey(key);
@@ -48,13 +49,11 @@ export async function buildAssets({output,development=false,lab=false,root=proce
   const svgLibrary=await buildSvgLibrary(svgSources,emit,{lab});
   // Dart Sass handles nesting, modules, variables, mixins and production compression.
   // asset-url("fonts/example.woff2") emits a hashed URL for use in CSS declarations.
-  for(const name of ['main','transitions']) {
-    const result=sass.compile(join(source,'scss',`${name}.scss`),{
-      style:development?'expanded':'compressed',loadPaths:[join(source,'scss')],
-      functions:{'asset-url($path)':args=>new sass.SassString(`url("${resolveAsset(manifest,args[0].assertString('path').text)}")`,{quotes:false})}
-    });
-    await emit(`css/${name}.css`,result.css);
-  }
+  const result=sass.compileString(siteCssEntry(transitions),{
+    style:development?'expanded':'compressed',loadPaths:[join(source,'scss')],
+    functions:{'asset-url($path)':args=>new sass.SassString(`url("${resolveAsset(manifest,args[0].assertString('path').text)}")`,{quotes:false})}
+  });
+  await emit('css/main.css',result.css);
   const js=await build({absWorkingDir:root,entryPoints:[join(source,'js','site.js')],bundle:true,write:false,platform:'browser',format:'esm',target:'es2020',minify:!development,legalComments:'inline',outfile:join(output,'site.js')});
   if(js.outputFiles.length!==1) throw new Error('Expected one JS bundle; import CSS via Sass and reference external files explicitly.');
   await emit('js/site.js',js.outputFiles[0].contents);
@@ -62,7 +61,7 @@ export async function buildAssets({output,development=false,lab=false,root=proce
   manifest.svgLibrary=svgLibrary;
   return manifest;
 }
-export default function registerAssets(config,lab) {
+export default function registerAssets(config,lab,transitions) {
   let manifest=new Map();
   config.addFilter('assetUrl',key=>resolveAsset(manifest,key));
   const library=()=>{if(!manifest.svgLibrary)throw new Error('SVG assets not built yet');return manifest.svgLibrary;};
@@ -74,7 +73,7 @@ export default function registerAssets(config,lab) {
   config.addFilter('svgCatalog',()=>library().catalog());
   config.on('eleventy.before',async ({directories,dir,runMode,outputMode})=>{
     if(outputMode && outputMode!=='fs') throw new Error('Asset builds require filesystem output');
-    manifest=await buildAssets({output:resolve((directories||dir).output),development:runMode==='serve'||runMode==='watch',lab});
+    manifest=await buildAssets({output:resolve((directories||dir).output),development:runMode==='serve'||runMode==='watch',lab,transitions});
   });
   config.addWatchTarget('./src/assets/');
   return key=>resolveAsset(manifest,key);

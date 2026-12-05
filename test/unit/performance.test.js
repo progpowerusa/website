@@ -34,3 +34,15 @@ test('image presets, quality overrides and preserved aspect ratio',()=>{
   assert.throws(()=>imageHtml('demo','a','A',{width:100,height:100,placeholder:'red;display:none'}));
   assert.throws(()=>imageHtml('demo','a','A',{width:100,height:100,fallback:'https://evil.example/image'}));
 });
+
+import { siteCssEntry } from '../../config/core/css-entry.js';
+import { readFileSync } from 'node:fs';
+test('one CSS entry preserves module order, transition flag and duration',()=>{
+  assert.equal(siteCssEntry({enabled:false,duration:300}),'@use "main";\n');
+  assert.equal(siteCssEntry({enabled:true,duration:300}),'@use "main";\n@use "transitions";\n:root { --view-transition-duration: 300ms; }\n');
+  assert.throws(()=>siteCssEntry({duration:'1; color:red'}));
+  const head=readFileSync(new URL('../../src/_includes/partials/head.njk',import.meta.url),'utf8');
+  assert.equal((head.match(/rel="stylesheet"/g)||[]).length,1);
+  assert.match(head,/css\/main\.css/);
+  assert.doesNotMatch(head,/transitions\.css|<style>/);
+});

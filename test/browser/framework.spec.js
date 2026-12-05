@@ -46,10 +46,15 @@ test('lazy image loads when scrolled into view',async({page})=>{
   await expect(img).toHaveAttribute('loading','lazy');
   await img.scrollIntoViewIfNeeded(); await expect.poll(()=>img.evaluate(i=>i.complete&&i.naturalWidth>0)).toBe(true);
 });
-test('reduced motion and transition stylesheet are present',async({page})=>{
+test('reduced motion and bundled stylesheet are present',async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
   const response=await page.goto('/dev/transitions/'); expect(response.ok()).toBeTruthy();
-  await expect(page.locator('link[href^="/assets/build/transitions."][href$=".css"]')).toHaveCount(1);
+  await expect(page.locator('link[rel="stylesheet"]')).toHaveCount(1);
+  const cssUrl=await page.locator('link[rel="stylesheet"]').getAttribute('href');
+  expect(cssUrl).toMatch(/^\/assets\/build\/main\.[a-f0-9]{16}\.css$/);
+  const css=await (await page.request.get(cssUrl)).text();
+  expect(css).toContain('@view-transition');
+  expect(css).toContain('prefers-reduced-motion');
   expect(await page.evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(true);
   await page.getByRole('link',{name:'Next document'}).click(); await expect(page).toHaveURL(/\/next\/$/);
 });

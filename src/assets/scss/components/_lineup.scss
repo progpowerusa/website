@@ -115,7 +115,7 @@
     overflow-wrap: anywhere;
   }
   .lineup__card-meta .lineup__name { display: block; font-weight: 600; }
-  .lineup__card-meta p { margin: 0; }
+  .lineup__card-meta p { margin: 0; display: none;}
   .lineup__card-frame {
     position: absolute;
     inset: 0;
