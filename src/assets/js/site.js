@@ -1,3 +1,5 @@
+import { observeFrameMotion } from "./frame-motion.js";
+
 // Progressive enhancement: only request a local fallback after an image fails.
 function recoverImage(image) {
   if (!(image instanceof HTMLImageElement)) return;
@@ -13,3 +15,5 @@ document.addEventListener('error', event => recoverImage(event.target), true);
 for (const image of document.querySelectorAll('img[data-image-fallback]')) {
   if (image.complete && !image.naturalWidth) recoverImage(image);
 }
+
+observeFrameMotion();

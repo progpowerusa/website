@@ -1,21 +1,30 @@
+// Registered angle lets the browser interpolate the paint direction continuously.
+@property --pp-frame-gradient-turn {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
 /* V4: all chromatic paint is CSS. Load the mask definitions once per page. */
 .pp-photo-frame {
   position: relative;
   isolation: isolate;
   aspect-ratio: 960 / 1045;
-  --pp-frame-halo: linear-gradient(to right in srgb, #9732c7 5.20833%, #7548dd 26.70833%, #235fc7 51.79167%, #008acb 81.35417%, #1678c2 94.79167%);
-  --pp-frame-base: linear-gradient(to right in srgb, #2379aa 2.91667%, #5286cd 14.20417%, #547fd0 33.01667%, #3691c9 64.05729%, #1492c7 92.27604%, #2379aa 96.97917%);
-  --pp-frame-inner: linear-gradient(to right in srgb, #b16bd0 7.50000%, #ae6ad0 31.38750%, #477db5 54.42188%, #3a9ac1 92.81250%);
-  --pp-frame-left: linear-gradient(to bottom in srgb, #7947b2 2.67943%, #554aa4 28.43062%, #4355a3 57.61531%, #205d8d 88.51675%);
-  --pp-frame-right: linear-gradient(to bottom in srgb, #51449b 2.67943%, #2168ae 26.71388%, #0384b2 52.46507%, #0c84a5 88.51675%);
-  --pp-frame-top: linear-gradient(to right in srgb, #7947b2 5.62500%, #a956d9 28.70000%, #636ed0 50.00000%, #0989be 69.52500%, #51449b 94.37500%);
+  --pp-frame-halo: linear-gradient(calc(90deg + var(--pp-frame-gradient-turn)) in srgb, #9732c7 5.20833%, #7548dd 26.70833%, #235fc7 51.79167%, #008acb 81.35417%, #1678c2 94.79167%);
+  --pp-frame-base: linear-gradient(calc(90deg + var(--pp-frame-gradient-turn)) in srgb, #2379aa 2.91667%, #5286cd 14.20417%, #547fd0 33.01667%, #3691c9 64.05729%, #1492c7 92.27604%, #2379aa 96.97917%);
+  --pp-frame-inner: linear-gradient(calc(90deg + var(--pp-frame-gradient-turn)) in srgb, #b16bd0 7.50000%, #ae6ad0 31.38750%, #477db5 54.42188%, #3a9ac1 92.81250%);
+  --pp-frame-left: linear-gradient(calc(180deg + var(--pp-frame-gradient-turn)) in srgb, #7947b2 2.67943%, #554aa4 28.43062%, #4355a3 57.61531%, #205d8d 88.51675%);
+  --pp-frame-right: linear-gradient(calc(180deg + var(--pp-frame-gradient-turn)) in srgb, #51449b 2.67943%, #2168ae 26.71388%, #0384b2 52.46507%, #0c84a5 88.51675%);
+  --pp-frame-top: linear-gradient(calc(90deg + var(--pp-frame-gradient-turn)) in srgb, #7947b2 5.62500%, #a956d9 28.70000%, #636ed0 50.00000%, #0989be 69.52500%, #51449b 94.37500%);
   --pp-frame-separator: linear-gradient(to right in srgb, #167fb44c 7.50000%, #167fb4 22.57917%, #167fb4b2 49.99583%, #167fb400 76.04167%);
-  --pp-frame-left-accent: linear-gradient(to bottom in srgb, #cc57f3 44.40191%, #ca58f1 55.50239%, #8e66f9 66.60287%);
-  --pp-frame-left-slashes: linear-gradient(to bottom in srgb, #4875fa 67.36842%, #4282f2 72.71770%, #008eff 77.24402%, #0a93ff 87.94258%);
-  --pp-frame-right-slashes: linear-gradient(to bottom in srgb, #be5fe3 3.06220%, #cb5cf1 10.88038%, #cc5cef 17.46411%, #9a5cec 23.63636%);
-  --pp-frame-right-accent: linear-gradient(to bottom in srgb, #7565ee 24.40191%, #4384ff 31.06220%, #008efb 37.72249%, #008afd 46.60287%);
+  --pp-frame-left-accent: linear-gradient(calc(180deg + var(--pp-frame-gradient-turn)) in srgb, #cc57f3 44.40191%, #ca58f1 55.50239%, #8e66f9 66.60287%);
+  --pp-frame-left-slashes: linear-gradient(calc(180deg + var(--pp-frame-gradient-turn)) in srgb, #4875fa 67.36842%, #4282f2 72.71770%, #008eff 77.24402%, #0a93ff 87.94258%);
+  --pp-frame-right-slashes: linear-gradient(calc(180deg + var(--pp-frame-gradient-turn)) in srgb, #be5fe3 3.06220%, #cb5cf1 10.88038%, #cc5cef 17.46411%, #9a5cec 23.63636%);
+  --pp-frame-right-accent: linear-gradient(calc(180deg + var(--pp-frame-gradient-turn)) in srgb, #7565ee 24.40191%, #4384ff 31.06220%, #008efb 37.72249%, #008afd 46.60287%);
   --pp-frame-bracket-fade: linear-gradient(to bottom in srgb, transparent 88.52%, #0000001a 88.52%, #000c 92.97%, #000 97.42%);
   --pp-frame-glow-opacity: 1;
+  --pp-frame-gradient-turn: 0deg;
+  --pp-frame-animation-duration: 8s;
 }
 /* Use a separate image element below the frame overlay; do not stretch the overlay. */
 .pp-frame-defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
@@ -37,3 +46,19 @@
 .pp-frame-layer--right-slashes { --pp-layer-mask: url(#pp4-right-slashes); --pp-layer-paint: var(--pp-frame-right-slashes-paint, var(--pp-frame-right-slashes)); }
 .pp-frame-layer--right-tab { --pp-layer-mask: url(#pp4-right-tab); --pp-layer-paint: var(--pp-frame-right-tab-paint, var(--pp-frame-right-accent)); }
 .pp-frame-layer--lower-bracket { mask-image: var(--pp-layer-mask), var(--pp-frame-bracket-fade); mask-composite: intersect; }
+
+// Static by default; JavaScript enables only observed cards. Keep directional
+// transparency (separator and lower bracket fade), masks and photos unchanged.
+@keyframes pp-frame-gradient-rotate {
+  from { --pp-frame-gradient-turn: 0deg; }
+  to { --pp-frame-gradient-turn: 360deg; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lineup--cards .pp-photo-frame--animated {
+    animation: pp-frame-gradient-rotate var(--pp-frame-animation-duration) linear infinite;
+    animation-play-state: paused;
+  }
+  .lineup--cards .pp-photo-frame--animated.pp-photo-frame--visible {
+    animation-play-state: running;
+  }
+}
