@@ -1,3 +1,5 @@
+@use "photo-frame";
+
 .lineup {
   &__poster { display: none; }
 
@@ -47,8 +49,80 @@
   @media (min-width: 768px) {
     &--has-poster {
       .lineup__poster { display: block; margin-block-end: 2rem; }
-      .lineup__artists { grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: 1rem; display: none;}
+      .lineup__artists { grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: 1rem; }
       .lineup__logo { display: none; }
     }
+  }
+}
+
+// Dedicated lineup cards only. Frame geometry comes from the supplied V4 masks:
+// viewBox 60 155 960 1045; inner rim x=132..951, y=200..1173.
+.lineup--cards {
+  .lineup__artists {
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+    gap: 1.5rem;
+    justify-items: center;
+  }
+  .lineup__artist { width: 100%; max-width: 27rem; }
+  .lineup__card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 960 / 1045;
+    container-type: inline-size;
+    text-decoration: none;
+    color: var(--color-text);
+  }
+  .lineup__card-content {
+    position: absolute;
+    inset: 4.3062% 7.1875% 2.5837% 7.5%;
+    display: grid;
+    grid-template-rows: minmax(0, 70fr) minmax(0, 30fr);
+    min-width: 0;
+  }
+  .lineup__card-photo {
+    min-height: 0;
+    overflow: hidden;
+    background-color: var(--image-placeholder, transparent);
+  }
+  .lineup__card-photo .lineup__photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: center;
+  }
+  .lineup__card-footer {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: .2rem;
+    min-height: 0;
+    padding: .35rem .35rem .2rem;
+    background: var(--color-bg);
+  }
+  .lineup__card-logo { min-height: 0; min-width: 0; }
+  .lineup__card-logo .lineup__logo {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+  .lineup__card-meta {
+    font-size: .75rem;
+    font-size: clamp(.625rem, 3.5cqi, .875rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  .lineup__card-meta .lineup__name { display: block; font-weight: 600; }
+  .lineup__card-meta p { margin: 0; }
+  .lineup__card-frame {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
   }
 }

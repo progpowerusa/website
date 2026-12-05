@@ -12,6 +12,10 @@ for (const width of [390, 1280]) {
     await expect(page.locator('.lineup__poster')).toHaveCount(0);
     await expect(page.locator('.lineup--has-poster')).toHaveCount(0);
     const expected = await destinations();
+    // Every rendered logo must be native markup; missing logo assets can fall back to text.
+    await expect(page.locator('img.lineup__logo, .lineup__logo use[href^="/assets/"], .lineup__logo use[href$=".svg"]')).toHaveCount(0);
+    const ids = await page.locator('.lineup__logo [id]').evaluateAll(nodes => nodes.map(node => node.id));
+    expect(new Set(ids).size).toBe(ids.length);
     for (const url of ['/', `/${year}/`]) {
       await page.goto(url);
       await expect(page.locator('.lineup')).toHaveCount(1);

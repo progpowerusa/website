@@ -1,0 +1,44 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read = path => readFileSync(new URL('../../'+path, import.meta.url), 'utf8');
+const masks = read('src/_includes/components/photo-frame-masks.svg');
+const overlay = read('src/_includes/components/photo-frame-overlay.njk');
+const css = read('src/assets/scss/components/_photo-frame.scss');
+const lineup = read('src/_includes/festival/lineup.njk');
+const card = read('src/_includes/festival/lineup-card.njk');
+const layout = read('src/assets/scss/components/_lineup.scss');
+const white = read('src/assets/editions/2027/artist-frame.svg');
+test('all 15 CSS layers have exactly one matching mask and overlay span', () => {
+  const ids = [...masks.matchAll(/<mask id="([^"]+)"/g)].map(m => m[1]);
+  const spans = [...overlay.matchAll(/pp-frame-layer--([\w-]+)"/g)].map(m => m[1]);
+  assert.equal(ids.length, 15);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.equal(spans.length, 15);
+  assert.deepEqual(ids.sort(), spans.map(s => 'pp4-'+s).sort());
+  for (const span of spans) assert.match(css, new RegExp(`\\.pp-frame-layer--${span}\\s*\\{[^}]*url\\(#pp4-${span}\\)`));
+  const allIds = [...masks.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(new Set(allIds).size, allIds.length);
+  for (const source of [css,masks]) for (const m of source.matchAll(/url\(#([^)]+)\)/g)) assert.ok(allIds.includes(m[1]),m[1]);
+});
+test('one shared inline mask include outside the artist loop; decorative overlay per card', () => {
+  assert.equal(lineup.match(/photo-frame-masks\.svg/g)?.length,1);
+  assert.ok(lineup.indexOf('photo-frame-masks.svg') < lineup.indexOf('{% for artist in festival.listedArtists %}'));
+  assert.match(lineup, /\{% if showLineupCards %\}\{% include "components\/photo-frame-masks.svg" %\}/);
+  assert.match(masks, /aria-hidden="true" focusable="false"/);
+  assert.match(overlay, /aria-hidden="true"/);
+  assert.match(card, /class="lineup__card pp-photo-frame" href="\{\{ artist.url \}\}"/);
+  assert.match(card, /include "components\/photo-frame-overlay.njk"/);
+  assert.doesNotMatch(card,/svgAsset|artist-frame\.svg/);
+  assert.match(layout,/pointer-events: none/);
+});
+test('white geometry, existing card sizing and photo crop retained', () => {
+  assert.match(white,/viewBox="60 155 960 1045"/);
+  assert.doesNotMatch(white,/<linearGradient|<radialGradient/);
+  assert.match(css,/aspect-ratio: 960 \/ 1045/);
+  assert.match(layout,/aspect-ratio: 960 \/ 1045/);
+  assert.match(layout,/object-fit: cover/);
+  assert.match(layout,/@use "photo-frame"/);
+  assert.match(css,/--pp-frame-glow-opacity: 1/);
+  assert.match(css,/mask-composite: intersect/);
+});

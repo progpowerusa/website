@@ -1,6 +1,6 @@
 import { optimize } from 'svgo';
 import { assetKey } from './asset-utils.js';
-import { geometry, svgRoot, stripLegacySvgDoctype, rejectUnsafeSource, removeMetadata, validateSprite, toSymbol, spriteLocation, renderSvg, escapeXml, walk } from './svg-model.js';
+import { geometry, svgRoot, stripLegacySvgDoctype, rejectUnsafeSource, removeMetadata, validateSprite, toSymbol, spriteLocation, renderSvg, escapeXml, walk, prepareInlineRoot, symbolId } from './svg-model.js';
 const plugin=(name,fn)=>({name,fn(root){fn(root);}});
 function parse(source,plugins) { source=stripLegacySvgDoctype(source); rejectUnsafeSource(source); return optimize(source,{multipass:false,plugins}).data; }
 export function makeSymbol(source,key) {
@@ -33,6 +33,13 @@ export function inlineSvg(source,options={}) {
     else if(options.label) {svg.attributes['aria-label']=String(options.label);delete svg.attributes['aria-labelledby'];delete svg.attributes['aria-hidden'];}
   })]);
 }
+// Static logos and icons: normalize Illustrator styles, validate, namespace every
+// definition and local reference, and expose actual vector nodes in the HTML.
+export function renderInlineArtwork(source,prefix,options={}) {
+  return parse(source,[plugin('inline-preflight',root=>{removeMetadata(root);validateSprite(root,{allowStyle:true,allowImage:true});}),
+    {name:'inlineStyles',params:{onlyMatchedOnce:false,removeMatchedSelectors:true}},'convertStyleToAttrs',
+    plugin('inline-artwork',root=>prepareInlineRoot(root,prefix,options))]);
+}
 export async function buildSvgLibrary(sources,emit,{lab=false,warn=console.warn}={}) {
   const records=new Map(),groups=new Map();
   for(const [key,{source,url}] of [...sources].sort(([a],[b])=>a<b?-1:a>b?1:0)) {
@@ -57,10 +64,23 @@ export async function buildSvgLibrary(sources,emit,{lab=false,warn=console.warn}
     const url=await emit(output,xml);
     for(const {record} of items)record.url=url;
   }
+  // One unique prefix per occurrence, including repeated instances of the same source.
+  // The library is recreated for every asset build; no runtime JS is involved.
+  let occurrence=0;
   function byKey(key,options={}) {
     key=assetKey(key);const record=records.get(key), item=sources.get(key);
-    if(record?.width&&record?.height) return renderSvg(record,options);
-    if(item) {
+    if(item && options.mode!=='image' && options.mode!=='sprite') {
+      try { return renderInlineArtwork(item.source,`pp-inline-${symbolId(key)}-${++occurrence}`,options); }
+      catch(error) {
+        // Do not silently substitute an external SVG when inline is requested.
+        warn(`SVG inline unavailable: ${key}: ${error.message}`);
+        if(options.fallback!==undefined)return options.decorative?'':escapeXml(options.fallback);
+        throw error;
+      }
+    }
+    // Explicit legacy modes are retained for development diagnostics/compatibility.
+    if(item && (options.mode==='image'||options.mode==='sprite')) {
+      if(record?.width&&record?.height)return renderSvg(record,options);
       let dims;try{dims=inspectSvg(item.source);}catch{dims=null;}
       if(dims)return renderSvg({...dims,imageUrl:item.url},options);
       if(options.width&&options.height)return renderSvg({width:options.width,height:options.height,imageUrl:item.url},options);
@@ -77,7 +97,7 @@ export async function buildSvgLibrary(sources,emit,{lab=false,warn=console.warn}
       // Preserve aspect ratio from the source; JSON dimensions are fallback only.
       const key=assetKey(artist.logo.path);
       if(records.get(key)?.width||sources.has(key)) {
-        try{return byKey(key,opts);}catch(error){if(sources.has(key)&&artist.logo.width&&artist.logo.height)return renderSvg({width:artist.logo.width,height:artist.logo.height,imageUrl:sources.get(key).url},opts);throw error;}
+        return byKey(key,opts);
       }
       return opts.decorative?'':escapeXml(opts.fallback);
     },

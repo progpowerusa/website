@@ -1,6 +1,6 @@
 import { readdirSync, statSync, readFileSync } from 'node:fs';
 import { optimize } from 'svgo';
-import { inspectSvg, inlineSvg } from '../../config/core/svg-assets.js';
+import { inspectSvg, inlineSvg, renderInlineArtwork } from '../../config/core/svg-assets.js';
 import { linkLineupTree } from '../../config/festival/lineup-links.js';
 import festivalContent from './festivalContent.js';
 
@@ -35,7 +35,17 @@ export default function lineupPosters() {
       } catch (error) {
         // Keep the existing static poster and HTML artist list usable if a
         // future Figma export has an unsupported structure.
-        console.warn(`Lineup ${entry.name}: linked poster unavailable (${error.message}); using static poster and HTML links`);
+        console.warn(`Lineup ${entry.name}: linked poster unavailable (${error.message}); using inline static poster and HTML links`);
+      }
+    }
+    if (!poster.markup) {
+      try {
+        poster.staticMarkup = renderInlineArtwork(source, `pp-static-poster-${entry.name}`, {
+          className: 'lineup__poster-image', label: `${entry.name} festival lineup poster`,
+        });
+      } catch (error) {
+        console.warn(`Lineup ${entry.name}: inline poster unavailable (${error.message}); using HTML artist list only`);
+        continue;
       }
     }
     posters[entry.name] = poster;

@@ -40,12 +40,12 @@ test('published data renders indexable canonical pages and sitemap in a disposab
     assert.match(profile,/canonical" href="https:\/\/progpowerusa\.com\/2027\/bands\/smoke-aurora\/"/);
     assert.ok(schema(profile).some(x=>x['@type']==='MusicGroup'));
     const lineup=read(base+'2027/lineup/index.html');
-    const logo=profile.match(/<svg class="band__logo"[^>]*aria-hidden="true"[^>]*><use href="([^"]+)"[^>]*\/><\/svg>/);
-    assert.ok(logo,'Artist detail must render a decorative sprite-backed SVG');
-    assert.match(logo[1],/^\/assets\/build\/editions\/2027\/sprites\/artists\.[a-f0-9]{16}\.svg#s-[a-f0-9]{20}$/);
-    assert.ok(lineup.includes(`href="${logo[1]}"`),'Lineup and artist detail must share the same sprite and symbol');
-    const [spriteUrl,symbol]=logo[1].split('#');
-    assert.ok(read(base+spriteUrl.slice(1)).includes(`id="${symbol}"`));
+    const logo=profile.match(/<svg\b[^>]*class="band__logo"[^>]*>[\s\S]*?<\/svg>/)?.[0];
+    const listLogo=lineup.match(/<svg\b[^>]*class="lineup__logo"[^>]*>[\s\S]*?<\/svg>/)?.[0];
+    for (const markup of [logo,listLogo]) {
+      assert.ok(markup,'Profile and lineup must contain actual inline artist artwork');
+      assert.match(markup,/aria-hidden="true"/);assert.match(markup,/<path\b/);assert.doesNotMatch(markup,/<use[^>]*href="\/assets\//);
+    }
     assert.doesNotMatch(profile,/<img class="band__logo"/);
     assert.match(profile,/<h1>Demo Aurora<\/h1>/);
     assert.match(profile,/<img[^>]*src="https:\/\/res\.cloudinary\.com\/example\/image\/upload\/[^"]*\/v1234567890\/2027\/bands\/smoke-aurora\/promo"[^>]*srcset="[^"]+"[^>]*alt="Smoke Aurora promotional photograph"/);

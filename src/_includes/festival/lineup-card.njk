@@ -1,0 +1,22 @@
+{% from "components/svg.njk" import artistLogo %}
+<a class="lineup__card pp-photo-frame" href="{{ artist.url }}" aria-label="{{ artist.name }}">
+  <div class="lineup__card-content">
+    <div class="lineup__card-photo">
+      {% if settings.features.cloudinary and cloudinary.cloudName and artist.image %}
+        {% set photoWidth = 640 if artist.image.width > 640 else artist.image.width %}
+        {% set photoHeight = (artist.image.height * photoWidth / artist.image.width) | round %}
+        {% if photoHeight < 1 %}{% set photoHeight = 1 %}{% endif %}
+        {% cloudinaryImage artist.image.id, artist.image.alt, { preset: 'thumbnail', width: photoWidth, height: photoHeight, sizes: '(min-width: 960px) 360px, (min-width: 640px) 50vw, 100vw', fit: artist.image.fit, version: artist.image.version, className: 'lineup__photo' } %}
+      {% endif %}
+    </div>
+    <div class="lineup__card-footer">
+      <div class="lineup__card-logo">{{ artistLogo(artist, { className: 'lineup__logo', decorative: true }) }}</div>
+      <div class="lineup__card-meta">
+        <span class="lineup__name">{{ artist.name }}</span>
+        {% if artist.fixture %}<small> (local fixture)</small>{% endif %}
+        <p>{{ artist.country }}{% if artist.genres.length %} · {{ artist.genres | join(', ') }}{% endif %}</p>
+      </div>
+    </div>
+  </div>
+  {% include "components/photo-frame-overlay.njk" %}
+</a>

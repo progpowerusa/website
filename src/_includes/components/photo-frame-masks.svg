@@ -1,0 +1,51 @@
+<svg class="pp-frame-defs" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false">
+<defs>
+<filter id="pp4-glow" filterUnits="userSpaceOnUse" x="60" y="155" width="960" height="1045"><feGaussianBlur stdDeviation="8"/></filter>
+<filter id="pp4-tight-glow" filterUnits="userSpaceOnUse" x="60" y="155" width="960" height="1045"><feGaussianBlur stdDeviation="3"/></filter>
+  <mask id="pp4-halo-outer" maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox" x="0" y="0" width="1" height="1" style="mask-type:alpha">
+    <g transform="scale(0.00104166666666667 0.000956937799043062) translate(-60 -155)"><path d="M114 1080V183H966V1080" fill="none" stroke="white" stroke-width="18" filter="url(#pp4-glow)"/></g>
+  </mask>
+  <mask id="pp4-halo-inner" maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox" x="0" y="0" width="1" height="1" style="mask-type:alpha">
+    <g transform="scale(0.00104166666666667 0.000956937799043062) translate(-60 -155)"><path d="M132 1080V200H951V1080" fill="none" stroke="white" stroke-width="10" filter="url(#pp4-glow)"/></g>
+  </mask>
+  <mask id="pp4-halo-base" maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox" x="0" y="0" width="1" height="1" style="mask-type:alpha">
+    <g transform="scale(0.00104166666666667 0.000956937799043062) translate(-60 -155)"><path d="M132 1162V1173H951V1162" fill="none" stroke="white" stroke-width="10" filter="url(#pp4-glow)"/></g>
+  </mask>
+  <mask id="pp4-halo-tight" maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox" x="0" y="0" width="1" height="1" style="mask-type:alpha">
+    <g transform="scale(0.00104166666666667 0.000956937799043062) translate(-60 -155)"><path d="M132 200H951V1080 M132 200V1080" fill="none" stroke="white" stroke-width="3" filter="url(#pp4-tight-glow)"/></g>
+  </mask>
+  <mask id="pp4-rim-left" maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox" x="0" y="0" width="1" height="1" style="mask-type:alpha">
+    <g transform="scale(0.00104166666666667 0.000956937799043062) translate(-60 -155)"><path d="M114 1080V183" fill="none" stroke="white" stroke-width="8"/></g>
+  </mask>
+  <mask id="pp4-rim-right" maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox" x="0" y="0" width="1" height="1" style="mask-type:alpha">
+    <g transform="scale(0.00104166666666667 0.000956937799043062) translate(-60 -155)"><path d="M966 183V1080" fill="none" stroke="white" stroke-width="8"/></g>
+  </mask>
+  <mask id="pp4-rim-top" maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox" x="0" y="0" width="1" height="1" style="mask-type:alpha">
+    <g transform="scale(0.00104166666666667 0.000956937799043062) translate(-60 -155)"><path d="M110 183H970" fill="none" stroke="white" stroke-width="8"/></g>
+  </mask>
+  <mask id="pp4-inset" maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox" x="0" y="0" width="1" height="1" style="mask-type:alpha">
+    <g transform="scale(0.00104166666666667 0.000956937799043062) translate(-60 -155)"><path d="M132 1173V200H951V1173" fill="none" stroke="white" stroke-width="2"/></g>
+  </mask>
+  <mask id="pp4-separator" maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox" x="0" y="0" width="1" height="1" style="mask-type:alpha">
+    <g transform="scale(0.00104166666666667 0.000956937799043062) translate(-60 -155)"><path d="M132 1067H790" fill="none" stroke="white" stroke-width="2"/></g>
+  </mask>
+  <mask id="pp4-inset-base" maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox" x="0" y="0" width="1" height="1" style="mask-type:alpha">
+    <g transform="scale(0.00104166666666667 0.000956937799043062) translate(-60 -155)"><path d="M132 1173H951" fill="none" stroke="white" stroke-width="2"/></g>
+  </mask>
+  <mask id="pp4-lower-bracket" maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox" x="0" y="0" width="1" height="1" style="mask-type:alpha">
+    <g transform="scale(0.00104166666666667 0.000956937799043062) translate(-60 -155)"><path d="M88 1080V1173H991V1080" fill="none" stroke="white" stroke-width="2"/></g>
+  </mask>
+  <mask id="pp4-left-tab" maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox" x="0" y="0" width="1" height="1" style="mask-type:alpha">
+    <g transform="scale(0.00104166666666667 0.000956937799043062) translate(-60 -155)"><path d="M90 619L99 628V851L78 830V764L90 751Z" fill="white"/></g>
+  </mask>
+  <mask id="pp4-left-slashes" maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox" x="0" y="0" width="1" height="1" style="mask-type:alpha">
+    <g transform="scale(0.00104166666666667 0.000956937799043062) translate(-60 -155)"><path d="M78 859L99 880V889L78 868Z M78 896L99 917V926L78 905Z M78 933L99 954V963L78 942Z M78 970L99 991V1000L78 979Z M78 1007L99 1028V1037L78 1016Z M78 1044L99 1065V1074L78 1053Z" fill="white"/></g>
+  </mask>
+  <mask id="pp4-right-slashes" maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox" x="0" y="0" width="1" height="1" style="mask-type:alpha">
+    <g transform="scale(0.00104166666666667 0.000956937799043062) translate(-60 -155)"><path d="M980 187L1001 208V216L980 195Z M980 224L1001 245V253L980 232Z M980 261L1001 282V290L980 269Z M980 298L1001 319V327L980 306Z M980 335L1001 356V364L980 343Z M980 372L1001 393V401L980 380Z" fill="white"/></g>
+  </mask>
+  <mask id="pp4-right-tab" maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox" x="0" y="0" width="1" height="1" style="mask-type:alpha">
+    <g transform="scale(0.00104166666666667 0.000956937799043062) translate(-60 -155)"><path d="M980 410L1001 431V493L989 505V642L980 633Z" fill="white"/></g>
+  </mask>
+</defs>
+</svg>

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { geometry, spriteLocation, symbolId, toSymbol, validateSprite, renderSvg, rejectUnsafeSource, stripLegacySvgDoctype, removeMetadata } from '../../config/core/svg-model.js';
+import { geometry, spriteLocation, symbolId, toSymbol, validateSprite, renderSvg, rejectUnsafeSource, stripLegacySvgDoctype, removeMetadata, prepareInlineRoot } from '../../config/core/svg-model.js';
 import { localReference } from '../../config/core/performance.js';
 const e=(name,attributes={},children=[])=>({type:'element',name,attributes,children});
 const root=(attributes,children=[])=>({type:'root',children:[e('svg',attributes,children)]});
@@ -44,4 +44,20 @@ test('rendering preserves viewBox origin, scales proportionally, escapes markup 
   assert.throws(()=>renderSvg(r,{width:'20" onclick="x'}));
   assert.throws(()=>renderSvg(r,{decorative:false}));
   assert.equal(localReference(r.url+'#symbol','index.html'),'assets/build/a.svg');
+});
+
+test('static inline root preserves geometry and namespaces IDs including Figma group names',()=>{
+  const make=prefix=>{const tree=root({viewBox:'-10 -5 100 50',class:'source-logo',fill:'currentColor'},[e('defs',{},[e('linearGradient',{id:'paint'}),e('clipPath',{id:'clip'})]),e('g',{id:'Logo - Band',tabindex:'0',fill:'url(#paint)','clip-path':'url(#clip)'},[e('use',{href:'#clip'})])]);prepareInlineRoot(tree,prefix,{className:'lineup__logo',width:200,decorative:true});return tree.children[0];};
+  const a=make('pp-one'),b=make('pp-two');
+  assert.equal(a.attributes.viewBox,'-10 -5 100 50');assert.equal(a.attributes.width,'200');assert.equal(a.attributes.height,'100');assert.equal(a.attributes.class,'lineup__logo source-logo');assert.equal(a.attributes.fill,'currentColor');assert.equal(a.attributes['aria-hidden'],'true');
+  const [defs,g]=a.children;assert.equal(g.attributes.tabindex,undefined);assert.equal(g.attributes.fill,`url(#${defs.children[0].attributes.id})`);assert.equal(g.children[0].attributes.href,'#'+defs.children[1].attributes.id);assert.notEqual(g.attributes.id,b.children[1].attributes.id);
+});
+test('static inline root exposes accessible label and refuses unresolved or unsafe references',()=>{
+  const t=root({width:'100',height:'50',role:'presentation'},[e('path',{d:'M0 0'})]);prepareInlineRoot(t,'p',{label:'A & B'});assert.equal(t.children[0].attributes.role,'img');assert.equal(t.children[0].attributes['aria-label'],'A & B');
+  for(const child of [e('use',{href:'#missing'}),e('script'),e('a',{href:'/x'}),e('image',{href:'javascript:alert(1)'}),e('style')])assert.throws(()=>prepareInlineRoot(root({viewBox:'0 0 10 10'},[child]),'p'));
+});
+test('static inline raster references are retained without treating them as fragment IDs',()=>{
+  for(const href of ['https://example.com/art.png','data:image/png;base64,AAAA']) {
+    const t=root({viewBox:'0 0 10 10'},[e('image',{href,width:'10',height:'10'})]);prepareInlineRoot(t,'p');assert.equal(t.children[0].children[0].attributes.href,href);
+  }
 });

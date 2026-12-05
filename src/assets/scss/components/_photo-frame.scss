@@ -1,0 +1,39 @@
+/* V4: all chromatic paint is CSS. Load the mask definitions once per page. */
+.pp-photo-frame {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 960 / 1045;
+  --pp-frame-halo: linear-gradient(to right in srgb, #9732c7 5.20833%, #7548dd 26.70833%, #235fc7 51.79167%, #008acb 81.35417%, #1678c2 94.79167%);
+  --pp-frame-base: linear-gradient(to right in srgb, #2379aa 2.91667%, #5286cd 14.20417%, #547fd0 33.01667%, #3691c9 64.05729%, #1492c7 92.27604%, #2379aa 96.97917%);
+  --pp-frame-inner: linear-gradient(to right in srgb, #b16bd0 7.50000%, #ae6ad0 31.38750%, #477db5 54.42188%, #3a9ac1 92.81250%);
+  --pp-frame-left: linear-gradient(to bottom in srgb, #7947b2 2.67943%, #554aa4 28.43062%, #4355a3 57.61531%, #205d8d 88.51675%);
+  --pp-frame-right: linear-gradient(to bottom in srgb, #51449b 2.67943%, #2168ae 26.71388%, #0384b2 52.46507%, #0c84a5 88.51675%);
+  --pp-frame-top: linear-gradient(to right in srgb, #7947b2 5.62500%, #a956d9 28.70000%, #636ed0 50.00000%, #0989be 69.52500%, #51449b 94.37500%);
+  --pp-frame-separator: linear-gradient(to right in srgb, #167fb44c 7.50000%, #167fb4 22.57917%, #167fb4b2 49.99583%, #167fb400 76.04167%);
+  --pp-frame-left-accent: linear-gradient(to bottom in srgb, #cc57f3 44.40191%, #ca58f1 55.50239%, #8e66f9 66.60287%);
+  --pp-frame-left-slashes: linear-gradient(to bottom in srgb, #4875fa 67.36842%, #4282f2 72.71770%, #008eff 77.24402%, #0a93ff 87.94258%);
+  --pp-frame-right-slashes: linear-gradient(to bottom in srgb, #be5fe3 3.06220%, #cb5cf1 10.88038%, #cc5cef 17.46411%, #9a5cec 23.63636%);
+  --pp-frame-right-accent: linear-gradient(to bottom in srgb, #7565ee 24.40191%, #4384ff 31.06220%, #008efb 37.72249%, #008afd 46.60287%);
+  --pp-frame-bracket-fade: linear-gradient(to bottom in srgb, transparent 88.52%, #0000001a 88.52%, #000c 92.97%, #000 97.42%);
+  --pp-frame-glow-opacity: 1;
+}
+/* Use a separate image element below the frame overlay; do not stretch the overlay. */
+.pp-frame-defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+.pp-frame-overlay { position: absolute; inset: 0; pointer-events: none; }
+.pp-frame-layer { position: absolute; inset: 0; background: var(--pp-layer-paint); mask-image: var(--pp-layer-mask); mask-mode: alpha; mask-repeat: no-repeat; mask-size: 100% 100%; }
+.pp-frame-layer--halo-outer { --pp-layer-mask: url(#pp4-halo-outer); --pp-layer-paint: var(--pp-frame-halo-outer-paint, var(--pp-frame-halo)); opacity: calc(.53 * var(--pp-frame-glow-opacity)); }
+.pp-frame-layer--halo-inner { --pp-layer-mask: url(#pp4-halo-inner); --pp-layer-paint: var(--pp-frame-halo-inner-paint, var(--pp-frame-halo)); opacity: calc(.52 * var(--pp-frame-glow-opacity)); }
+.pp-frame-layer--halo-base { --pp-layer-mask: url(#pp4-halo-base); --pp-layer-paint: var(--pp-frame-halo-base-paint, var(--pp-frame-base)); opacity: calc(.8 * var(--pp-frame-glow-opacity)); }
+.pp-frame-layer--halo-tight { --pp-layer-mask: url(#pp4-halo-tight); --pp-layer-paint: var(--pp-frame-halo-tight-paint, var(--pp-frame-inner)); opacity: calc(.48 * var(--pp-frame-glow-opacity)); }
+.pp-frame-layer--rim-left { --pp-layer-mask: url(#pp4-rim-left); --pp-layer-paint: var(--pp-frame-rim-left-paint, var(--pp-frame-left)); }
+.pp-frame-layer--rim-right { --pp-layer-mask: url(#pp4-rim-right); --pp-layer-paint: var(--pp-frame-rim-right-paint, var(--pp-frame-right)); }
+.pp-frame-layer--rim-top { --pp-layer-mask: url(#pp4-rim-top); --pp-layer-paint: var(--pp-frame-rim-top-paint, var(--pp-frame-top)); }
+.pp-frame-layer--inset { --pp-layer-mask: url(#pp4-inset); --pp-layer-paint: var(--pp-frame-inset-paint, var(--pp-frame-inner)); }
+.pp-frame-layer--separator { --pp-layer-mask: url(#pp4-separator); --pp-layer-paint: var(--pp-frame-separator-paint, var(--pp-frame-separator)); }
+.pp-frame-layer--inset-base { --pp-layer-mask: url(#pp4-inset-base); --pp-layer-paint: var(--pp-frame-inset-base-paint, var(--pp-frame-base)); }
+.pp-frame-layer--lower-bracket { --pp-layer-mask: url(#pp4-lower-bracket); --pp-layer-paint: var(--pp-frame-lower-bracket-paint, var(--pp-frame-base)); }
+.pp-frame-layer--left-tab { --pp-layer-mask: url(#pp4-left-tab); --pp-layer-paint: var(--pp-frame-left-tab-paint, var(--pp-frame-left-accent)); }
+.pp-frame-layer--left-slashes { --pp-layer-mask: url(#pp4-left-slashes); --pp-layer-paint: var(--pp-frame-left-slashes-paint, var(--pp-frame-left-slashes)); }
+.pp-frame-layer--right-slashes { --pp-layer-mask: url(#pp4-right-slashes); --pp-layer-paint: var(--pp-frame-right-slashes-paint, var(--pp-frame-right-slashes)); }
+.pp-frame-layer--right-tab { --pp-layer-mask: url(#pp4-right-tab); --pp-layer-paint: var(--pp-frame-right-tab-paint, var(--pp-frame-right-accent)); }
+.pp-frame-layer--lower-bracket { mask-image: var(--pp-layer-mask), var(--pp-frame-bracket-fade); mask-composite: intersect; }

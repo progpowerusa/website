@@ -46,14 +46,16 @@ export function rejectUnsafeSource(source) {
   if(/<!\s*(?:DOCTYPE|ENTITY)\b/i.test(source)) throw new Error('DOCTYPE and entity declarations are not supported');
 }
 // Static artwork only. Validate before SVGO CSS inlining and again after it.
-export function validateSprite(root,{allowStyle=false}={}) {
+export function validateSprite(root,{allowStyle=false,allowImage=false}={}) {
   const svg=svgRoot(root);
   walk(svg,node=>{
-    if(!(allowed.has(node.name)||(allowStyle&&node.name==='style')||node.name==='metadata')) throw new Error(`Unsupported sprite element <${node.name}>; use inline or image mode`);
+    if(!(allowed.has(node.name)||(allowStyle&&node.name==='style')||(allowImage&&node.name==='image')||node.name==='metadata')) throw new Error(`Unsupported sprite element <${node.name}>; use inline or image mode`);
     if(node.name==='style') for(const child of childrenOf(node)) if(child.value) checkCss(child.value);
     for(const [key,value] of Object.entries(node.attributes||{})) {
       if(/^on/i.test(key)) throw new Error(`Event handler ${key} is not allowed in a sprite`);
-      if(/^(?:href|xlink:href)$/i.test(key)&&!/^#[^\s]+$/.test(value)) throw new Error('Only local fragment references are supported in sprites');
+      if(/^(?:href|xlink:href)$/i.test(key)&&!/^#[^\s]+$/.test(value)) {
+        if(!(allowImage&&node.name==='image'&&/^(?:https?:\/\/[^\s]+|data:image\/(?:png|jpeg|gif|webp|avif);base64,[a-z0-9+/=]+)$/i.test(value))) throw new Error('Only local fragment references or supported raster images are allowed');
+      }
       if(key==='xml:base'||key==='src') throw new Error(`Unsupported sprite attribute ${key}`);
       if(key==='style'||/url\s*\(/i.test(value)) checkCss(value);
     }
@@ -65,15 +67,17 @@ export function removeMetadata(node) {
   for(const c of node.children) removeMetadata(c);
   if(node.type==='element') for(const key of Object.keys(node.attributes||{})) if(/^(?:xmlns:(?:sodipodi|inkscape|adobe|i|a)|(?:sodipodi|inkscape|adobe|i|a):)/.test(key)) delete node.attributes[key];
 }
-export function namespaceIds(svg,prefix) {
+export function namespaceIds(svg,prefix,{allowWhitespaceIds=false,allowImage=false}={}) {
   const ids=new Map();
-  walk(svg,node=>{const id=node.attributes?.id;if(id!=null){if(!id||/\s/.test(id)||ids.has(id))throw new Error(`Invalid or duplicate SVG ID: ${id}`);ids.set(id,`${prefix}-${ids.size+1}`);}});
+  walk(svg,node=>{const id=node.attributes?.id;if(id!=null){if(!id||(!allowWhitespaceIds&&/\s/.test(id))||ids.has(id))throw new Error(`Invalid or duplicate SVG ID: ${id}`);ids.set(id,`${prefix}-${ids.size+1}`);}});
   const ref=id=>{if(!ids.has(id)) throw new Error(`Unresolved SVG fragment #${id}`);return ids.get(id);};
   walk(svg,node=>{
     for(const [key,val] of Object.entries(node.attributes||{})) {
       let value=val;
       if(key==='id') value=ref(val);
-      else if(/^(?:href|xlink:href)$/i.test(key)) value='#'+ref(val.slice(1));
+      else if(/^(?:href|xlink:href)$/i.test(key)) {
+        if(!(allowImage&&node.name==='image'&&!val.startsWith('#'))) value='#'+ref(val.slice(1));
+      }
       else if(['aria-labelledby','aria-describedby'].includes(key)) value=val.trim().split(/\s+/).map(ref).join(' ');
       else if(/url\s*\(/i.test(val)) value=val.replace(cssUrls,(_m,_q,target)=>`url(#${ref(target.slice(1))})`);
       node.attributes[key]=value;
@@ -110,4 +114,28 @@ export function renderSvg(record, options={}) {
   }
   if(!record.imageUrl) return decorative?'':escapeXml(label);
   return `<img${cls?` class="${cls}"`:''} src="${escapeXml(record.imageUrl)}" ${size} alt="${decorative?'':escapeXml(label)}">`;
+}
+
+// Default static inline artwork: no external sprite dependency, no duplicate IDs.
+export function prepareInlineRoot(root,prefix,options={}) {
+  const svg=svgRoot(root), dims=geometry(svg.attributes);
+  validateSprite(root,{allowImage:true});
+  namespaceIds(svg,prefix,{allowWhitespaceIds:true,allowImage:true});
+  const attrs=svg.attributes;
+  const label=options.label??'', decorative=options.decorative??!label;
+  if(!decorative&&!String(label).trim())throw new Error('Non-decorative SVG needs a label');
+  let w=positive(options.width),h=positive(options.height);
+  if((options.width!=null&&!w)||(options.height!=null&&!h))throw new Error('Invalid SVG render dimensions');
+  if(w&&!h)h=w*dims.height/dims.width;
+  if(h&&!w)w=h*dims.width/dims.height;
+  attrs.viewBox=dims.viewBox;attrs.width=String(w??dims.width);attrs.height=String(h??dims.height);
+  if(options.className)attrs.class=[options.className,attrs.class].filter(Boolean).join(' ');
+  attrs.xmlns??='http://www.w3.org/2000/svg';
+  walk(svg,node=>{delete node.attributes.tabindex;delete node.attributes.focusable;});
+  attrs.focusable='false';
+  delete attrs['aria-labelledby'];delete attrs['aria-describedby'];delete attrs['aria-label'];delete attrs['aria-hidden'];delete attrs.role;
+  if(decorative)attrs['aria-hidden']='true';
+  else {attrs.role='img';attrs['aria-label']=String(label);}
+  root.children=[svg];
+  return dims;
 }

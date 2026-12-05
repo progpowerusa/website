@@ -4,32 +4,35 @@
 {% set festival = festivalContent.byYear[lineupYear] %}
 {% set poster = false %}
 {% if showLineupPoster %}{% set poster = lineupPosters[lineupYear] %}{% endif %}
-<div class="lineup{% if poster %} lineup--has-poster{% endif %}">
+<div class="lineup{% if poster %} lineup--has-poster{% endif %}{% if showLineupCards %} lineup--cards{% endif %}">
   {% if poster.markup %}
   <div class="lineup__poster">
     <p><a href="#lineup-artists-{{ lineupYear }}">View lineup as a text list</a></p>
     {{ poster.markup | safe }}
   </div>
-  {% elif poster %}
-  <picture class="lineup__poster">
-    <source media="(min-width: 768px)" srcset="{{ poster.path | assetUrl }}"{% if poster.width and poster.height %} width="{{ poster.width }}" height="{{ poster.height }}"{% endif %}>
-    {# No desktop artwork request on mobile. The artist links below remain accessible. #}
-    <img class="lineup__poster-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="{{ lineupYear }} festival lineup poster" decoding="async">
-  </picture>
+  {% elif poster.staticMarkup %}
+  <div class="lineup__poster">
+    {{ poster.staticMarkup | safe }}
+  </div>
   {% endif %}
   {% if festival.listedArtists.length %}
+  {% if showLineupCards %}{% include "components/photo-frame-masks.svg" %}{% endif %}
   <ul class="lineup__artists" id="lineup-artists-{{ lineupYear }}" aria-label="Artists" tabindex="-1">
     {% for artist in festival.listedArtists %}
     <li class="lineup__artist" data-artist-id="{{ artist.id }}">
-      {% if not showLineupPoster and settings.features.cloudinary and cloudinary.cloudName and artist.image %}
-        {% set photoWidth = 640 if artist.image.width > 640 else artist.image.width %}
-        {% set photoHeight = (artist.image.height * photoWidth / artist.image.width) | round %}
-        {% if photoHeight < 1 %}{% set photoHeight = 1 %}{% endif %}
-        {% cloudinaryImage artist.image.id, artist.image.alt, { preset: 'thumbnail', width: photoWidth, height: photoHeight, sizes: '(min-width: 640px) 640px, 100vw', fit: artist.image.fit, version: artist.image.version, className: 'lineup__photo' } %}
+      {% if showLineupCards %}
+        {% include "festival/lineup-card.njk" %}
+      {% else %}
+        {% if not showLineupPoster and settings.features.cloudinary and cloudinary.cloudName and artist.image %}
+          {% set photoWidth = 640 if artist.image.width > 640 else artist.image.width %}
+          {% set photoHeight = (artist.image.height * photoWidth / artist.image.width) | round %}
+          {% if photoHeight < 1 %}{% set photoHeight = 1 %}{% endif %}
+          {% cloudinaryImage artist.image.id, artist.image.alt, { preset: 'thumbnail', width: photoWidth, height: photoHeight, sizes: '(min-width: 640px) 640px, 100vw', fit: artist.image.fit, version: artist.image.version, className: 'lineup__photo' } %}
+        {% endif %}
+        <a href="{{ artist.url }}">{{ artistLogo(artist, { className: "lineup__logo", decorative: true }) }}<span class="lineup__name">{{ artist.name }}</span></a>
+        {% if artist.fixture %}<small> (local fixture)</small>{% endif %}
+        <p>{{ artist.country }}{% if artist.genres.length %} · {{ artist.genres | join(', ') }}{% endif %}</p>
       {% endif %}
-      <a href="{{ artist.url }}">{{ artistLogo(artist, { className: "lineup__logo", decorative: true }) }}<span class="lineup__name">{{ artist.name }}</span></a>
-      {% if artist.fixture %}<small> (local fixture)</small>{% endif %}
-      <p>{{ artist.country }}{% if artist.genres.length %} · {{ artist.genres | join(', ') }}{% endif %}</p>
     </li>
     {% endfor %}
   </ul>

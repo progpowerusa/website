@@ -28,6 +28,6 @@ description: Local inventory of reusable SVG symbols, source artwork and renderi
 {% if not records.length %}<p>No SVGs registered yet.</p>{% endif %}
 <style>.svg-library__preview{display:block;max-width:100%;height:auto}</style>
 <h2>Rendering modes (local fixture)</h2>
-<div id="sprite-mode">{{ svgAsset('svg/lab/sprite-fixture.svg',{label:'Sprite fixture',width:100}) }}</div>
+<div id="sprite-mode">{{ svgAsset('svg/lab/sprite-fixture.svg',{label:'Sprite fixture',width:100,mode:'sprite'}) }}</div>
 <div id="inline-mode">{{ svgInline('svg/lab/sprite-fixture.svg',{label:'Inline fixture',className:'svg-library__preview'}) }}</div>
 <div id="image-mode">{{ svgImage('svg/lab/sprite-fixture.svg',{label:'Image fixture',width:100}) }}</div>
