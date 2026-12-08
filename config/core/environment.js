@@ -4,6 +4,10 @@ export function labEnabled(env = process.env) {
 export function testMode(env = process.env) {
   return labEnabled(env) && env.FRAMEWORK_MODE === 'test';
 }
+// These local-only visual and diagnostic pages do not require fictional content.
+export const componentSandboxDirectories = Object.freeze([
+  "components", "svg", "svg-library", "images", "transitions", "editions", "seo", "content"
+]);
 // The reusable component sandbox is available without enabling fictional content.
 export function componentSandboxEnabled(env = process.env) {
   return !env.NETLIFY && !env.CONTEXT && ['preview', 'local', 'test'].includes(env.FRAMEWORK_MODE);

@@ -108,6 +108,9 @@
     max-width: 100%;
     margin: 0;
   }
+  .lineup__card-logo svg path {
+      fill: #cdebff;
+  }
   .lineup__card-meta {
     font-size: .75rem;
     font-size: clamp(.625rem, 3.5cqi, .875rem);

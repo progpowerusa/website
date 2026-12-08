@@ -1,9 +1,10 @@
 ---
 layout: layouts/page.njk
-title: Festival content test lab
+title: Festival content diagnostics
 description: Local-only festival content diagnostics.
+componentSandbox: true
 ---
-<p>All demo records are fictional. The production data files in <code>content/</code> start empty.</p>
+{% if settings.labEnabled %}<p>Lab mode includes fictional fixture records.</p>{% else %}<p>Normal development mode displays published content from <code>content/</code>. Fictional fixtures are disabled.</p>{% endif %}
 {% for e in settings.editions %}
 {% set festival = festivalContent.byYear[e.year] %}
 <section class="content-lab__edition">
@@ -16,4 +17,5 @@ description: Local-only festival content diagnostics.
 {% endfor %}
 <h2>Publication tests</h2>
 <ul>{% for entry in festivalContent.profiles %}{% if entry.draft or entry.unlisted %}<li><a href="{{ entry.url }}">{{ entry.name }} ({{ entry.status }})</a></li>{% endif %}{% endfor %}{% for entry in festivalContent.articles %}{% if entry.draft or entry.unlisted %}<li><a href="{{ entry.url }}">{{ entry.title }} ({{ entry.status }})</a></li>{% endif %}{% endfor %}</ul>
-<p><a href="/dev/">Test lab</a></p>
+<p><a href="/dev/components/">Components</a></p>
+{% if settings.labEnabled %}<p><a href="/dev/">Test lab</a></p>{% endif %}

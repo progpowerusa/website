@@ -6,21 +6,23 @@ import publishing from './config/core/publishing.js';
 import { navigationFor, redirectsFor, editionBreadcrumbs } from './config/festival/navigation.js';
 import { loadNavigation, navigationEnabled } from './config/festival/navigation-visibility.js';
 import { readdirSync } from 'node:fs';
-import { labEnabled, componentSandboxEnabled } from './config/core/environment.js';
+import { componentSandboxDirectories, componentSandboxEnabled } from './config/core/environment.js';
 import settings from './src/_data/settings.js';
 export default function (config) {
   const registered = settings(); // fail early on invalid configuration
-  const assetUrl = registerAssets(config, registered.labEnabled, { enabled: registered.features.viewTransitions, duration: registered.transitions.duration });
+  const sandboxEnabled = componentSandboxEnabled();
+  // Visual fixture assets are safe in ordinary dev; festival fixtures remain lab-only.
+  const assetUrl = registerAssets(config, sandboxEnabled, { enabled: registered.features.viewTransitions, duration: registered.transitions.duration });
   collections(config); filters(config); shortcodes(config, assetUrl);
   publishing(config, data => {
     if (data.edition && !registered.editions.some(e => e.year === data.edition.year)) throw new Error(`Unregistered edition: ${data.edition.year}`);
   });
   if (!registered.labEnabled) {
-    if (!componentSandboxEnabled()) config.ignores.add('src/dev/**');
+    if (!sandboxEnabled) config.ignores.add('src/dev/**');
     else {
-      // Keep only the real component sandbox and its inherited directory data.
+      // Keep the explicitly allowed component test beds and inherited directory data.
       for (const entry of readdirSync(new URL('./src/dev/', import.meta.url), {withFileTypes:true})) {
-        if (entry.name === 'components' || entry.name === 'dev.11tydata.js') continue;
+        if ((entry.isDirectory() && componentSandboxDirectories.includes(entry.name)) || entry.name === 'dev.11tydata.js') continue;
         config.ignores.add(`src/dev/${entry.name}${entry.isDirectory() ? '/**' : ''}`);
       }
     }
@@ -39,6 +41,9 @@ export default function (config) {
   config.setNunjucksEnvironmentOptions({ autoescape:true });
   // SCSS, JS source and fingerprinted SVGs are compiled, not copied wholesale.
   config.addPassthroughCopy({'src/assets/static':'assets/static','src/assets/fonts':'assets/fonts'});
-  if (labEnabled()) config.addPassthroughCopy({'test/fixtures/images':'dev/fixtures'});
+  if (sandboxEnabled) {
+    config.addPassthroughCopy({'test/fixtures/images':'dev/fixtures'});
+    config.addWatchTarget('./test/fixtures/images/');
+  }
   return { dir:{input:'src',output:'public',includes:'_includes',data:'_data'},templateFormats:['md','njk','html'],markdownTemplateEngine:'njk',htmlTemplateEngine:'njk' };
 }
