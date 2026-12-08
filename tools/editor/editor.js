@@ -5,7 +5,7 @@ const $=id=>document.getElementById(id);
 let orderDraft=null,dragged=null;
 let state,year,selected=null,creating=false,dirty=false,busy=false,autoId=true,autoSlug=true;
 const form=$('form');
-const fields=['name','artistId','slug','country','genres','description','biography','logoPath','logoWidth','logoHeight','photoId','photoAlt','photoWidth','photoHeight','photoFit','photoVersion','billingOrder','status'];
+const fields=['name','artistId','slug','country','genres','description','biography','logoPath','logoWidth','logoHeight','photoId','photoAlt','photoWidth','photoHeight','photoFit','photoVersion','photoPlaceholder','billingOrder','status'];
 const val=id=>$(id).value.trim();
 const annual=()=>state.records[year];
 const editable=()=>state.editions.find(e=>e.year===year)?.editable;
@@ -75,8 +75,8 @@ function cancelLogoLookup(){clearTimeout(logoTimer);logoTimer=undefined;logoRequ
 function resetMedia(){cancelPhotoLookup();autoPhotoId='';manualPhoto=false;autoPhotoAlt=!val('photoAlt');cancelLogoLookup();autoLogoPath='';manualLogo=false;for(const name of ['logo','photo']){const img=$(name+'Image');img.onload=null;img.onerror=null;img.removeAttribute('src');img.hidden=true;$(name+'Message').hidden=false;$(name+'Message').textContent='No preview loaded.';}}
 function updateRoute(){const slug=val('slug');$('route').textContent=slug?`/${year}/bands/${slug}/`:'Permanent URL appears here.';$('description-count').textContent=`${$('description').value.length} characters`;}
 function renderPerformances(id){const list=$('performances');list.replaceChildren();const items=annual().performances.filter(p=>p.artistId===id);for(const p of items){const li=document.createElement('li');li.textContent=[p.dayId||'Day TBD',p.stageId||'Stage TBD',p.start||'Time TBD',p.end,p.status].filter(Boolean).join(' · ');list.append(li);}if(!items.length){const li=document.createElement('li');li.textContent='No associated performances.';list.append(li);}}
-function fill(a={},id='',slug=''){for(const key of fields)$(key).value='';$('artistId').value=id;$('slug').value=slug;for(const k of ['name','country','description'])$(k).value=a[k]??'';$('genres').value=(a.genres??[]).join(', ');$('biographyFormat').value=a.biographyMarkdown!=null||creating?'markdown':'plain';$('biography').value=a.biographyMarkdown??(a.biography??[]).join('\n\n');syncBiographyFormat();fillLinks(a.links??[]);$('billingOrder').value=a.billingOrder??999;$('status').value=a.status??'draft';$('unlisted').checked=!!a.unlisted;$('noindex').checked=!!a.noindex;$('logoPath').value=a.logo?.path??'';$('logoWidth').value=a.logo?.width??'';$('logoHeight').value=a.logo?.height??'';$('photoId').value=a.image?.id??'';$('photoAlt').value=a.image?.alt??'';$('photoWidth').value=a.image?.width??'';$('photoHeight').value=a.image?.height??'';$('photoFit').value=a.image?.fit??'preserve';$('photoVersion').value=a.image?.version??'';resetMedia();renderPerformances(id);updateRoute();}
-function openArtist(id=null,skipLogoLookup=false){selected=id;creating=id===null;autoId=creating;autoSlug=creating;const a=id?record(id):null;const ident=id?identity(id):null;$('welcome').hidden=true;form.hidden=false;fill(a??{},id??'',ident?.slug??'');$('heading').textContent=a?.name??'New artist';$('mode').textContent=editable()?(creating?'NEW ANNUAL PROFILE':'EDIT ANNUAL PROFILE'):'HISTORICAL PROFILE · READ ONLY';$('identity-fields').hidden=!creating;$('reuse').replaceChildren(option('','New identity'),...state.registry.filter(i=>!record(i.id)).map(i=>option(i.id,`${i.id} (${i.slug})`)));$('artistId').readOnly=!creating;$('slug').readOnly=!creating;$('delete').hidden=creating||!editable();$('preview').hidden=creating;$('preview').href=creating?'#':`http://localhost:8080/${year}/bands/${encodeURIComponent(ident.slug)}/`;$('save').hidden=!editable();$('revert').hidden=!editable();toggleBusy(false);setDirty(false);renderList();msg();if(skipLogoLookup){manualLogo=!val('logoPath');manualPhoto=!val('photoId');}else{scheduleLogoLookup();schedulePhotoLookup();}updatePhotoSuggestion();}
+function fill(a={},id='',slug=''){for(const key of fields)$(key).value='';$('artistId').value=id;$('slug').value=slug;for(const k of ['name','country','description'])$(k).value=a[k]??'';$('genres').value=(a.genres??[]).join(', ');$('biographyFormat').value=a.biographyMarkdown!=null||creating?'markdown':'plain';$('biography').value=a.biographyMarkdown??(a.biography??[]).join('\n\n');syncBiographyFormat();fillLinks(a.links??[]);$('billingOrder').value=a.billingOrder??999;$('status').value=a.status??'draft';$('unlisted').checked=!!a.unlisted;$('noindex').checked=!!a.noindex;$('logoPath').value=a.logo?.path??'';$('logoWidth').value=a.logo?.width??'';$('logoHeight').value=a.logo?.height??'';$('photoId').value=a.image?.id??'';$('photoAlt').value=a.image?.alt??'';$('photoWidth').value=a.image?.width??'';$('photoHeight').value=a.image?.height??'';$('photoFit').value=a.image?.fit??'preserve';$('photoVersion').value=a.image?.version??'';$('photoPlaceholder').value=a.image?.placeholder??'';$('photoColorStatus').textContent='';resetMedia();renderPerformances(id);updateRoute();}
+function openArtist(id=null,skipLogoLookup=false){selected=id;creating=id===null;autoId=creating;autoSlug=creating;const a=id?record(id):null;const ident=id?identity(id):null;$('welcome').hidden=true;form.hidden=false;fill(a??{},id??'',ident?.slug??'');$('heading').textContent=a?.name??'New artist';$('mode').textContent=editable()?(creating?'NEW ANNUAL PROFILE':'EDIT ANNUAL PROFILE'):'HISTORICAL PROFILE · READ ONLY';$('identity-fields').hidden=!creating;$('reuse').replaceChildren(option('','New identity'),...state.registry.filter(i=>!record(i.id)).map(i=>option(i.id,`${i.id} (${i.slug})`)));$('artistId').readOnly=!creating;$('slug').readOnly=!creating;$('delete').hidden=creating||!editable();$('preview').hidden=creating;$('preview').href=creating?'#':`http://localhost:8080/${year}/bands/${encodeURIComponent(ident.slug)}/`;$('save').hidden=!editable();$('revert').hidden=!editable();toggleBusy(false);setDirty(false);renderList();msg();if(skipLogoLookup){manualLogo=!val('logoPath');manualPhoto=!val('photoId');}else{scheduleLogoLookup();if(val('photoId')&&state.cloudinaryConfigured)loadPhotoPreview();else schedulePhotoLookup();}updatePhotoSuggestion();}
 function welcome(){cancelBiographyPreview();cancelPhotoLookup();cancelLogoLookup();selected=null;creating=false;form.hidden=true;$('welcome').hidden=false;setDirty(false);msg();renderList();}
 const slugify=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 $('name').addEventListener('input',()=>{if(creating&&!val('reuse')){if(autoId)$('artistId').value=slugify(val('name'));if(autoSlug)$('slug').value=slugify(val('name'));scheduleLogoLookup();}updatePhotoSuggestion();schedulePhotoLookup();});
@@ -87,7 +87,7 @@ $('search').oninput=renderList;$('filter').onchange=renderList;
 $('edition').onchange=()=>{if(busy||!abandon()){$('edition').value=String(year);return;}year=Number(val('edition'));renderEditions();welcome();};
 $('new').onclick=()=>{if(!busy&&abandon()){openArtist();$('name').focus();}};
 $('revert').onclick=()=>{if(!busy&&abandon())creating?openArtist():openArtist(selected);};
-$('reload').onclick=async()=>{if(busy||!abandon())return;toggleBusy(true);try{state=await api('/api/state');if(!state.records[year])year=state.currentEdition;renderEditions();if(selected&&record(selected))openArtist(selected);else welcome();msg('Files reloaded.');}catch(e){msg(e.message,true);}finally{toggleBusy(false);renderList();}};
+$('reload').onclick=async()=>{if(busy||!abandon())return;cancelPhotoLookup();cancelLogoLookup();toggleBusy(true);try{state=await api('/api/state');if(!state.records[year])year=state.currentEdition;await syncMissingPhotoColors();renderEditions();if(selected&&record(selected))openArtist(selected);else welcome();msg('Files reloaded.');}catch(e){msg(e.message,true);}finally{toggleBusy(false);renderList();}};
 // Use the same local, sanitized Markdown preview endpoint as the News editor.
 let biographyGeneration=0,biographyTimer;
 function cancelBiographyPreview(){clearTimeout(biographyTimer);biographyGeneration++;$('biography-preview').textContent='No preview yet.';$('biography-error').textContent='';}
@@ -112,7 +112,7 @@ $('biography').addEventListener('input',queueBiographyPreview);
 $('biographyFormat').addEventListener('change',syncBiographyFormat);
 $('biography-render').onclick=renderBiographyPreview;
 $('biography-live').onchange=()=>{if($('biography-live').checked)renderBiographyPreview();else{clearTimeout(biographyTimer);biographyGeneration++;}};
-function photo(){return {id:val('photoId'),alt:val('photoAlt'),width:Number(val('photoWidth')),height:Number(val('photoHeight')),fit:val('photoFit'),...(val('photoVersion')?{version:val('photoVersion')}:{})};}
+function photo(){return {id:val('photoId'),alt:val('photoAlt'),width:Number(val('photoWidth')),height:Number(val('photoHeight')),fit:val('photoFit'),...(val('photoVersion')?{version:val('photoVersion')}:{}),...(val('photoPlaceholder')?{placeholder:val('photoPlaceholder').toLowerCase()}:{})};}
 function guessLabel(value){try{const host=new URL(value).hostname.toLowerCase().replace(/^www\./,'');const platforms=[['facebook.com','Facebook'],['instagram.com','Instagram'],['spotify.com','Spotify'],['youtube.com','YouTube'],['youtu.be','YouTube'],['bandcamp.com','Bandcamp'],['soundcloud.com','SoundCloud'],['tiktok.com','TikTok'],['x.com','X'],['twitter.com','X']];return platforms.find(([domain])=>host===domain||host.endsWith('.'+domain))?.[1]??'Official website';}catch{return '';}}
 function addLink(link={}){const row=document.createElement('div');row.className='link-row';const label=document.createElement('input'),url=document.createElement('input'),remove=document.createElement('button');label.setAttribute('aria-label','Link label');label.placeholder='Label';label.value=link.label??'';label.className='link-label';url.setAttribute('aria-label','Link URL');url.placeholder='https://';url.type='url';url.value=link.url??'';url.className='link-url';remove.type='button';remove.textContent='Remove';remove.setAttribute('aria-label','Remove link');let suggested=!label.value.trim();label.addEventListener('input',()=>{suggested=!label.value.trim();});url.addEventListener('input',()=>{if(suggested)label.value=guessLabel(url.value);});remove.onclick=()=>{row.remove();setDirty(true);};row.append(label,url,remove);$('linkRows').append(row);return url;}
 function fillLinks(links){$('linkRows').replaceChildren();for(const link of links)addLink(link);}
@@ -131,6 +131,8 @@ form.onsubmit=async e=>{e.preventDefault();if(busy||orderDraft||!editable())retu
     updatePhotoSuggestion();
     if(!photoDimensionsComplete()&&state.cloudinaryConfigured) await detectPhoto(false,false).catch(e=>{throw new Error(e.message+' Enter dimensions manually or clear the Public ID to save without a photo.');});
     if(!photoDimensionsComplete()) throw new Error('Enter positive photo dimensions or clear the Public ID to save without a photo.');
+    if(!val('photoPlaceholder')&&state.cloudinaryConfigured) {try{await detectPhoto(false,false);}catch(e){photoNote+=' Colour detection failed; the dark fallback will be used.';}}
+    if(!val('photoPlaceholder')) photoNote+=' No photo colour saved; the dark fallback will be used.';
   }
   const a=readRecord();
   if(a.status==='published'&&(creating||record(selected)?.status!=='published')&&!confirm('Mark this artist published? It will be included in the next deployment.'))return;
@@ -197,21 +199,23 @@ function updatePhotoSuggestion(){
   $('photoId').placeholder=matchingPhotoId(year,val('slug'))||`${year}/bands/artist/promo`;
   if(editable()&&(autoPhotoAlt||!val('photoAlt'))){const text=defaultPhotoAlt(val('name'));if(val('photoAlt')!==text){$('photoAlt').value=text;autoPhotoAlt=true;if(val('photoId'))setDirty(true);}}
 }
-function clearPhotoDimensions(){for(const id of ['photoWidth','photoHeight','photoVersion'])$(id).value='';}
+function clearPhotoDimensions(){for(const id of ['photoWidth','photoHeight','photoVersion','photoPlaceholder'])$(id).value='';}
 async function detectPhoto(force=false,showPreview=true,candidate=''){
   const id=candidate||val('photoId');if(!id)throw new Error('Enter a Cloudinary Public ID first.');
   const request=++photoRequest,version=candidate?'':val('photoVersion');
-  const before=[val('photoWidth'),val('photoHeight')];
+  const before=[val('photoWidth'),val('photoHeight')],beforeColor=val('photoPlaceholder');
   const current=()=>request===photoRequest;
   if(showPreview)photoNotice(candidate?'Looking for matching photo…':'Reading original photo dimensions…');
   try{
-    const data=await api('/api/photo-info',{year,image:{id,...(version?{version}:{})}});
+    const data=await api('/api/photo-info',{year,image:{id,includeColor:force||!beforeColor,...(version?{version}:{})}});
     if(!current())return false;
     if(!data.found){if(showPreview||candidate)photoNotice('No photo found. Expected: '+id);if(!candidate)throw new Error('Cloudinary photo not found: '+id);return false;}
     if(candidate){if(val('photoId')||manualPhoto)return false;$('photoId').value=id;autoPhotoId=id;setDirty(true);}
     if(editable()&&(force||!photoDimensionsComplete())&&before.every((v,i)=>v===val(['photoWidth','photoHeight'][i]))){
       $('photoWidth').value=data.width;$('photoHeight').value=data.height;setDirty(true);
     }
+    if(editable()&&data.placeholder&&beforeColor===val('photoPlaceholder')&&(force||!beforeColor)) { $('photoPlaceholder').value=data.placeholder;setDirty(true); }
+    $('photoColorStatus').textContent=data.placeholderError?'Colour lookup failed: '+data.placeholderError:val('photoPlaceholder')?'Saved when you save this artist.':'No colour detected; using dark fallback.';
     updatePhotoSuggestion();
     if(showPreview)preview('photo',data.url);
     return true;
@@ -237,9 +241,32 @@ $('photoFind').onclick=()=>{if(busy||!editable())return;if(val('photoId')){msg('
 $('photoId').addEventListener('input',()=>{cancelPhotoLookup();manualPhoto=true;autoPhotoId='';clearPhotoDimensions();photoNotice(val('photoId')?'Dimensions will be detected when you leave this field.':'Photo cleared. Use Find matching photo to restore automatic lookup.');});
 $('photoId').addEventListener('change',()=>{if(val('photoId')&&!busy&&editable()&&state.cloudinaryConfigured)detectPhoto().catch(()=>{});});
 $('photoAlt').addEventListener('input',()=>{autoPhotoAlt=!val('photoAlt');});
-$('photoVersion').addEventListener('input',()=>{cancelPhotoLookup();photoNotice('Version changed. Use Detect dimensions to refresh metadata.');});
+$('photoVersion').addEventListener('input',()=>{cancelPhotoLookup();$('photoPlaceholder').value='';$('photoColorStatus').textContent='';photoNotice('Version changed. Use Detect dimensions to refresh metadata.');});
 $('photoVersion').addEventListener('change',()=>{if(val('photoId')&&!busy&&editable()&&state.cloudinaryConfigured)detectPhoto(true).catch(()=>{});});
 $('photoDetect').onclick=()=>{if(!busy&&editable())detectPhoto(true).catch(e=>photoNotice(e.message));};
-$('photoPreview').onclick=async()=>{if(busy)return;try{if(!photoDimensionsComplete()&&editable()){await detectPhoto();return;}const request=++photoRequest;const data=await api('/api/photo',{year,image:photo()});if(request===photoRequest)preview('photo',data.url);}catch(e){msg(e.message,true);}};
+// Previewing an assigned photo also fills missing metadata, without replacing manual colours.
+async function loadPhotoPreview(){
+  if(busy||!val('photoId')||!state.cloudinaryConfigured)return;
+  if(editable()&&(!photoDimensionsComplete()||!val('photoPlaceholder'))){
+    try{await detectPhoto();}catch{} // detectPhoto already displays a contextual error.
+    return;
+  }
+  const request=++photoRequest;
+  try{const data=await api('/api/photo',{year,image:photo()});if(request===photoRequest)preview('photo',data.url);}
+  catch(e){if(request===photoRequest)photoNotice(e.message);}
+}
+$('photoPreview').onclick=loadPhotoPreview;
+// Run only while the editor is locked, before any form is opened or restored.
+// The local API retains its revision check, backups and per-photo failure reporting.
+async function syncMissingPhotoColors(){
+  const status=$('photoColorsStatus');
+  if(!editable()||!state.cloudinaryConfigured||!annual().artists.some(a=>a.image?.id&&!a.image.placeholder)){status.textContent='';return;}
+  status.textContent='Automatically detecting missing photo colours…';
+  try{
+    const next=await api('/api/photo-colors',{year,revision:state.revision});
+    const result=next.photoColors;state=next;
+    status.textContent=`${result.updated} photo colours saved automatically.${result.failures.length?' '+result.failures.map(f=>f.name+': '+f.error).join('; ')+'. Failed photos will be retried on reload.':''}`;
+  }catch(e){status.textContent='Automatic photo colours: '+e.message+' Reload to retry.';}
+}
 window.addEventListener('beforeunload',e=>{if(dirty||orderChanged()){e.preventDefault();e.returnValue='';}});window.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'&&state&&editable()){if(orderDraft){e.preventDefault();saveOrder();}else if(!form.hidden){e.preventDefault();if(!busy)form.requestSubmit();}}});
-try{state=await api('/api/state');year=state.currentEdition;renderEditions();welcome();toggleBusy(false);}catch(e){msg(e.message,true);$('new').disabled=true;$('reload').disabled=true;}
+try{state=await api('/api/state');year=state.currentEdition;toggleBusy(true);await syncMissingPhotoColors();renderEditions();welcome();toggleBusy(false);}catch(e){msg(e.message,true);$('new').disabled=true;$('reload').disabled=true;}

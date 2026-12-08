@@ -4,6 +4,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { createFestivalContent } from '../../config/festival/content.js';
 import { navigationItems, normalizeNavigation, readNavigationRaw, parseNavigation } from '../../config/festival/navigation-visibility.js';
 import { photoInfoUrl, fetchPhotoDimensions } from './photo-metadata.js';
+import { photoColorUrl, fetchPhotoColor } from './photo-color.js';
 import { cloudinaryUrl } from '../../config/core/cloudinary.js';
 
 import { EditorError, assert, json, atomic } from './local-files.js';
@@ -54,7 +55,7 @@ export function createStore({root,settings,cloudName='',backupDir=join(root,'.ed
     const edition=d.records[year];
     const list=edition.artists??=[];
     const id=body.artistId;
-    if(action!=='reorder') assert(typeof id==='string'&&idPattern.test(id),'Artist ID must be a lowercase slug.');
+    if(!['reorder','photo-colors'].includes(action)) assert(typeof id==='string'&&idPattern.test(id),'Artist ID must be a lowercase slug.');
     const index=list.findIndex(a=>a.artistId===id);
     let registryChanged=false;
     if(action==='reorder') {
@@ -63,6 +64,14 @@ export function createStore({root,settings,cloudName='',backupDir=join(root,'.ed
       const positions=new Map(ids.map((artistId,i)=>[artistId,i+1]));
       assert(list.every(a=>positions.has(a.artistId)),'Reorder contains an unknown or missing artist.');
       for(const a of list) a.billingOrder=positions.get(a.artistId);
+    } else if(action==='photo-colors') {
+      assert(Array.isArray(body.colors)&&body.colors.length>0,'Missing photo colours.');
+      for(const {artistId,placeholder} of body.colors) {
+        const artist=list.find(a=>a.artistId===artistId);
+        assert(artist?.image&&!artist.image.placeholder,'Photo is missing or already has a colour. Reload before saving.',409);
+        assert(typeof placeholder==='string'&&/^#[0-9a-f]{6}$/i.test(placeholder),'Invalid photo colour.');
+        artist.image={...artist.image,placeholder:placeholder.toLowerCase()};
+      }
     } else if(action==='delete') {
       assert(index>=0,'Artist not found.',404);
       assert(!(edition.performances??[]).some(p=>p.artistId===id),'This artist has associated performances. Remove or reassign them in the annual JSON before deleting.');
@@ -179,7 +188,31 @@ export function createStore({root,settings,cloudName='',backupDir=join(root,'.ed
     try { dims=await fetchPhotoDimensions(url,photoFetch); }
     catch(e) { throw new EditorError(`Unable to read photo metadata: ${e.message}`,502); }
     if(!dims) return {found:false};
-    return {found:true,...dims,url:previewPhoto(year,{...image,...dims,fit:'preserve',version:image.version||undefined})};
+    let color={};
+    if(image.includeColor===true) {
+      try { color.placeholder=await fetchPhotoColor(photoColorUrl(cloudName,year,image.id,image.version),photoFetch); }
+      catch(e) { color.placeholderError=e.message; }
+    }
+    return {found:true,...dims,...color,url:previewPhoto(year,{...image,...dims,fit:'preserve',version:image.version||undefined})};
   }
-  return {state,edit,editNews,logoFile,previewPhoto,photoInfo,navigationState,editNavigation,...createAlumniStore({root,backupDir})};
+  async function fillPhotoColors({year,revision}) {
+    assert(year===current,'Only the current edition is editable.',403);
+    assert(cloudName&&settings.features.cloudinary,'Cloudinary is not configured or is disabled.');
+    const snapshot=load();
+    assert(snapshot.revision===revision,'Content changed on disk. Reload before saving.',409);
+    const pending=(snapshot.records[year].artists??[]).filter(a=>a.image?.id&&!a.image.placeholder);
+    const colors=[],failures=[];
+    // Limit simultaneous requests to Cloudinary and preserve existing manual colours.
+    let cursor=0;
+    await Promise.all(Array.from({length:Math.min(3,pending.length)},async()=>{
+      while(cursor<pending.length){const a=pending[cursor++];try{
+        const placeholder=await fetchPhotoColor(photoColorUrl(cloudName,year,a.image.id,a.image.version),photoFetch);
+        colors.push({artistId:a.artistId,placeholder});
+      }catch(e){failures.push({artistId:a.artistId,name:a.name,error:e.message});}}
+    }));
+    assert(load().revision===revision,'Content changed during colour lookup. Reload before saving.',409);
+    const result=colors.length?edit({action:'photo-colors',year,revision,colors}):state();
+    return {...result,photoColors:{updated:colors.length,failures}};
+  }
+  return {state,edit,editNews,logoFile,previewPhoto,photoInfo,fillPhotoColors,navigationState,editNavigation,...createAlumniStore({root,backupDir})};
 }

@@ -27,7 +27,7 @@
           {% set photoWidth = 640 if artist.image.width > 640 else artist.image.width %}
           {% set photoHeight = (artist.image.height * photoWidth / artist.image.width) | round %}
           {% if photoHeight < 1 %}{% set photoHeight = 1 %}{% endif %}
-          {% cloudinaryImage artist.image.id, artist.image.alt, { preset: 'thumbnail', width: photoWidth, height: photoHeight, sizes: '(min-width: 640px) 640px, 100vw', fit: artist.image.fit, version: artist.image.version, className: 'lineup__photo' } %}
+          {% cloudinaryImage artist.image.id, artist.image.alt, { preset: 'thumbnail', width: photoWidth, height: photoHeight, sizes: '(min-width: 640px) 640px, 100vw', fit: artist.image.fit, version: artist.image.version, placeholder: artist.image.placeholder, className: 'lineup__photo' } %}
         {% endif %}
         <a href="{{ artist.url }}">{{ artistLogo(artist, { className: "lineup__logo", decorative: true }) }}<span class="lineup__name">{{ artist.name }}</span></a>
         {% if artist.fixture %}<small> (local fixture)</small>{% endif %}

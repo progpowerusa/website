@@ -6,7 +6,7 @@
         {% set photoWidth = 640 if artist.image.width > 640 else artist.image.width %}
         {% set photoHeight = (artist.image.height * photoWidth / artist.image.width) | round %}
         {% if photoHeight < 1 %}{% set photoHeight = 1 %}{% endif %}
-        {% cloudinaryImage artist.image.id, artist.image.alt, { preset: 'thumbnail', width: photoWidth, height: photoHeight, sizes: '(min-width: 960px) 360px, (min-width: 640px) 50vw, 100vw', fit: artist.image.fit, version: artist.image.version, className: 'lineup__photo' } %}
+        {% cloudinaryImage artist.image.id, artist.image.alt, { preset: 'thumbnail', width: photoWidth, height: photoHeight, placeholder: artist.image.placeholder, sizes: '(min-width: 960px) 360px, (min-width: 640px) 50vw, 100vw', fit: artist.image.fit, version: artist.image.version, className: 'lineup__photo' } %}
       {% endif %}
     </div>
     <div class="lineup__card-footer">

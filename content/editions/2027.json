@@ -31,7 +31,8 @@
         "alt": "eluveitie",
         "width": 2500,
         "height": 2835,
-        "fit": "preserve"
+        "fit": "preserve",
+        "placeholder": "#888e8d"
       },
       "links": [
         {
@@ -67,7 +68,8 @@
         "alt": "wind rose",
         "width": 1920,
         "height": 1080,
-        "fit": "preserve"
+        "fit": "preserve",
+        "placeholder": "#48504a"
       },
       "links": [
         {
@@ -123,7 +125,8 @@
         "alt": "asdf",
         "width": 1024,
         "height": 574,
-        "fit": "preserve"
+        "fit": "preserve",
+        "placeholder": "#636360"
       },
       "links": [
         {
@@ -162,7 +165,8 @@
         "alt": "H.E.A.T promotional photograph",
         "width": 2480,
         "height": 1653,
-        "fit": "preserve"
+        "fit": "preserve",
+        "placeholder": "#4c3b37"
       },
       "links": [
         {
@@ -208,7 +212,8 @@
         "alt": "Unleash the Archers",
         "width": 1440,
         "height": 960,
-        "fit": "preserve"
+        "fit": "preserve",
+        "placeholder": "#29221b"
       },
       "links": [
         {
@@ -247,7 +252,8 @@
         "alt": "Lynch Mob promotional photograph",
         "width": 2048,
         "height": 1583,
-        "fit": "preserve"
+        "fit": "preserve",
+        "placeholder": "#4b4645"
       },
       "links": [
         {
@@ -288,7 +294,8 @@
         "alt": "Masterplan promotional photograph",
         "width": 1200,
         "height": 675,
-        "fit": "preserve"
+        "fit": "preserve",
+        "placeholder": "#404c41"
       },
       "links": [
         {
@@ -328,7 +335,8 @@
         "alt": "Metal Church promotional photograph",
         "width": 1048,
         "height": 589,
-        "fit": "preserve"
+        "fit": "preserve",
+        "placeholder": "#3e3336"
       },
       "links": [
         {
@@ -363,7 +371,8 @@
         "alt": "Vision Divine promotional photograph",
         "width": 2560,
         "height": 1707,
-        "fit": "preserve"
+        "fit": "preserve",
+        "placeholder": "#969695"
       },
       "links": [
         {
@@ -404,7 +413,8 @@
         "alt": "Triosphere promotional photograph",
         "width": 2560,
         "height": 1707,
-        "fit": "preserve"
+        "fit": "preserve",
+        "placeholder": "#3e5e6c"
       },
       "links": [
         {
@@ -446,7 +456,8 @@
         "alt": "Einar Solberg promotional photograph",
         "width": 2100,
         "height": 1400,
-        "fit": "preserve"
+        "fit": "preserve",
+        "placeholder": "#0b151a"
       },
       "links": [
         {
@@ -488,7 +499,8 @@
         "alt": "Silent Skies promotional photograph",
         "width": 2048,
         "height": 1791,
-        "fit": "preserve"
+        "fit": "preserve",
+        "placeholder": "#5f7484"
       },
       "links": [
         {
@@ -530,7 +542,8 @@
         "alt": "Ihlo promotional photograph",
         "width": 1800,
         "height": 1200,
-        "fit": "preserve"
+        "fit": "preserve",
+        "placeholder": "#261d14"
       },
       "links": [
         {
@@ -575,7 +588,8 @@
         "alt": "Royal Sorrow promotional photograph",
         "width": 1906,
         "height": 1906,
-        "fit": "preserve"
+        "fit": "preserve",
+        "placeholder": "#1f1d21"
       },
       "links": [
         {
@@ -617,7 +631,8 @@
         "alt": "Power Paladin promotional photograph",
         "width": 2048,
         "height": 1367,
-        "fit": "preserve"
+        "fit": "preserve",
+        "placeholder": "#1b1615"
       },
       "links": [
         {
@@ -656,7 +671,8 @@
         "alt": "advent horizon",
         "width": 2000,
         "height": 1000,
-        "fit": "preserve"
+        "fit": "preserve",
+        "placeholder": "#501a14"
       },
       "links": [
         {
@@ -717,7 +733,8 @@
         "alt": "Omnium Gatherum promotional photograph",
         "width": 2048,
         "height": 1152,
-        "fit": "preserve"
+        "fit": "preserve",
+        "placeholder": "#979c9f"
       },
       "links": []
     }

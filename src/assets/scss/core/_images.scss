@@ -1,12 +1,36 @@
 .media-image {
   display: block;
-  background-color: var(--image-placeholder, #e5e7eb);
+  background-color: var(--image-placeholder, #171923);
   max-width: 100%;
   height: auto;
   aspect-ratio: var(--image-aspect, auto);
   object-fit: cover;
 }
 
-.lineup__card-logo svg path {
-    fill: #CDEBFF;
+// Separate placeholder layer: opacity changes affect only the real photo.
+.media-image-shell {
+  display: block;
+  width: min(100%, var(--image-width));
+  max-width: 100%;
+  background-color: var(--image-placeholder, #171923);
+
+  > .media-image {
+    width: 100%;
+    background: none;
+  }
+}
+// The lineup photo already has a fixed-height, object-fit:cover container.
+.lineup__card-photo > .media-image-shell {
+  width: 100%;
+  height: 100%;
+}
+// Only JS marks an unfinished image pending. No JS means fully visible photos.
+.media-image[data-image-fade].is-image-pending { opacity: 0; }
+.media-image[data-image-fade].is-image-ready {
+  opacity: 1;
+  transition: opacity var(--image-fade-duration, 350ms) ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .media-image[data-image-fade].is-image-pending { opacity: 1; }
+  .media-image[data-image-fade].is-image-ready { transition: none; }
 }

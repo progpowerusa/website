@@ -49,6 +49,10 @@ function photo(value, year, where) {
   if (!id.startsWith(`${year}/`)) fail(where,`image public ID must start with ${year}/ for archive safety`);
   const result={id,alt:text(value.alt,`${where}.alt`),width:order(value.width,`${where}.width`),height:order(value.height,`${where}.height`),fit:enumValue(value.fit??'preserve',['preserve','crop'],`${where}.fit`)};
   if(value.version!==undefined) result.version=value.version;
+  if(value.placeholder!==undefined) {
+    if(typeof value.placeholder!=='string'||!/^#[0-9a-f]{6}$/i.test(value.placeholder)) fail(where,'image placeholder must be a six-digit hex colour');
+    result.placeholder=value.placeholder.toLowerCase();
+  }
   // Validate using the same helper as the actual shortcode, without contacting Cloudinary.
   imageHtml('validation',id,result.alt,{preset:'artist',...result});
   return result;

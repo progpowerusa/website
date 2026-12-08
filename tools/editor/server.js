@@ -32,12 +32,13 @@ export function createEditorServer(store) {
         const path=store.logoFile(Number(url.searchParams.get('year')),url.searchParams.get('path'));
         return send(200,readFileSync(path),'image/svg+xml',{'Content-Security-Policy':"sandbox; default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'"});
       }
-      if(req.method==='POST' && ['/api/edit','/api/photo','/api/photo-info','/api/news','/api/news-preview','/api/navigation','/api/alumni'].includes(url.pathname)) {
+      if(req.method==='POST' && ['/api/edit','/api/photo','/api/photo-info','/api/photo-colors','/api/news','/api/news-preview','/api/navigation','/api/alumni'].includes(url.pathname)) {
         if(req.headers.origin!==`http://${host}`||req.headers['x-editor-token']!==token||req.headers['content-type']!=='application/json') throw new EditorError('Invalid editor authorization.',403);
         let chunks=[],size=0;
         for await(const chunk of req) {size+=chunk.length;if(size>MAX_BODY) throw new EditorError('Request too large.',413);chunks.push(chunk);}
         let body;try{body=JSON.parse(Buffer.concat(chunks).toString('utf8'));}catch{throw new EditorError('Invalid JSON.');}
         if(!body||typeof body!=='object'||Array.isArray(body)) throw new EditorError('Invalid request.');
+        if(url.pathname==='/api/photo-colors') return send(200,{...await store.fillPhotoColors(body),token});
         if(url.pathname==='/api/photo-info') return send(200,await store.photoInfo(body.year,body.image));
         if(url.pathname==='/api/news-preview') {
           if(typeof body.markdown!=='string'||body.markdown.length>100000) throw new EditorError('Markdown must be text, up to 100,000 characters.');

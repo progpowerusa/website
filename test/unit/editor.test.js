@@ -134,3 +134,71 @@ test('reject empty, non-text and oversized Markdown artist biographies without w
   const {save,read}=setup(t);save();const file='content/editions/2027.json',old=read(file);
   for(const value of ['', '   ', {},'a'.repeat(100001)]){assert.throws(()=>save({create:false,record:{biographyMarkdown:value}}),/Biography Markdown|biographyMarkdown/);assert.deepEqual(read(file),old);}
 });
+
+import { deflateSync } from 'node:zlib';
+import { decodePhotoColor, photoColorUrl, fetchPhotoColor } from '../../tools/editor/photo-color.js';
+function samplePng({type=2,depth=8,row=[0,52,59,82],palette,alpha,width=1,height=1}={}) {
+  const header=Buffer.alloc(13);header.writeUInt32BE(width,0);header.writeUInt32BE(height,4);header[8]=depth;header[9]=type;
+  const chunk=(name,data)=>{const out=Buffer.alloc(data.length+12);out.writeUInt32BE(data.length);out.write(name,4);Buffer.from(data).copy(out,8);let crc=0xffffffff;for(const byte of out.subarray(4,-4)){crc^=byte;for(let bit=0;bit<8;bit++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);}out.writeUInt32BE((crc^0xffffffff)>>>0,out.length-4);return out;};
+  return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',header),...(palette?[chunk('PLTE',palette)]:[]),...(alpha?[chunk('tRNS',alpha)]:[]),chunk('IDAT',deflateSync(Buffer.from(row))),chunk('IEND',[])]);
+}
+test('local colour sampler decodes RGB, indexed, grayscale and RGBA one-pixel PNGs',async()=>{
+  assert.equal(decodePhotoColor(samplePng()),'#343b52');
+  assert.equal(decodePhotoColor(samplePng({type:3,depth:1,row:[0,128],palette:[1,2,3,4,5,6]})),'#040506');
+  assert.equal(decodePhotoColor(samplePng({type:0,depth:4,row:[0,0x80]})),'#888888');
+  assert.equal(decodePhotoColor(samplePng({type:6,row:[4,1,2,3,255]})),'#010203');
+  assert.throws(()=>decodePhotoColor(samplePng({width:2})),/1×1/);
+  assert.throws(()=>decodePhotoColor(samplePng({type:6,row:[0,1,2,3,0]})),/transparent/);
+  assert.throws(()=>decodePhotoColor(Buffer.from('bad')),/PNG/);
+  const url=photoColorUrl('demo',2027,'2027/bands/a photo/promo','v123');
+  assert.equal(url,'https://res.cloudinary.com/demo/image/upload/w_1,h_1,e_blur:1400/f_png/v123/2027/bands/a%20photo/promo');
+  assert.equal(await fetchPhotoColor(url,async(u,options)=>{assert.equal(u,url);assert.equal(options.redirect,'error');return new Response(samplePng());}),'#343b52');
+  await assert.rejects(fetchPhotoColor(url,async()=>new Response('',{status:404})),/404/);
+});
+test('bulk colour fill saves only missing colours, preserves manual metadata, and reports individual failures',async t=>{
+  const {root,settings,save,read,write}=setup(t);
+  const image={id:'2027/bands/test/promo',alt:'Photo',width:1400,height:933,fit:'preserve'};
+  save({record:{...sample,image}});
+  const d=read('content/editions/2027.json'),registry=read('content/artists.json');
+  for(const [id,extra] of [['manual',{placeholder:'#123456'}],['broken',{}]]){registry.push({id,slug:id});d.artists.push({...sample,artistId:id,name:id,image:{...image,id:`2027/bands/${id}/promo`,...extra}});}
+  write('content/artists.json',registry);write('content/editions/2027.json',d);
+  const urls=[];const store=createStore({root,settings,cloudName:'demo',photoFetch:async url=>{urls.push(url);return url.includes('/broken/')?new Response('',{status:404}):new Response(samplePng());}});
+  const before=store.state();const result=await store.fillPhotoColors({year:2027,revision:before.revision});
+  assert.equal(result.photoColors.updated,1);assert.equal(result.photoColors.failures[0].artistId,'broken');assert.equal(urls.length,2);
+  const after=read('content/editions/2027.json');assert.deepEqual(after.artists[0].image,{...image,placeholder:'#343b52'});assert.equal(after.artists[1].image.placeholder,'#123456');assert.equal(after.artists[2].image.placeholder,undefined);
+  assert.deepEqual(after.artists[0].biography,d.artists[0].biography);
+  assert.equal(createFestivalContent({editions:settings.editions,registry:result.registry,records:{2027:after,2026:read('content/editions/2026.json')},lab:true}).profiles.find(a=>a.id==='test-artist').image.placeholder,'#343b52');
+  await assert.rejects(store.fillPhotoColors({year:2027,revision:before.revision}),/changed on disk/);
+  await assert.rejects(store.fillPhotoColors({year:2026,revision:result.revision}),/current edition/);
+});
+test('single photo metadata can include colour; sample failure does not discard dimensions',async t=>{
+  const {root,settings}=setup(t);let fail=false;
+  const store=createStore({root,settings,cloudName:'demo',photoFetch:async url=>url.includes('fl_getinfo')?Response.json({input:{width:1400,height:933}}):fail?new Response('',{status:404}):new Response(samplePng())});
+  const image={id:'2027/bands/a/promo',includeColor:true};
+  assert.equal((await store.photoInfo(2027,image)).placeholder,'#343b52');fail=true;
+  const result=await store.photoInfo(2027,image);assert.equal(result.width,1400);assert.match(result.placeholderError,/404/);
+});
+test('invalid stored placeholder is rejected before writing annual content',t=>{
+  const {save,store}=setup(t);const revision=store.state().revision;
+  assert.throws(()=>save({record:{...sample,image:{id:'2027/bands/test/promo',alt:'Photo',width:1400,height:933,placeholder:'red;display:none'}}}),/six-digit hex/);
+  assert.equal(store.state().revision,revision);
+});
+test('bulk extraction does not overwrite content changed during Cloudinary lookup',async t=>{
+  const {root,settings,save,read,write}=setup(t);save({record:{...sample,image:{id:'2027/bands/test/promo',alt:'Photo',width:1400,height:933}}});
+  const store=createStore({root,settings,cloudName:'demo',photoFetch:async()=>{const d=read('content/editions/2027.json');d.artists[0].name='Edited concurrently';write('content/editions/2027.json',d);return new Response(samplePng());}});
+  await assert.rejects(store.fillPhotoColors({year:2027,revision:store.state().revision}),/changed during colour lookup/);
+  assert.equal(read('content/editions/2027.json').artists[0].name,'Edited concurrently');assert.equal(read('content/editions/2027.json').artists[0].image.placeholder,undefined);
+});
+test('automatic backfill endpoint is authorized and idempotent after successful extraction',async t=>{
+  const {root,settings,save}=setup(t);
+  save({record:{...sample,image:{id:'2027/bands/test/promo',alt:'Photo',width:1400,height:933}}});
+  let calls=0;
+  const store=createStore({root,settings,cloudName:'demo',photoFetch:async()=>{calls++;return new Response(samplePng());}});
+  const server=createEditorServer(store);await new Promise(r=>server.listen(0,'127.0.0.1',r));t.after(()=>new Promise(r=>server.close(r)));
+  const base=`http://127.0.0.1:${server.address().port}`;
+  const before=await(await fetch(base+'/api/state')).json();
+  const post=(s,token=s.token)=>fetch(base+'/api/photo-colors',{method:'POST',headers:{Origin:base,'Content-Type':'application/json','X-Editor-Token':token},body:JSON.stringify({year:2027,revision:s.revision})});
+  assert.equal((await post(before,'bad')).status,403);assert.equal(calls,0);
+  const res=await post(before);assert.equal(res.status,200);const after=await res.json();assert.equal(after.photoColors.updated,1);assert.equal(after.records[2027].artists[0].image.placeholder,'#343b52');assert.equal(calls,1);
+  const again=await(await post(after)).json();assert.equal(again.photoColors.updated,0);assert.equal(again.revision,after.revision);assert.equal(calls,1);
+});
