@@ -4,7 +4,7 @@ import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, readdirSync, rmSyn
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { createStore } from '../../tools/editor/store.js';
-import { createEditorServer } from '../../tools/editor/server.js';
+import { createEditorServer, initializePhotoColors } from '../../tools/editor/server.js';
 import { emptyEditionContent, createFestivalContent } from '../../config/festival/content.js';
 const sample={name:'Test artist',country:'Finland',genres:['Metal'],description:'Sample description',biography:['Sample biography'],billingOrder:1,status:'draft',links:[]};
 function setup(t){const root=mkdtempSync(join(tmpdir(),'pp-editor-'));t.after(()=>rmSync(root,{recursive:true,force:true}));const write=(p,v)=>writeFileSync(join(root,p),JSON.stringify(v,null,2));const read=p=>JSON.parse(readFileSync(join(root,p),'utf8'));mkdirSync(join(root,'content/editions'),{recursive:true});mkdirSync(join(root,'src/assets/editions/2027/logos'),{recursive:true});write('content/artists.json',[]);write('content/editions/2027.json',emptyEditionContent(2027));write('content/editions/2026.json',emptyEditionContent(2026));const settings={currentEdition:2027,editions:[{year:2026},{year:2027},{year:2028,fixture:true}],features:{cloudinary:true}};const store=createStore({root,settings});const save=(overrides={})=>store.edit({action:'save',year:2027,revision:store.state().revision,artistId:'test-artist',slug:'test-artist',create:true,record:sample,...overrides});return {root,write,read,store,save,settings};}
@@ -56,21 +56,21 @@ test('navigation defaults to visible, filters all edition menus, and leaves redi
   const {loadNavigation,normalizeNavigation,navigationEnabled}=await import('../../config/festival/navigation-visibility.js');
   const {navigationFor,redirectsFor,editionBreadcrumbs}=await import('../../config/festival/navigation.js');
   const path=join(root,'content/navigation.json');
-  const defaults=loadNavigation(path);assert.equal(Object.keys(defaults).length,9);assert.ok(Object.values(defaults).every(Boolean));
+  const defaults=loadNavigation(path);assert.equal(Object.keys(defaults).length,10);assert.ok(Object.values(defaults).every(Boolean));
   writeFileSync(path,JSON.stringify({news:false,tickets:false}));const flags=loadNavigation(path);
-  assert.equal(flags.alumni,true);
+  assert.equal(flags.alumni,true);assert.equal(flags.components,true);
   for(const year of [undefined,2026,2027]){
-    const menu=navigationFor(year,2027,flags);assert.equal(menu.length,7);assert.ok(!menu.some(x=>['news','tickets'].includes(x.key)));assert.equal(menu.find(x=>x.key==='lineup').url,`/${year??2027}/lineup/`);
+    const menu=navigationFor(year,2027,flags,{});assert.equal(menu.length,7);assert.ok(!menu.some(x=>['news','tickets'].includes(x.key)));assert.equal(menu.find(x=>x.key==='lineup').url,`/${year??2027}/lineup/`);
     assert.deepEqual(menu.find(x=>x.key==='alumni'),{key:'alumni',label:'Alumni',url:'/alumni/'});
-    assert.deepEqual(navigationFor(year,2027,{...flags,alumni:false}),menu.filter(x=>x.key!=='alumni'));
+    assert.deepEqual(navigationFor(year,2027,{...flags,alumni:false},{}),menu.filter(x=>x.key!=='alumni'));
   }
   assert.equal(navigationEnabled('alumni',flags),true);assert.equal(navigationEnabled('alumni',{...flags,alumni:false}),false);assert.ok(!redirectsFor(2027).some(([path])=>path.startsWith('/alumni/')));
   assert.equal(navigationEnabled('news',flags),false);assert.equal(redirectsFor(2027).find(([path])=>path==='/news/')[1],'/2027/news/');assert.equal(editionBreadcrumbs('/2027/news/a/',2027,'A')[1].url,'/2027/news/');
   assert.throws(()=>normalizeNavigation({news:'false'}),/boolean/);assert.throws(()=>normalizeNavigation({unknown:true}),/Unknown/);
 });
 test('navigation saves separately, backs up previous values, and rejects stale or malformed updates',t=>{
-  const {root,read,store,save}=setup(t);save();const before=store.state();const nav=store.navigationState();const visibility={...nav.visibility,schedule:false,archive:false,alumni:false};
-  const result=store.editNavigation({revision:nav.revision,visibility});assert.equal(result.visibility.schedule,false);assert.equal(result.visibility.archive,false);assert.equal(result.visibility.alumni,false);assert.deepEqual(read('content/navigation.json'),visibility);assert.deepEqual(store.state(),before);
+  const {root,read,store,save}=setup(t);save();const before=store.state();const nav=store.navigationState();const visibility={...nav.visibility,schedule:false,archive:false,alumni:false,components:false};
+  const result=store.editNavigation({revision:nav.revision,visibility});assert.equal(result.visibility.schedule,false);assert.equal(result.visibility.archive,false);assert.equal(result.visibility.alumni,false);assert.equal(result.visibility.components,false);assert.deepEqual(read('content/navigation.json'),visibility);assert.deepEqual(store.state(),before);
   const backups=readdirSync(join(root,'.editor-backups')).map(dir=>join(root,'.editor-backups',dir,'navigation.json'));const prev=backups.find(path=>{try{readFileSync(path);return true;}catch{return false;}});assert.ok(prev);assert.deepEqual(JSON.parse(readFileSync(prev,'utf8')),nav.visibility);
   assert.throws(()=>store.editNavigation({revision:nav.revision,visibility}),/changed on disk/);assert.throws(()=>store.editNavigation({revision:result.revision,visibility:{schedule:true}}),/Every navigation switch/);assert.throws(()=>store.editNavigation({revision:result.revision,visibility:{...visibility,news:1}}),/boolean/);
   assert.deepEqual(read('content/navigation.json'),visibility);assert.equal(store.editNavigation({revision:result.revision,visibility}).revision,result.revision);
@@ -201,4 +201,34 @@ test('automatic backfill endpoint is authorized and idempotent after successful 
   assert.equal((await post(before,'bad')).status,403);assert.equal(calls,0);
   const res=await post(before);assert.equal(res.status,200);const after=await res.json();assert.equal(after.photoColors.updated,1);assert.equal(after.records[2027].artists[0].image.placeholder,'#343b52');assert.equal(calls,1);
   const again=await(await post(after)).json();assert.equal(again.photoColors.updated,0);assert.equal(again.revision,after.revision);assert.equal(calls,1);
+});
+
+test('editor startup automatically persists distinct colours for existing photos and skips saved values on restart',async t=>{
+  const {root,settings,read,write}=setup(t);
+  const artists=Array.from({length:17},(_,i)=>({...sample,artistId:`band-${i}`,name:`Band ${i}`,billingOrder:i+1,image:{id:`2027/bands/band-${i}/promo`,alt:'Photo',width:1400,height:933}}));
+  const annual={...emptyEditionContent(2027),artists};
+  write('content/artists.json',artists.map(a=>({id:a.artistId,slug:a.artistId})));
+  write('content/editions/2027.json',annual);
+  let calls=0;const messages=[];const logger={log:m=>messages.push(m),warn:m=>messages.push(m)};
+  const store=createStore({root,settings,cloudName:'demo',photoFetch:async url=>{
+    calls++;const i=Number(url.match(/band-(\d+)/)[1]);return new Response(samplePng({row:[0,i,60,90]}));
+  }});
+  const first=await initializePhotoColors(store,logger);
+  assert.equal(first.photoColors.updated,17);assert.equal(calls,17);
+  const updated=read('content/editions/2027.json');
+  assert.equal(new Set(updated.artists.map(a=>a.image.placeholder)).size,17);
+  for(const a of updated.artists)delete a.image.placeholder;
+  assert.deepEqual(updated,annual);
+  assert.match(messages.join(' '),/17\/17 stored/);
+  await initializePhotoColors(store,logger);assert.equal(calls,17);assert.match(messages.at(-1),/17\/17 already saved/);
+});
+test('editor startup reports failed individual lookups and does not block startup',async t=>{
+  const {root,settings,save,read}=setup(t);
+  save({record:{...sample,image:{id:'2027/bands/test/promo',alt:'Photo',width:1400,height:933}}});
+  const messages=[];const logger={log:m=>messages.push(m),warn:m=>messages.push(m)};
+  const store=createStore({root,settings,cloudName:'demo',photoFetch:async()=>new Response('',{status:404})});
+  const result=await initializePhotoColors(store,logger);
+  assert.equal(result.photoColors.updated,0);assert.equal(result.photoColors.failures.length,1);
+  assert.match(messages.join(' '),/Test artist: Cloudinary colour request failed \(404\)/);
+  assert.equal(read('content/editions/2027.json').artists[0].image.placeholder,undefined);
 });

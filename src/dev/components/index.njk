@@ -1,7 +1,18 @@
 ---
 layout: layouts/page.njk
 title: Component sandbox
-description: Local framework test fixture.
+description: Local framework component sandbox.
+componentSandbox: true
+devOnly: true
+noindex: true
+eleventyExcludeFromCollections: true
 ---
-<p>Placeholder for future BEM components. No visual system has been selected.</p><button type="button">Focus test</button>
-<p><a href="/dev/">Test lab</a></p>
+<h2>Google Maps widget</h2>
+<p>Center Stage &mdash; 1374 West Peachtree Street NW, Atlanta, GA 30309.</p>
+{% googleMap "https://www.google.com/maps?q=Center+Stage%2C+1374+West+Peachtree+Street+NW%2C+Atlanta%2C+GA+30309&output=embed", "Center Stage Atlanta", { height: 450, query: "Center Stage, 1374 West Peachtree Street NW, Atlanta, GA 30309", className: "venue-map" } %}
+<h2>Spotify playlist widget</h2>
+<p>The Hits &mdash; live playlist embed for testing changes made in Spotify.</p>
+{% spotifyPlaylist "https://open.spotify.com/playlist/2mzpIgz085Xe69JQbcOLoz?si=191acb3aee06433c", "The Hits" %}
+<h2>Focus test</h2>
+<button type="button">Focus test</button>
+{% if settings.labEnabled %}<p><a href="/dev/">Test lab</a></p>{% endif %}

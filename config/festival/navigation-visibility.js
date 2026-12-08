@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 export const navigationItems = Object.freeze([
   ['home','Home'], ['lineup','Lineup'], ['schedule','Schedule'],
   ['tickets','Tickets'], ['information','Festival info'], ['news','News'],
-  ['about','About'], ['alumni','Alumni'], ['archive','Archives']
+  ['about','About'], ['alumni','Alumni'], ['archive','Archives'], ['components','Components (local only)']
 ].map(([key,label])=>Object.freeze({key,label})));
 const keys = new Set(navigationItems.map(item=>item.key));
 export function normalizeNavigation(value={}) {

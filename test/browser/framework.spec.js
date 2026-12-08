@@ -17,7 +17,7 @@ test('navigation, stylesheet and SVG load',async({page})=>{
 test('normal navigation works without JavaScript',async({browser})=>{
   const context=await browser.newContext({javaScriptEnabled:false});
   const page=await context.newPage(); await page.goto('http://127.0.0.1:8080/2027/');
-  const expected=navigationFor(2027,2027,loadNavigation());
+  const expected=navigationFor(2027,2027,loadNavigation(),{FRAMEWORK_MODE:'local'});
   const menu=page.getByRole('navigation',{name:'Primary'});
   await expect(menu.getByRole('link')).toHaveCount(expected.length);
   for(const item of expected) await expect(menu.getByRole('link',{name:item.label,exact:true})).toHaveAttribute('href',item.url);
